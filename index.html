@@ -1122,8 +1122,7 @@
       const headShim = [
         tagOpen,
         "(function(){",
-        "  try { var t='__ts__'; window.localStorage.setItem(t,t); window.localStorage.removeItem(t); }",
-        "  catch(e) {",
+        "  if (true) {",
         "    var m={};",
         "    Object.defineProperty(window,'localStorage',{value:{",
         "      getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null;},",
@@ -2950,7 +2949,7 @@
             </span>
           </div>
           <div class="w-full rounded-3xl overflow-hidden shadow-2xl border ${isDark ? "border-slate-700" : "border-slate-200"}" style="height: ${state.focusMode ? "88vh" : "82vh"};">
-            <iframe id="customExamFrame" class="w-full h-full border-0 bg-white" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+            <iframe id="customExamFrame" class="w-full h-full border-0 bg-white" sandbox="allow-scripts allow-forms allow-modals allow-same-origin"></iframe>
           </div>
         `;
       }
