@@ -1953,7 +1953,7 @@
         pdf.save(safeName + " - النتيجة.pdf");
       } catch (err) {
         console.error("Exam PDF failed:", err);
-        alert("تعذر تحميل الـ PDF. اتأكد إن النت شغال وجرّب تاني. ولو الموقع مفتوح من جوه تطبيق (واتساب/فيسبوك) افتحه في Chrome أو Safari.");
+        alert("تعذر تحميل الـ PDF. اتأكد إن النت شغال وجرّب تاني. ولو الموقع مفتوح من جوه تطبيق (واتساب/فيسبوك) افتحه في Chrome أو Safari.\n\nتفاصيل الخطأ: " + String((err && err.message) || err));
       } finally {
         overlay.remove();
         window.__pdfBusy = false;
