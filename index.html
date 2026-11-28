@@ -1,0 +1,3189 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physio Matics — Physical Therapy Exam Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    .ar { font-family: 'Cairo', sans-serif; direction: rtl; }
+
+    .platform-guide-font {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      letter-spacing: -0.01em;
+    }
+
+    /* Luxury Royal Brand Typography & Gradient */
+    .luxury-brand-title {
+      font-family: 'Cinzel', 'Cairo', serif;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #047857 0%, #0d9488 45%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.08));
+    }
+    .luxury-brand-title-dark {
+      font-family: 'Cinzel', 'Cairo', serif;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 48%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.22));
+    }
+
+    /* =====================================================================
+       1. DEDICATED MOBILE APP UI (Ultra-Tailored Phone Experience)
+       ===================================================================== */
+    body.mobile-layout-mode {
+      padding-bottom: 92px;
+    }
+    body.mobile-layout-mode #mainContainer {
+      max-width: 430px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding: 0.85rem 0.85rem 1.75rem 0.85rem !important;
+      border-left: 1px solid rgba(148, 163, 184, 0.25);
+      border-right: 1px solid rgba(148, 163, 184, 0.25);
+      min-height: calc(100vh - 60px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+    body.mobile-layout-mode .device-grid {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+      gap: 0.85rem !important;
+    }
+    body.mobile-layout-mode .subject-card {
+      padding: 1rem !important;
+      border-radius: 1.25rem !important;
+    }
+    body.mobile-layout-mode #mobileBottomDock {
+      display: flex !important;
+    }
+
+    /* =====================================================================
+       2. DEDICATED LAPTOP / TABLET / IPAD WORKSTATION UI
+       ===================================================================== */
+    body.desktop-layout-mode #mainContainer {
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 1.75rem 2rem;
+    }
+    body.desktop-layout-mode #mobileBottomDock {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       FOCUS MODE (Distraction-Free Exam Workspace via Explicit Toggle)
+       ===================================================================== */
+    body.focus-mode-active #topNavbar,
+    body.focus-mode-active #mobileBottomDock {
+      display: none !important;
+    }
+    body.focus-mode-active.mobile-layout-mode {
+      padding-bottom: 24px !important;
+    }
+    body.focus-mode-active #mainContainer {
+      max-width: 1360px !important;
+      padding-top: 1rem !important;
+    }
+    body.focus-mode-active.mobile-layout-mode #mainContainer {
+      max-width: 460px !important;
+      border-left: none !important;
+      border-right: none !important;
+      box-shadow: none !important;
+    }
+
+    /* =====================================================================
+       SUBJECT IMMERSIVE MOODS
+       ===================================================================== */
+    .mood-electro {
+      background-color: #070d19 !important;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 75%, rgba(59, 130, 246, 0.16), transparent 45%),
+        linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: #f0f9ff;
+    }
+    @keyframes electricPulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(6, 182, 212, 0.28), inset 0 0 10px rgba(6, 182, 212, 0.1); border-color: rgba(6, 182, 212, 0.55); }
+      50% { box-shadow: 0 0 26px rgba(59, 130, 246, 0.55), inset 0 0 16px rgba(6, 182, 212, 0.22); border-color: rgba(34, 211, 238, 0.95); }
+    }
+    .electro-card-glow {
+      animation: electricPulse 3s infinite ease-in-out;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(7, 13, 25, 0.96));
+    }
+
+    .mood-biomech {
+      background-color: #0c1218 !important;
+      background-image:
+        linear-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(245, 158, 11, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+      color: #fffbeb;
+    }
+    .biomech-card-blueprint {
+      background: linear-gradient(145deg, rgba(24, 32, 44, 0.94), rgba(12, 18, 24, 0.97));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.22);
+      position: relative;
+    }
+    .biomech-card-blueprint::after {
+      content: "∠ θ • F = m·a";
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 10px;
+      font-family: monospace;
+      color: rgba(245, 158, 11, 0.45);
+      pointer-events: none;
+    }
+
+    .mood-eval {
+      background-color: #f4f7f6 !important;
+      color: #0f172a;
+    }
+
+    .mood-thera {
+      background-color: #091316 !important;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(20, 184, 166, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.14), transparent 45%);
+      color: #ecfdf5;
+    }
+    .thera-card-style {
+      background: linear-gradient(145deg, rgba(15, 32, 36, 0.94), rgba(9, 19, 22, 0.98));
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      box-shadow: 0 10px 28px -10px rgba(20, 184, 166, 0.25);
+    }
+
+    .mood-neuroanat {
+      background-color: #130b1c !important;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(168, 85, 247, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(236, 72, 153, 0.14), transparent 45%);
+      color: #faf5ff;
+    }
+    .neuroanat-card-style {
+      background: linear-gradient(145deg, rgba(32, 18, 48, 0.94), rgba(19, 11, 28, 0.98));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      box-shadow: 0 10px 28px -10px rgba(168, 85, 247, 0.28);
+    }
+
+    .mood-neurophys {
+      background-color: #090d1e !important;
+      background-image:
+        radial-gradient(circle at 15% 25%, rgba(99, 102, 241, 0.2), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.16), transparent 45%);
+      color: #eef2ff;
+    }
+    .neurophys-card-style {
+      background: linear-gradient(145deg, rgba(19, 26, 56, 0.94), rgba(9, 13, 30, 0.98));
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      box-shadow: 0 10px 28px -10px rgba(99, 102, 241, 0.3);
+    }
+
+    .mood-hub-light {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .mood-hub-dark {
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body class="mood-hub-light desktop-layout-mode min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header id="topNavbar" class="sticky top-0 z-40 backdrop-blur-md border-b border-slate-200/80 bg-white/90 text-slate-900 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Back Arrow + Brand -->
+      <div class="flex items-center gap-2">
+        <button id="topBackArrowBtn" onclick="goBackStep()" title="الرجوع للصفحة السابقة" class="hidden w-9 h-9 rounded-xl bg-slate-200/90 hover:bg-slate-300 text-slate-900 font-black text-lg flex items-center justify-center shadow-sm transition active:scale-95">
+          ←
+        </button>
+
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+          <div id="brandLogoBadge" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-emerald-600 to-teal-800 text-white font-extrabold flex items-center justify-center shadow-md border border-amber-300/40" style="font-family: 'Cinzel', serif;">
+            PM
+          </div>
+          <div>
+            <div id="brandSiteTitle" class="luxury-brand-title font-black text-sm sm:text-lg tracking-wide leading-none">Physio Matics</div>
+            <div class="text-[10px] opacity-70 font-semibold tracking-wider uppercase mt-0.5">Royal Exam Portal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Device Layout Switcher -->
+      <div class="flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 shadow-inner">
+        <button id="btnDesktopMode" onclick="setDeviceLayout('desktop')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-slate-900 text-white shadow-sm transition flex items-center gap-1.5">
+          <span>💻</span> <span class="hidden sm:inline">Laptop / iPad</span>
+        </button>
+        <button id="btnMobileMode" onclick="setDeviceLayout('mobile')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <span>📱</span> <span class="hidden sm:inline">Phone UI</span>
+        </button>
+      </div>
+
+      <!-- Right Controls: About Button + Theme Toggle + Home + Admin -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openAboutModal()" title="تعرف على المنصة" class="px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 shadow-md shadow-emerald-900/30 ring-1 ring-emerald-300/60 transition flex items-center gap-1.5 ar">
+          <span>✨</span> <span>عن المنصة</span>
+        </button>
+
+        <button id="themeToggleBtn" onclick="toggleSiteTheme()" title="تبديل الوضع الليلي / النهاري" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200/80 text-slate-800 hover:bg-slate-300 transition flex items-center gap-1">
+          <span id="themeToggleIcon">🌙</span>
+          <span id="themeToggleLabel" class="hidden sm:inline">Dark</span>
+        </button>
+
+        <button id="homeNavBtn" onclick="goHome()" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200/80 text-slate-800 hover:bg-slate-300 transition">
+          🏠 الرئيسية
+        </button>
+
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-400 border border-amber-500/40 hover:bg-slate-800 shadow-sm transition">
+          ⚡ Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Content Container -->
+  <main id="mainContainer" class="flex-1 w-full transition-all duration-300">
+    <div id="appRoot"></div>
+  </main>
+
+  <!-- Dedicated Mobile Bottom App Dock -->
+  <nav id="mobileBottomDock" class="hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 text-white px-2 py-2 justify-around items-center shadow-2xl">
+    <button onclick="goHome()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-white px-2 py-1">
+      <span class="text-base">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button onclick="openAboutModal()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 rounded-xl px-2.5 py-1 ar">
+      <span class="text-base">✨</span>
+      <span>عن المنصة</span>
+    </button>
+    <button onclick="toggleSiteTheme()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-cyan-400 px-2 py-1">
+      <span class="text-base" id="mobileThemeIcon">🌙</span>
+      <span>المظهر</span>
+    </button>
+    <button onclick="openAdminModal()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-amber-400 px-2 py-1">
+      <span class="text-base">➕</span>
+      <span>Admin</span>
+    </button>
+  </nav>
+
+  <!-- Platform Guide Modal: إيه الموقع ده؟ هيفيدني في إيه؟ مميزاته؟ -->
+  <div id="aboutPlatformModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeAboutModal()">
+    <div class="platform-guide-font bg-[#0e1626] text-slate-100 border border-emerald-500/35 rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl space-y-5 my-6">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <span class="inline-block text-[11px] font-extrabold px-3 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-1.5">
+            دليل الطالب السريع
+          </span>
+          <h3 class="text-xl sm:text-2xl font-black text-white">أهلاً بيك في <span class="text-amber-300" id="aboutModalSiteName">Physio Matics</span></h3>
+        </div>
+        <button onclick="closeAboutModal()" class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 font-bold text-sm shrink-0">✕</button>
+      </div>
+
+      <div class="space-y-3.5 text-sm leading-relaxed">
+        <!-- 1. إيه الموقع ده؟ -->
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+          <div class="text-sm sm:text-base font-extrabold text-emerald-400">1. إيه الموقع ده؟</div>
+          <p class="text-xs sm:text-sm text-slate-200">
+            منصة امتحانات وتدريب تفاعلي مخصصة لطلبة العلاج الطبيعي، بتجمع أسئلة المحاضرات والتجميعات وامتحانات المحاكاة لكل مادة في مكان واحد منظم وسهل الوصول.
+          </p>
+        </div>
+
+        <!-- 2. هيفيدني في إيه؟ -->
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+          <div class="text-sm sm:text-base font-extrabold text-amber-300">2. هيفيدني في إيه؟</div>
+          <p class="text-xs sm:text-sm text-slate-200">
+            بيختبر فهمك الحقيقي قبل الامتحان، ويوفر عليك وقت التشتت، وبعد ما تخلص بيحددلك نقط ضعفك ومكانها فين في المحاضرة عشان تراجع الجزء اللي محتاجه بس.
+          </p>
+        </div>
+
+        <!-- 3. مميزاته؟ -->
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+          <div class="text-sm sm:text-base font-extrabold text-sky-300">3. مميزاته؟</div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200 pr-1">
+            <li>• تصحيح فوري لكل سؤال مع شرح مبسط بالمصري ورقم السلايد.</li>
+            <li>• تحليل إجاباتك بعد الحل وتحديد نقط ضعفك ومكانها فين في المحاضرة.</li>
+            <li>• حل براحتك بدون ضغط تايمر، مع تنقل سريع بين الأسئلة وتجربة مريحة على الموبايل واللابتوب.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button onclick="closeAboutModal()" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
+          تمام، يلا نبدأ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Control Panel Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 text-white border border-slate-700 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-5 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-amber-400">⚡ Doctor's Live Exam Publisher &amp; Manager</h3>
+          <p class="text-xs text-slate-400">أضف أو انقل أو احذف أي امتحان، أو عدّل أسماء الخانات واسم الموقع وهيظهر فوراً عند كل الطلاب!</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="logoutAdmin()" class="px-3 h-8 rounded-full bg-rose-900/60 hover:bg-rose-800 text-rose-200 text-xs font-bold">Logout</button>
+          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+        </div>
+      </div>
+
+      <!-- Admin Lock Step (Firebase Authentication) -->
+      <div id="adminLockBox" class="space-y-3">
+        <label class="block text-xs font-bold text-slate-300">🔐 Doctor Admin Login (Email &amp; Password)</label>
+        <input id="adminEmailInput" type="email" autocomplete="username" dir="ltr" placeholder="Admin Email..." class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+        <div class="flex gap-2">
+          <input id="adminPinInput" type="password" autocomplete="current-password" dir="ltr" onkeydown="if(event.key==='Enter') unlockAdmin()" placeholder="Admin Password..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+          <button id="adminUnlockBtn" onclick="unlockAdmin()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm">Login</button>
+        </div>
+        <p id="adminPinError" class="text-xs text-rose-400 hidden">❌ Incorrect email or password.</p>
+      </div>
+
+      <!-- Admin Content Form -->
+      <div id="adminFormBox" class="hidden space-y-4">
+        <!-- Admin Top Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 bg-slate-950 rounded-2xl border border-slate-800">
+          <button id="tabAdminAdd" onclick="switchAdminTab('add')" class="py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition">
+            ➕ إضافة امتحان
+          </button>
+          <button id="tabAdminManage" onclick="switchAdminTab('manage')" class="py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition">
+            🗑️ الامتحانات (<span id="adminManageCount">0</span>)
+          </button>
+          <button id="tabAdminCategories" onclick="switchAdminTab('categories')" class="py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition">
+            🏷️ أسماء الخانات
+          </button>
+          <button id="tabAdminSettings" onclick="switchAdminTab('settings')" class="py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition">
+            ⚙️ الإعدادات
+          </button>
+        </div>
+
+        <div id="adminActionBanner" class="hidden p-3 rounded-xl text-xs font-bold ar"></div>
+
+        <!-- PANEL 1: ADD EXAM -->
+        <div id="adminPanelAdd" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">1. Select Subject (المادة)</label>
+              <select id="adminSubjectSelect" onchange="updateAdminCategoryOptions()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+                <optgroup label="مواد الـ Basics (سنة تانية - ترم 1)">
+                  <option value="eval">Evaluation (إيفالويشن)</option>
+                  <option value="thera">Therapeutic Exercise (ثيرابيوتك إكسرسايز)</option>
+                  <option value="electro">Electrotherapy (إلكتروثيرابي)</option>
+                </optgroup>
+                <optgroup label="باقي مواد سنة تانية - ترم 1">
+                  <option value="biomech">Biomechanics (بايوميكانكس)</option>
+                  <option value="neuroanat">Neuroanatomy (نيورو أناتومي)</option>
+                  <option value="neurophys">Neurophysiology (نيورو فسيولوجي)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">2. Select Category (الخانة)</label>
+              <select id="adminCategorySelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">3. Exam Title (اسم الامتحان)</label>
+              <input id="adminExamTitle" type="text" placeholder="مثال: Lecture 4 — Interferential Current" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">4. Lecture / Slide Info (اختياري)</label>
+              <input id="adminExamSlides" type="text" placeholder="مثال: Slides 1 - 24" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">5. Exam Format (نوع الامتحان)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="modeJsonBtn" onclick="setAdminExamMode('json')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 text-white border border-emerald-400">
+                📋 JSON Question Bank
+              </button>
+              <button type="button" id="modeHtmlBtn" onclick="setAdminExamMode('html')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700">
+                🌐 Custom HTML App
+              </button>
+            </div>
+          </div>
+
+          <div id="jsonInputBox">
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-bold text-slate-300">6. Paste Questions JSON</label>
+              <button onclick="fillSampleJson()" class="text-[11px] font-bold text-cyan-400 hover:underline">Insert Sample JSON</button>
+            </div>
+            <textarea id="adminJsonInput" rows="7" placeholder='[{"type":"mcq","topic":"Topic","lecture":"Lec 1","slide":"Slide 5","question":"...","options":["A","B","C","D"],"correctIndex":0,"enExplanation":"...","arExplanation":"...","takeaway":"..."}]' class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-emerald-300 focus:outline-none focus:border-emerald-400"></textarea>
+          </div>
+
+          <div id="htmlInputBox" class="hidden space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-bold text-sky-300">6. Paste HTML Code OR Upload File (.html / .txt)</label>
+              <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow flex items-center gap-1.5 transition">
+                <span>📁</span>
+                <span>اختر ملف HTML / TXT</span>
+                <input id="adminHtmlFileInput" type="file" onchange="handleHtmlFileUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <p id="htmlFileStatus" class="text-[11px] text-emerald-400 hidden font-bold"></p>
+            <textarea id="adminHtmlInput" rows="8" placeholder="<!DOCTYPE html> ... الصق كود الامتحان الكامل أو ارفع ملف HTML / TXT من الزرار اللي فوق" class="w-full p-3.5 rounded-xl bg-slate-950 border border-sky-700/60 text-xs font-mono text-sky-200 focus:outline-none focus:border-sky-400"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">Cancel</button>
+            <button id="publishBtn" onclick="publishNewExam()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm shadow-lg">
+              🚀 Publish Live to All Students (Same Link)
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL 2: MANAGE & DELETE EXAMS -->
+        <div id="adminPanelManage" class="hidden space-y-3">
+          <div class="flex items-center justify-between bg-slate-950 p-3 rounded-2xl border border-slate-800">
+            <div class="text-xs text-slate-300 ar">
+              تقدر تعدّل اسم أي امتحان أو تنقله أو تمسحه فوراً:
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="refreshExamsNow()" class="px-2.5 py-1.5 rounded-xl bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-700/60 text-[11px] font-extrabold shrink-0">
+                🔄 تحديث
+              </button>
+              <button onclick="askDeleteAllExams()" class="px-2.5 py-1.5 rounded-xl bg-rose-950 hover:bg-rose-800 text-rose-300 border border-rose-700/60 text-[11px] font-extrabold shrink-0">
+                🗑️ مسح الكل
+              </button>
+            </div>
+          </div>
+
+          <div id="confirmDeleteAllBox" class="hidden p-3.5 rounded-2xl bg-rose-950/90 border border-rose-500 text-xs space-y-2 ar">
+            <div class="font-extrabold text-rose-200">⚠️ هل أنت متأكد أنك تريد مسح جميع الامتحانات المنشورة نهائياً؟</div>
+            <div class="flex gap-2 justify-end">
+              <button onclick="cancelDeleteAllExams()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white font-bold">إلغاء</button>
+              <button onclick="executeDeleteAllExams()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-extrabold">نعم، امسح الكل</button>
+            </div>
+          </div>
+
+          <div id="adminPublishedList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- PANEL 3: RENAME CATEGORIES (أسماء الخانات) -->
+        <div id="adminPanelCategories" class="hidden space-y-4 ar">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-extrabold text-purple-400">🏷️ تعديل أسماء الخانات في كل مادة</h4>
+                <p class="text-xs text-slate-400 mt-0.5">اختر المادة، وعدّل اسم أي خانة (مثل: أسئلة المحاضرات، تجميعات، للمذاكرين فقط...) وهيظهر الاسم الجديد عند كل الطلاب فوراً.</p>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">اختر المادة (Select Subject)</label>
+              <select id="adminCatRenameSubjectSelect" onchange="renderAdminCategoriesEditor()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white ltr" dir="ltr">
+                <option value="eval">Evaluation (إيفالويشن)</option>
+                <option value="thera">Therapeutic Exercise (ثيرابيوتك إكسرسايز)</option>
+                <option value="electro">Electrotherapy (إلكتروثيرابي)</option>
+                <option value="biomech">Biomechanics (بايوميكانكس)</option>
+                <option value="neuroanat">Neuroanatomy (نيورو أناتومي)</option>
+                <option value="neurophys">Neurophysiology (نيورو فسيولوجي)</option>
+              </select>
+            </div>
+
+            <div id="adminCategoriesEditorList" class="space-y-2.5 pt-2"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: SITE BRANDING & SECURITY SETTINGS -->
+        <div id="adminPanelSettings" class="hidden space-y-4 ar">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+            <h4 class="text-sm font-extrabold text-amber-400">✏️ تغيير اسم الموقع للدفعة</h4>
+            <p class="text-xs text-slate-400">الاسم اللي هتكتبه هنا هيظهر في الهيدر وعنوان الصفحة عند كل الطلاب فوراً.</p>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">اسم الموقع (Site Name)</label>
+              <input id="adminSiteNameInput" type="text" placeholder="مثال: Physio Matics" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white ltr" dir="ltr" />
+            </div>
+            <div class="flex justify-end">
+              <button onclick="saveSiteSettings()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow">
+                💾 حفظ وتحديث اسم الموقع
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-950 border border-emerald-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-extrabold text-emerald-400">🛡️ تغيير باسورد الأدمن (Firebase Authentication)</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">محمي بالكامل</span>
+            </div>
+            <p class="text-xs text-slate-400">الباسورد محفوظ عند Firebase وليس في كود الصفحة. لو الجلسة قديمة هيطلب منك تسجل خروج وتدخل تاني قبل التغيير.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="adminNewPassInput" type="password" placeholder="الباسورد الجديد..." class="px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white ltr" dir="ltr" />
+              <input id="adminConfirmPassInput" type="password" placeholder="تأكيد الباسورد الجديد..." class="px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white ltr" dir="ltr" />
+            </div>
+            <div class="flex justify-end">
+              <button onclick="updateAdminPassword()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow">
+                🔐 تحديث وحفظ الباسورد الجديد
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const runtimeAppId = typeof __app_id !== 'undefined' ? __app_id : 'physiomaro';
+    const STORAGE_APP_ID = 'physiomaro';
+    const CACHE_KEY_EXAMS = "ts_cached_exams_v2";
+    const CACHE_KEY_VERSION = "ts_cached_sync_ver_v2";
+    const CACHE_KEY_CAT_TITLES = "ts_cached_cat_titles_v1";
+    const CACHE_KEY_ADMIN_HASH = "ts_admin_sha256_v4";
+    const payloadMemoryCache = new Map();
+
+    // SHA-256 cryptographic digest for the doctor admin password (raw password never stored in code)
+    const ADMIN_SALT = "PhysioMatics::DoctorGuard::2026::";
+    let DEFAULT_ADMIN_SHA256 = "";
+
+    async function getDefaultAdminHash() {
+      if (!DEFAULT_ADMIN_SHA256) {
+        DEFAULT_ADMIN_SHA256 = "";
+      }
+      return DEFAULT_ADMIN_SHA256;
+    }
+
+    async function computeSha256Hex(rawInput) {
+      const data = new TextEncoder().encode(ADMIN_SALT + String(rawInput || "").trim());
+      if (window.crypto && window.crypto.subtle) {
+        const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      return fallbackSha256(ADMIN_SALT + String(rawInput || "").trim());
+    }
+
+    function fallbackSha256(ascii) {
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32);
+      let result = "", words = [], asciiBitLength = ascii.length * 8;
+      const hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const k = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      ascii += "\x80";
+      while (ascii.length % 64 - 56) ascii += "\x00";
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = ((asciiBitLength / maxWord) | 0);
+      words[words.length] = (asciiBitLength);
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCNqi_aI9uLtcwoYoSS4Y40MmEcPpfDVxs",
+      authDomain: "physiomaro.firebaseapp.com",
+      projectId: "physiomaro",
+      storageBucket: "physiomaro.firebasestorage.app",
+      messagingSenderId: "992807319722",
+      appId: "1:992807319722:web:b95d3c567dfece3efdf8d3",
+      measurementId: "G-2R3GLS0MR6"
+    };
+
+    let app, db, auth;
+    try {
+      app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      auth = getAuth(app);
+    } catch (e) {
+      console.error("Firebase init error:", e);
+    }
+
+    const SUBJECT_CONFIG = {
+      eval: {
+        id: "eval",
+        group: "basics",
+        year: "second",
+        term: "term1",
+        code: "PT-EVAL",
+        name: "Evaluation",
+        arName: "إيفالويشن",
+        icon: "🩺",
+        tagline: "Clinical Assessment, Manual Muscle Testing (MMT) & Goniometry",
+        moodClass: "mood-eval",
+        cardClass: "bg-white border border-emerald-200 shadow-sm",
+        accentHex: "#059669",
+        isDark: false,
+        categories: [
+          {
+            id: "lectures",
+            arTitle: "أسئلة المحاضرات",
+            enSub: "Lecture-by-Lecture Clinical Assessment",
+            badge: "🩺 Clinical",
+            styleClass: "border-emerald-200 bg-white"
+          },
+          {
+            id: "medium_mixed",
+            arTitle: "تجميعات",
+            enSub: "Mixed MMT & Goniometry Bank",
+            badge: "⚖️ Mixed Bank",
+            styleClass: "border-teal-200 bg-white"
+          },
+          {
+            id: "ready_check",
+            arTitle: "متأكد انك جاهز؟",
+            enSub: "High-Precision Clinical Mastery & Readiness Check",
+            badge: "🔥 READINESS CHECK",
+            styleClass: "border-rose-300 bg-gradient-to-br from-rose-50 to-white shadow-md shadow-rose-100"
+          },
+          {
+            id: "trial_exam",
+            arTitle: "Trial Exam",
+            enSub: "Full Comprehensive Final Simulation Exam",
+            badge: "🎯 TRIAL EXAM",
+            styleClass: "border-indigo-300 bg-gradient-to-br from-indigo-50 to-white shadow-md shadow-indigo-100"
+          }
+        ]
+      },
+      thera: {
+        id: "thera",
+        group: "basics",
+        year: "second",
+        term: "term1",
+        code: "PT-THER",
+        name: "Therapeutic Exercise",
+        arName: "ثيرابيوتك إكسرسايز",
+        icon: "🏋️",
+        tagline: "Kinesiotherapy Studio • ROM, Stretching, Resistance & Neuromuscular Control",
+        moodClass: "mood-thera",
+        cardClass: "thera-card-style",
+        accentHex: "#14b8a6",
+        isDark: true,
+        categories: [
+          {
+            id: "lectures",
+            arTitle: "أسئلة المحاضرات",
+            enSub: "Lecture-by-Lecture Therapeutic Exercise Principles",
+            badge: "🏋️ Lectures",
+            styleClass: "border-teal-500/40 bg-slate-900/85"
+          },
+          {
+            id: "medium_mixed",
+            arTitle: "تجميعات",
+            enSub: "Comprehensive Therapeutic Exercise Revision Bank",
+            badge: "📦 تجميعات",
+            styleClass: "border-emerald-500/40 bg-slate-900/85"
+          },
+          {
+            id: "trial_exam",
+            arTitle: "Trial Exam",
+            enSub: "Full Comprehensive Final Simulation Exam",
+            badge: "🎯 TRIAL EXAM",
+            styleClass: "border-cyan-400/60 bg-gradient-to-br from-teal-950/70 to-slate-900/90 shadow-lg shadow-teal-950/30"
+          }
+        ]
+      },
+      electro: {
+        id: "electro",
+        group: "basics",
+        year: "second",
+        term: "term1",
+        code: "PT-ELEC",
+        name: "Electrotherapy",
+        arName: "إلكتروثيرابي",
+        icon: "⚡",
+        tagline: "High-Voltage Cyber-Electric Lab • Modalities, Currents & Electrophysiology",
+        moodClass: "mood-electro",
+        cardClass: "electro-card-glow border",
+        accentHex: "#06b6d4",
+        isDark: true,
+        categories: [
+          {
+            id: "lectures",
+            arTitle: "أسئلة المحاضرات",
+            enSub: "Lecture-by-Lecture Structured Banks",
+            badge: "📚 Curriculum",
+            styleClass: "border-cyan-500/40 bg-slate-900/80"
+          },
+          {
+            id: "medium_mixed",
+            arTitle: "تجميعات",
+            enSub: "Mixed Multi-Lecture Revision Bank",
+            badge: "⚖️ Mixed Bank",
+            styleClass: "border-blue-500/40 bg-slate-900/80"
+          },
+          {
+            id: "tomato_challenge",
+            arTitle: "اساله تجننك وتخليك تبيع اوطه🍅",
+            enSub: "Extreme Mind-Bending Clinical & Physics Traps",
+            badge: "🍅 DANGER ZONE",
+            styleClass: "border-rose-500/70 bg-gradient-to-br from-rose-950/70 to-slate-900/90 shadow-lg shadow-rose-950/40"
+          },
+          {
+            id: "trial_exam",
+            arTitle: "Trial Exam",
+            enSub: "Full Comprehensive Final Simulation Exam",
+            badge: "🎯 TRIAL EXAM",
+            styleClass: "border-indigo-400/60 bg-gradient-to-br from-indigo-950/70 to-slate-900/90 shadow-lg shadow-indigo-950/30"
+          }
+        ]
+      },
+      biomech: {
+        id: "biomech",
+        group: "core",
+        year: "second",
+        term: "term1",
+        code: "PT-BIOM",
+        name: "Biomechanics",
+        arName: "بايوميكانكس",
+        icon: "📐",
+        tagline: "Engineering Blueprint & Force-Vector Lab • Kinetics, Kinematics & Joint Torque",
+        moodClass: "mood-biomech",
+        cardClass: "biomech-card-blueprint",
+        accentHex: "#f59e0b",
+        isDark: true,
+        categories: [
+          {
+            id: "lectures",
+            arTitle: "أسئلة المحاضرات",
+            enSub: "Lecture-by-Lecture Mechanical Principles",
+            badge: "📐 Blueprint",
+            styleClass: "border-amber-500/40 bg-slate-900/80"
+          },
+          {
+            id: "self_learning_sl",
+            arTitle: "اسالة الSelf learning(SL)",
+            enSub: "Self-Learning (SL) Assigned Modules & Concepts",
+            badge: "🧠 SELF LEARNING (SL)",
+            styleClass: "border-teal-400/50 bg-gradient-to-br from-teal-950/60 to-slate-900/90 shadow-md shadow-teal-950/30"
+          },
+          {
+            id: "medium_mixed",
+            arTitle: "تجميعات",
+            enSub: "Mixed Force & Lever Analysis Bank",
+            badge: "⚙️ Mixed Bank",
+            styleClass: "border-yellow-500/40 bg-slate-900/80"
+          },
+          {
+            id: "for_studious_only",
+            arTitle: "للمذاكرين فقط🔞",
+            enSub: "Hardcore VIP Torque, Vectors & Deep Mechanics",
+            badge: "🔞 VIP HARDCORE",
+            styleClass: "border-red-600/70 bg-gradient-to-br from-red-950/70 via-slate-900/95 to-amber-950/50 shadow-lg shadow-red-950/40"
+          },
+          {
+            id: "trial_exam",
+            arTitle: "Trial Exam",
+            enSub: "Full Comprehensive Final Simulation Exam",
+            badge: "🎯 TRIAL EXAM",
+            styleClass: "border-orange-400/60 bg-gradient-to-br from-orange-950/60 to-slate-900/90 shadow-lg shadow-orange-950/30"
+          }
+        ]
+      },
+      neuroanat: {
+        id: "neuroanat",
+        group: "core",
+        year: "second",
+        term: "term1",
+        code: "PT-NANAT",
+        name: "Neuroanatomy",
+        arName: "نيورو أناتومي",
+        icon: "🧠",
+        tagline: "Central & Peripheral Neural Pathways • Brainstem, Spinal Tracts & Cranial Nerves",
+        moodClass: "mood-neuroanat",
+        cardClass: "neuroanat-card-style",
+        accentHex: "#a855f7",
+        isDark: true,
+        categories: [
+          {
+            id: "lectures",
+            arTitle: "أسئلة المحاضرات",
+            enSub: "Lecture-by-Lecture Neuroanatomy Pathways & Nuclei",
+            badge: "🧠 Lectures",
+            styleClass: "border-purple-500/40 bg-slate-900/85"
+          },
+          {
+            id: "medium_mixed",
+            arTitle: "تجميعات",
+            enSub: "Mixed Tracts, Lesions & Brainstem Revision Bank",
+            badge: "📦 تجميعات",
+            styleClass: "border-fuchsia-500/40 bg-slate-900/85"
+          },
+          {
+            id: "trial_exam",
+            arTitle: "Trial Exam",
+            enSub: "Full Comprehensive Final Simulation Exam",
+            badge: "🎯 TRIAL EXAM",
+            styleClass: "border-violet-400/60 bg-gradient-to-br from-purple-950/70 to-slate-900/90 shadow-lg shadow-purple-950/30"
+          }
+        ]
+      },
+      neurophys: {
+        id: "neurophys",
+        group: "core",
+        year: "second",
+        term: "term1",
+        code: "PT-NPHYS",
+        name: "Neurophysiology",
+        arName: "نيورو فسيولوجي",
+        icon: "🧬",
+        tagline: "Synaptic Transmission, Motor Control, Sensory Receptors & Reflex Arcs",
+        moodClass: "mood-neurophys",
+        cardClass: "neurophys-card-style",
+        accentHex: "#6366f1",
+        isDark: true,
+        categories: [
+          {
+            id: "lectures",
+            arTitle: "أسئلة المحاضرات",
+            enSub: "Lecture-by-Lecture Neurophysiology Mechanisms",
+            badge: "🧬 Lectures",
+            styleClass: "border-indigo-500/40 bg-slate-900/85"
+          },
+          {
+            id: "medium_mixed",
+            arTitle: "تجميعات",
+            enSub: "Mixed Reflexes, Motor & Sensory Revision Bank",
+            badge: "📦 تجميعات",
+            styleClass: "border-sky-500/40 bg-slate-900/85"
+          },
+          {
+            id: "trial_exam",
+            arTitle: "Trial Exam",
+            enSub: "Full Comprehensive Final Simulation Exam",
+            badge: "🎯 TRIAL EXAM",
+            styleClass: "border-indigo-400/60 bg-gradient-to-br from-indigo-950/70 to-slate-900/90 shadow-lg shadow-indigo-950/30"
+          }
+        ]
+      }
+    };
+
+    function loadCustomCategoryTitles() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY_CAT_TITLES);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    const state = {
+      view: "hub", // hub | term | subject | exam | results
+      activeTermId: "second_term1",
+      siteTitle: localStorage.getItem("therapystation_sitename") || "Physio Matics",
+      adminPassHash: localStorage.getItem(CACHE_KEY_ADMIN_HASH) || "",
+      customCategoryTitles: loadCustomCategoryTitles(),
+      themeMode: localStorage.getItem("therapystation_theme") || "light",
+      deviceLayout: localStorage.getItem("therapystation_layout") || (window.innerWidth < 640 ? "mobile" : "desktop"),
+      cloudExams: [],
+      cloudStatus: "connecting",
+      cloudErrorMsg: "",
+      activeSubjectId: null,
+      activeExam: null,
+      mountedHtmlExamId: null,
+      currentQIndex: 0,
+      answers: {},
+      reviewFilter: "all",
+      tutorMessages: [],
+      focusMode: false
+    };
+
+    function applyFocusModeUI() {
+      const active = Boolean(state.focusMode && state.view === "exam");
+      document.body.classList.toggle("focus-mode-active", active);
+      const exitBar = document.getElementById("floatingFocusExitBar");
+      if (exitBar) {
+        exitBar.classList.toggle("hidden", !active);
+        exitBar.classList.toggle("flex", active);
+      }
+      const labelEl = document.getElementById("focusModeBtnLabel");
+      if (labelEl) {
+        labelEl.textContent = state.focusMode ? "Exit Focus" : "Focus Mode";
+      }
+    }
+
+    window.toggleFocusMode = () => {
+      state.focusMode = !state.focusMode;
+      applyFocusModeUI();
+      if (state.view === "exam" && state.activeExam && state.activeExam.examMode === "html" && state.mountedHtmlExamId === state.activeExam.id && document.getElementById("customExamFrame")) {
+        return;
+      }
+      render();
+    };
+
+    window.openAboutModal = () => {
+      const nameEl = document.getElementById("aboutModalSiteName");
+      if (nameEl) nameEl.textContent = state.siteTitle;
+      document.getElementById("aboutPlatformModal")?.classList.remove("hidden");
+    };
+
+    window.closeAboutModal = () => {
+      document.getElementById("aboutPlatformModal")?.classList.add("hidden");
+    };
+
+    function getCategoryDisplayTitle(subjectId, catObj) {
+      const key = `${subjectId}__${catObj.id}`;
+      return state.customCategoryTitles[key] || catObj.arTitle;
+    }
+
+    function updateSiteTitleUI() {
+      const titleEl = document.getElementById("brandSiteTitle");
+      const badgeEl = document.getElementById("brandLogoBadge");
+      const isDarkNav = document.getElementById("topNavbar")?.classList.contains("bg-slate-950/90");
+      if (titleEl) {
+        titleEl.textContent = state.siteTitle;
+        titleEl.className = `${isDarkNav ? "luxury-brand-title-dark" : "luxury-brand-title"} font-black text-sm sm:text-lg tracking-wide leading-none`;
+      }
+      if (badgeEl) {
+        const initials = state.siteTitle
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(w => w[0].toUpperCase())
+          .join("") || "PM";
+        badgeEl.textContent = initials;
+      }
+      document.title = `${state.siteTitle} — Physical Therapy Exam Hub`;
+    }
+
+    function applyThemeButtonsUI() {
+      const isDark = state.themeMode === "dark";
+      const iconEl = document.getElementById("themeToggleIcon");
+      const labelEl = document.getElementById("themeToggleLabel");
+      const mobIcon = document.getElementById("mobileThemeIcon");
+      if (iconEl) iconEl.textContent = isDark ? "☀️" : "🌙";
+      if (labelEl) labelEl.textContent = isDark ? "Light" : "Dark";
+      if (mobIcon) mobIcon.textContent = isDark ? "☀️" : "🌙";
+    }
+
+    window.toggleSiteTheme = () => {
+      state.themeMode = state.themeMode === "dark" ? "light" : "dark";
+      localStorage.setItem("therapystation_theme", state.themeMode);
+      applyThemeButtonsUI();
+      if (state.view === "hub" || state.view === "term") {
+        applyMood(state.themeMode === "dark" ? "mood-hub-dark" : "mood-hub-light", state.themeMode === "dark");
+      } else if (state.activeSubjectId && SUBJECT_CONFIG[state.activeSubjectId]) {
+        const sub = SUBJECT_CONFIG[state.activeSubjectId];
+        if (state.themeMode === "light" && sub.id === "eval") {
+          applyMood("mood-eval", false);
+        } else if (state.themeMode === "dark") {
+          applyMood(sub.moodClass, true);
+        } else {
+          applyMood(sub.moodClass, sub.isDark);
+        }
+      }
+      if (state.view === "exam" && state.activeExam && state.activeExam.examMode === "html") {
+        return;
+      }
+      render();
+    };
+
+    let activeBlobUrl = null;
+    // Runs inside the HTML-exam iframe: captures the full page as an image and sends it to the host page.
+    function pmCaptureHelper() {
+      if (window.__pmCaptureReady) return;
+      window.__pmCaptureReady = true;
+
+      function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+          var el = document.createElement("script");
+          el.src = src;
+          el.onload = resolve;
+          el.onerror = function () { reject(new Error("load failed")); };
+          document.head.appendChild(el);
+        });
+      }
+      function isTransparent(c) { return !c || c === "transparent" || c === "rgba(0, 0, 0, 0)"; }
+
+      window.addEventListener("message", async function (ev) {
+        var d = ev.data;
+        if (!d || d.type !== "PM_CAPTURE") return;
+        var marked = [];
+        try {
+          if (!window.html2canvas) {
+            await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+          }
+          var de = document.documentElement, b = document.body;
+
+          // find inner scroll containers so the whole page (not just the visible part) is captured
+          var all = document.querySelectorAll("*");
+          var extra = 0;
+          for (var i = 0; i < all.length; i++) {
+            var el = all[i];
+            var cs = getComputedStyle(el);
+            if ((cs.overflowY === "auto" || cs.overflowY === "scroll") && el.scrollHeight > el.clientHeight + 4) {
+              extra += (el.scrollHeight - el.clientHeight);
+              var n = el;
+              while (n && n !== de) {
+                if (marked.indexOf(n) === -1) { n.setAttribute("data-pm-expand", "1"); marked.push(n); }
+                n = n.parentElement;
+              }
+            }
+          }
+          var estH = Math.max(de.scrollHeight, b.scrollHeight) + extra;
+          var estW = Math.max(de.scrollWidth, b.scrollWidth, 320);
+          var scale = Math.max(0.5, Math.min(2, Math.sqrt(16000000 / (estW * estH))));
+
+          var bg = getComputedStyle(b).backgroundColor;
+          if (isTransparent(bg)) bg = getComputedStyle(de).backgroundColor;
+          if (isTransparent(bg)) bg = "#ffffff";
+
+          var canvas = await window.html2canvas(b, {
+            scale: scale,
+            backgroundColor: bg,
+            useCORS: true,
+            logging: false,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: de.clientWidth,
+            onclone: function (doc) {
+              var list = doc.querySelectorAll("[data-pm-expand]");
+              for (var j = 0; j < list.length; j++) {
+                list[j].style.overflow = "visible";
+                list[j].style.height = "auto";
+                list[j].style.maxHeight = "none";
+              }
+              doc.documentElement.style.height = "auto";
+              doc.documentElement.style.overflow = "visible";
+              doc.body.style.height = "auto";
+              doc.body.style.minHeight = "0";
+              doc.body.style.overflow = "visible";
+            }
+          });
+
+          parent.postMessage({
+            type: "PM_CAPTURE_DONE",
+            id: d.id,
+            dataUrl: canvas.toDataURL("image/jpeg", 0.9),
+            width: canvas.width,
+            height: canvas.height,
+            bg: bg
+          }, "*");
+        } catch (err) {
+          parent.postMessage({ type: "PM_CAPTURE_ERROR", id: d.id, message: String(err && err.message || err) }, "*");
+        } finally {
+          marked.forEach(function (n) { n.removeAttribute("data-pm-expand"); });
+        }
+      });
+    }
+
+    function buildSafeHtmlBlobUrl(rawHtml) {
+      if (activeBlobUrl) {
+        try { URL.revokeObjectURL(activeBlobUrl); } catch (e) {}
+        activeBlobUrl = null;
+      }
+
+      const tagOpen = String.fromCharCode(60) + "script>";
+      const tagClose = String.fromCharCode(60) + "/script>";
+
+      const headShim = [
+        tagOpen,
+        "(function(){",
+        "  try { var t='__ts__'; window.localStorage.setItem(t,t); window.localStorage.removeItem(t); }",
+        "  catch(e) {",
+        "    var m={};",
+        "    Object.defineProperty(window,'localStorage',{value:{",
+        "      getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null;},",
+        "      setItem:function(k,v){m[k]=String(v);},",
+        "      removeItem:function(k){delete m[k];},",
+        "      clear:function(){m={};}",
+        "    },configurable:true});",
+        "  }",
+        "  window.__tsDomHandlers = [];",
+        "  var _origWinAdd = window.addEventListener.bind(window);",
+        "  window.addEventListener = function(type, fn, opts) {",
+        "    if (type === 'DOMContentLoaded' && typeof fn === 'function') {",
+        "      window.__tsDomHandlers.push(fn);",
+        "      if (document.readyState !== 'loading') {",
+        "        setTimeout(function(){ try { fn(); } catch(e){} }, 10);",
+        "      }",
+        "      return;",
+        "    }",
+        "    return _origWinAdd(type, fn, opts);",
+        "  };",
+        "  var _origDocAdd = document.addEventListener.bind(document);",
+        "  document.addEventListener = function(type, fn, opts) {",
+        "    if (type === 'DOMContentLoaded' && typeof fn === 'function') {",
+        "      window.__tsDomHandlers.push(fn);",
+        "      if (document.readyState !== 'loading') {",
+        "        setTimeout(function(){ try { fn(); } catch(e){} }, 10);",
+        "      }",
+        "      return;",
+        "    }",
+        "    return _origDocAdd(type, fn, opts);",
+        "  };",
+        "})();",
+        tagClose
+      ].join("\n");
+
+      const tailShim = [
+        tagOpen,
+        "(function(){",
+        "  function bootExamIfNeeded() {",
+        "    if (Array.isArray(window.__tsDomHandlers)) {",
+        "      window.__tsDomHandlers.forEach(function(fn){ try { fn(); } catch(e){} });",
+        "    }",
+        "    var stem = document.getElementById('q-stem-text');",
+        "    if (stem && stem.textContent.indexOf('Loading') !== -1) {",
+        "      if (typeof window.initApp === 'function') { try { window.initApp(); } catch(e){} }",
+        "      if (typeof window.renderExamView === 'function') { try { window.renderExamView(); } catch(e){} }",
+        "    }",
+        "  }",
+        "  setTimeout(bootExamIfNeeded, 50);",
+        "  setTimeout(bootExamIfNeeded, 300);",
+        "})();",
+        tagClose
+      ].join("\n");
+
+      const captureShim = tagOpen + "(" + pmCaptureHelper.toString() + ")();" + tagClose;
+
+      let cleanHtml = String(rawHtml || "").trim();
+      const fence = String.fromCharCode(96, 96, 96);
+      if (cleanHtml.startsWith(fence)) {
+        cleanHtml = cleanHtml.replace(/^```[a-zA-Z]*\n?/, "").replace(/```$/, "").trim();
+      }
+
+      const bodyCloseIdx = cleanHtml.toLowerCase().lastIndexOf(String.fromCharCode(60) + "/body>");
+      if (bodyCloseIdx !== -1) {
+        cleanHtml = cleanHtml.slice(0, bodyCloseIdx) + "\n" + tailShim + "\n" + captureShim + "\n" + cleanHtml.slice(bodyCloseIdx);
+      } else {
+        cleanHtml = cleanHtml + "\n" + tailShim + "\n" + captureShim;
+      }
+
+      const finalHtml = headShim + "\n" + cleanHtml;
+      const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+      activeBlobUrl = URL.createObjectURL(blob);
+      return activeBlobUrl;
+    }
+
+    window.setDeviceLayout = (mode) => {
+      state.deviceLayout = mode;
+      localStorage.setItem("therapystation_layout", mode);
+      applyDeviceLayout();
+    };
+
+    function applyDeviceLayout() {
+      const isMobile = state.deviceLayout === "mobile";
+      document.body.classList.toggle("mobile-layout-mode", isMobile);
+      document.body.classList.toggle("desktop-layout-mode", !isMobile);
+
+      const btnD = document.getElementById("btnDesktopMode");
+      const btnM = document.getElementById("btnMobileMode");
+      if (btnD && btnM) {
+        btnD.className = !isMobile
+          ? "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-slate-900 text-white shadow-sm transition flex items-center gap-1.5"
+          : "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
+        btnM.className = isMobile
+          ? "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition flex items-center gap-1.5"
+          : "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
+      }
+    }
+    applyDeviceLayout();
+    applyThemeButtonsUI();
+    updateSiteTitleUI();
+
+    function loadExamsFromLocalCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY_EXAMS);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveExamsToLocalCache(examsList, versionNum) {
+      try {
+        const slimList = examsList.map(ex => {
+          const copy = { ...ex };
+          if (copy.customHtml) {
+            payloadMemoryCache.set(copy.id, copy.customHtml);
+            copy._hasInlineHtml = true;
+            delete copy.customHtml;
+          }
+          return copy;
+        });
+        localStorage.setItem(CACHE_KEY_EXAMS, JSON.stringify(slimList));
+        if (versionNum !== undefined && versionNum !== null) {
+          localStorage.setItem(CACHE_KEY_VERSION, String(versionNum));
+        }
+      } catch (e) {
+        console.warn("Cache save skipped:", e);
+      }
+    }
+
+    async function bumpCloudSyncVersion() {
+      if (!db) return;
+      try {
+        const settingsDoc = doc(db, "artifacts", STORAGE_APP_ID, "public", "data", "site_settings", "config");
+        await setDoc(settingsDoc, {
+          syncVersion: increment(1),
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (e) {}
+    }
+
+    function safeRender() {
+      if (state.view === "exam" && state.activeExam && state.activeExam.examMode === "html") {
+        return;
+      }
+      render();
+    }
+
+    async function fetchAllExamsFromFirestoreOnce(newVersion) {
+      if (!db) {
+        state.cloudStatus = "error";
+        state.cloudErrorMsg = "Firebase DB not initialized";
+        safeRender();
+        return;
+      }
+      try {
+        const mergedMap = new Map();
+        const canonicalCol = collection(db, "artifacts", STORAGE_APP_ID, "public", "data", "exams");
+        const snap1 = await getDocs(canonicalCol);
+        snap1.forEach((docSnap) => {
+          const data = docSnap.data() || {};
+          if (data.customHtml) {
+            payloadMemoryCache.set(docSnap.id, data.customHtml);
+          }
+          const cleanExam = { ...data, id: docSnap.id, _pathAppId: STORAGE_APP_ID };
+          delete cleanExam.customHtml;
+          mergedMap.set(docSnap.id, cleanExam);
+        });
+
+        if (runtimeAppId && runtimeAppId !== STORAGE_APP_ID) {
+          try {
+            const runtimeCol = collection(db, "artifacts", runtimeAppId, "public", "data", "exams");
+            const snap2 = await getDocs(runtimeCol);
+            snap2.forEach((docSnap) => {
+              const data = docSnap.data() || {};
+              if (data.customHtml) {
+                payloadMemoryCache.set(docSnap.id, data.customHtml);
+              }
+              const cleanExam = { ...data, id: docSnap.id, _pathAppId: runtimeAppId };
+              delete cleanExam.customHtml;
+              mergedMap.set(docSnap.id, cleanExam);
+            });
+          } catch (e) {}
+        }
+
+        const fetchedList = Array.from(mergedMap.values());
+        state.cloudExams = fetchedList;
+        saveExamsToLocalCache(fetchedList, newVersion);
+        state.cloudStatus = "connected";
+        state.cloudErrorMsg = "";
+        renderAdminPublishedList();
+        safeRender();
+      } catch (err) {
+        console.error("Firestore fetch error:", err);
+        if (state.cloudExams.length === 0) {
+          state.cloudStatus = "error";
+          state.cloudErrorMsg = err.message || "Failed to fetch exams";
+        } else {
+          state.cloudStatus = "connected";
+        }
+        safeRender();
+      }
+    }
+
+    window.refreshExamsNow = async () => {
+      state.cloudStatus = "connecting";
+      safeRender();
+      await fetchAllExamsFromFirestoreOnce(null);
+      showAdminBanner(`✅ تم تحديث القائمة من السحابة (${state.cloudExams.length} امتحان)!`);
+    };
+
+    function initCloudExamsSync() {
+      const cachedExams = loadExamsFromLocalCache();
+      if (cachedExams && cachedExams.length > 0) {
+        state.cloudExams = cachedExams;
+        state.cloudStatus = "connected";
+        renderAdminPublishedList();
+        safeRender();
+      } else {
+        state.cloudStatus = "connecting";
+        safeRender();
+      }
+
+      if (!db) {
+        if (!cachedExams || cachedExams.length === 0) {
+          state.cloudStatus = "error";
+          state.cloudErrorMsg = "Firebase DB not initialized";
+          safeRender();
+        }
+        return;
+      }
+
+      fetchAllExamsFromFirestoreOnce(null);
+
+      try {
+        const canonicalExamsCol = collection(db, "artifacts", STORAGE_APP_ID, "public", "data", "exams");
+        onSnapshot(canonicalExamsCol, (snap) => {
+          const liveMap = new Map();
+          state.cloudExams.forEach((ex) => {
+            if (ex._pathAppId && ex._pathAppId !== STORAGE_APP_ID) {
+              liveMap.set(ex.id, ex);
+            }
+          });
+          snap.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            if (data.customHtml) {
+              payloadMemoryCache.set(docSnap.id, data.customHtml);
+            }
+            const cleanExam = { ...data, id: docSnap.id, _pathAppId: STORAGE_APP_ID };
+            delete cleanExam.customHtml;
+            liveMap.set(docSnap.id, cleanExam);
+          });
+          const liveList = Array.from(liveMap.values());
+          state.cloudExams = liveList;
+          saveExamsToLocalCache(liveList, null);
+          state.cloudStatus = "connected";
+          state.cloudErrorMsg = "";
+          renderAdminPublishedList();
+          safeRender();
+        }, () => {});
+      } catch (e) {}
+
+      try {
+        const settingsDoc = doc(db, "artifacts", STORAGE_APP_ID, "public", "data", "site_settings", "config");
+        onSnapshot(settingsDoc, async (snap) => {
+          const data = snap.exists() ? snap.data() : {};
+          let shouldReRender = false;
+
+          if (data.siteTitle && data.siteTitle !== state.siteTitle) {
+            state.siteTitle = data.siteTitle;
+            localStorage.setItem("therapystation_sitename", state.siteTitle);
+            updateSiteTitleUI();
+            shouldReRender = true;
+          }
+
+          if (data.adminPassHash && typeof data.adminPassHash === "string" && data.adminPassHash !== state.adminPassHash) {
+            state.adminPassHash = data.adminPassHash;
+            try {
+              localStorage.setItem(CACHE_KEY_ADMIN_HASH, state.adminPassHash);
+            } catch (e) {}
+          }
+
+          if (data.customCategoryTitles && typeof data.customCategoryTitles === "object") {
+            state.customCategoryTitles = data.customCategoryTitles;
+            try {
+              localStorage.setItem(CACHE_KEY_CAT_TITLES, JSON.stringify(state.customCategoryTitles));
+            } catch (e) {}
+            updateAdminCategoryOptions();
+            renderAdminPublishedList();
+            renderAdminCategoriesEditor();
+            shouldReRender = true;
+          }
+
+          const remoteVersion = data.syncVersion;
+          const localVersion = localStorage.getItem(CACHE_KEY_VERSION);
+          if (remoteVersion !== undefined && String(remoteVersion) !== String(localVersion)) {
+            await fetchAllExamsFromFirestoreOnce(remoteVersion);
+            return;
+          }
+
+          if (shouldReRender) {
+            safeRender();
+          }
+        }, () => {});
+      } catch (e) {}
+    }
+
+    function applyMood(moodClass, isDark) {
+      document.body.classList.remove(
+        "mood-hub-light", "mood-hub-dark",
+        "mood-electro", "mood-biomech", "mood-eval",
+        "mood-thera", "mood-neuroanat", "mood-neurophys"
+      );
+      document.body.classList.add(moodClass);
+      const nav = document.getElementById("topNavbar");
+      if (isDark) {
+        nav.className = "sticky top-0 z-40 backdrop-blur-md border-b border-slate-800 bg-slate-950/90 text-white transition-colors duration-300";
+      } else {
+        nav.className = "sticky top-0 z-40 backdrop-blur-md border-b border-slate-200/80 bg-white/90 text-slate-900 transition-colors duration-300";
+      }
+      const titleEl = document.getElementById("brandSiteTitle");
+      if (titleEl) {
+        titleEl.className = `${isDark ? "luxury-brand-title-dark" : "luxury-brand-title"} font-black text-sm sm:text-lg tracking-wide leading-none`;
+      }
+    }
+
+    window.goHome = () => {
+      state.view = "hub";
+      state.activeSubjectId = null;
+      state.activeExam = null;
+      state.mountedHtmlExamId = null;
+      state.focusMode = false;
+      applyFocusModeUI();
+      applyMood(state.themeMode === "dark" ? "mood-hub-dark" : "mood-hub-light", state.themeMode === "dark");
+      render();
+    };
+
+    window.openTerm = (termId) => {
+      state.view = "term";
+      state.activeTermId = termId;
+      state.activeSubjectId = null;
+      state.activeExam = null;
+      state.mountedHtmlExamId = null;
+      state.focusMode = false;
+      applyFocusModeUI();
+      applyMood(state.themeMode === "dark" ? "mood-hub-dark" : "mood-hub-light", state.themeMode === "dark");
+      render();
+    };
+
+    window.openSubject = (subjectId) => {
+      const sub = SUBJECT_CONFIG[subjectId];
+      if (!sub) return;
+      state.view = "subject";
+      state.activeSubjectId = subjectId;
+      state.activeExam = null;
+      state.mountedHtmlExamId = null;
+      state.focusMode = false;
+      applyFocusModeUI();
+      if (state.themeMode === "light" && sub.id === "eval") {
+        applyMood("mood-eval", false);
+      } else if (state.themeMode === "dark") {
+        applyMood(sub.moodClass, true);
+      } else {
+        applyMood(sub.moodClass, sub.isDark);
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.goBackStep = () => {
+      if (state.view === "results") {
+        state.view = "exam";
+        applyFocusModeUI();
+        render();
+      } else if (state.view === "exam") {
+        state.mountedHtmlExamId = null;
+        state.focusMode = false;
+        applyFocusModeUI();
+        if (state.activeSubjectId) {
+          openSubject(state.activeSubjectId);
+        } else {
+          openTerm(state.activeTermId || "second_term1");
+        }
+      } else if (state.view === "subject") {
+        openTerm(state.activeTermId || "second_term1");
+      } else if (state.view === "term") {
+        goHome();
+      }
+    };
+
+    window.launchEmbeddedExam = async (examId) => {
+      const exam = state.cloudExams.find(e => e.id === examId);
+      if (!exam) return;
+
+      let resolvedHtml = exam.customHtml || payloadMemoryCache.get(examId) || "";
+      if (exam.examMode === "html" && !resolvedHtml && db) {
+        const pathId = exam._pathAppId || STORAGE_APP_ID;
+        try {
+          const payloadPromise = getDoc(doc(db, "artifacts", pathId, "public", "data", "exam_payloads", examId));
+          const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 400));
+          const quickSnap = await Promise.race([payloadPromise, timeoutPromise]);
+
+          if (quickSnap && quickSnap.exists && quickSnap.exists() && quickSnap.data().customHtml) {
+            resolvedHtml = quickSnap.data().customHtml;
+            payloadMemoryCache.set(examId, resolvedHtml);
+          } else {
+            state.view = "exam";
+            state.mountedHtmlExamId = null;
+            state.activeExam = { ...exam, _loadingPayload: true };
+            render();
+
+            const payloadSnap = quickSnap || await payloadPromise;
+            if (payloadSnap && payloadSnap.exists && payloadSnap.exists() && payloadSnap.data().customHtml) {
+              resolvedHtml = payloadSnap.data().customHtml;
+            } else {
+              const legacySnap = await getDoc(doc(db, "artifacts", pathId, "public", "data", "exams", examId));
+              if (legacySnap.exists() && legacySnap.data().customHtml) {
+                resolvedHtml = legacySnap.data().customHtml;
+              }
+            }
+            if (resolvedHtml) {
+              payloadMemoryCache.set(examId, resolvedHtml);
+            }
+          }
+        } catch (err) {
+          console.error("Error lazy-loading exam payload:", err);
+        }
+      }
+
+      state.view = "exam";
+      state.mountedHtmlExamId = null;
+      state.focusMode = false;
+      applyFocusModeUI();
+      state.activeExam = { ...exam, customHtml: resolvedHtml, _loadingPayload: false };
+      state.currentQIndex = 0;
+      state.answers = {};
+      state.reviewFilter = "all";
+      state.tutorMessages = [
+        {
+          sender: "doctor",
+          text: `أهلاً بيك يا دكتور في امتحان "${exam.title}". خد وقتك بالكامل مفيش تايمر، وبعد ما تخلص هراجع معاك كل غلطة بالتفصيل من سلايدات المحاضرة!`
+        }
+      ];
+      render();
+    };
+
+    window.selectOption = (optIndex) => {
+      const idx = state.currentQIndex;
+      if (state.answers[idx]?.submitted) return;
+      state.answers[idx] = { selected: optIndex, submitted: false };
+      render();
+    };
+
+    window.submitCurrentQuestion = () => {
+      const idx = state.currentQIndex;
+      if (state.answers[idx]?.selected === undefined) {
+        const warnEl = document.getElementById("jsonSelectWarning");
+        if (warnEl) {
+          warnEl.classList.remove("hidden");
+          setTimeout(() => warnEl.classList.add("hidden"), 3000);
+        }
+        return;
+      }
+      state.answers[idx].submitted = true;
+      render();
+    };
+
+    window.jumpToQuestion = (idx) => {
+      state.currentQIndex = idx;
+      render();
+    };
+
+    window.finishExam = () => {
+      state.view = "results";
+      state.focusMode = false;
+      applyFocusModeUI();
+      render();
+    };
+
+    window.setReviewFilter = (filter) => {
+      state.reviewFilter = filter;
+      render();
+    };
+
+    // ---------- PDF Report (direct download, built in the browser) ----------
+    function pdfEsc(v) {
+      return String(v === undefined || v === null ? "" : v)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const REPORT_CSS = `
+      #rptRoot { font-family: 'Cairo','Segoe UI',Tahoma,sans-serif; color:#0f172a; font-size:13px; line-height:1.7; width:640px; background:#fff; direction:rtl; text-align:right; }
+      #rptRoot .rpt-block { padding: 2px 0; background:#fff; }
+      #rptRoot h1 { font-size:20px; margin:0 0 2px; }
+      #rptRoot h2 { font-size:16px; margin:14px 0 6px; padding-bottom:4px; border-bottom:2px solid #059669; color:#065f46; }
+      #rptRoot .head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:3px solid #059669; padding-bottom:8px; }
+      #rptRoot .muted { color:#64748b; font-size:11px; }
+      #rptRoot .score { display:flex; gap:8px; margin:10px 0; }
+      #rptRoot .pill { flex:1; text-align:center; border:1px solid #cbd5e1; border-radius:10px; padding:6px; font-size:11px; }
+      #rptRoot .pill b { display:block; font-size:20px; }
+      #rptRoot .ok b { color:#059669; } #rptRoot .no b { color:#e11d48; } #rptRoot .sk b { color:#d97706; }
+      #rptRoot .verdict { background:#ecfdf5; border:1px solid #10b981; border-radius:10px; padding:8px 12px; font-weight:700; }
+      #rptRoot table { width:100%; border-collapse:collapse; margin-top:4px; }
+      #rptRoot th, #rptRoot td { border:1px solid #cbd5e1; padding:5px 7px; text-align:right; vertical-align:top; font-size:12px; }
+      #rptRoot th { background:#f1f5f9; }
+      #rptRoot td.c { text-align:center; white-space:nowrap; }
+      #rptRoot .qbox { border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px; margin:4px 0; }
+      #rptRoot .qmeta { font-size:11px; color:#64748b; font-weight:700; }
+      #rptRoot .qtext { font-weight:700; margin:2px 0 4px; unicode-bidi:plaintext; }
+      #rptRoot .bad { color:#e11d48; font-weight:700; unicode-bidi:plaintext; }
+      #rptRoot .good { color:#059669; font-weight:700; unicode-bidi:plaintext; }
+      #rptRoot .en { margin-top:4px; font-size:12px; color:#334155; text-align:left; direction:ltr; }
+      #rptRoot .arx { margin-top:3px; font-size:12px; color:#92400e; }
+      #rptRoot .tk { margin-top:3px; font-size:12px; font-weight:700; color:#065f46; }
+      #rptRoot .lec { border:1px solid #a7f3d0; background:#f0fdf4; border-radius:10px; padding:8px 12px; margin:4px 0; }
+      #rptRoot .lech { font-weight:800; color:#065f46; margin-bottom:2px; }
+      #rptRoot ul { margin:4px 0; padding-right:18px; }
+      #rptRoot li { margin-bottom:6px; }
+      #rptRoot .foot { margin-top:10px; text-align:center; color:#94a3b8; font-size:10px; }
+      #rptRoot .ai { margin-top:8px; background:#eff6ff; border:1px solid #93c5fd; border-radius:10px; padding:8px 12px; }
+      #rptRoot .why { margin-top:5px; color:#7f1d1d; }
+      #rptRoot .why2 { margin-top:4px; color:#14532d; }
+    `;
+
+    // ---- Local answer analysis (no external AI, runs fully inside this page) ----
+    function buildReportParts() {
+      const exam = state.activeExam;
+      if (!exam || !Array.isArray(exam.questions)) return null;
+      const sub = SUBJECT_CONFIG[exam.subjectId] || {};
+      const total = exam.questions.length;
+      let correct = 0, wrong = 0, skipped = 0;
+      const topics = {};
+      const lecStats = {};
+      const picks = {};
+      const wrongList = [];
+
+      exam.questions.forEach((q, idx) => {
+        const st = state.answers[idx];
+        const answered = st && st.selected !== undefined;
+        const isRight = answered && st.selected === q.correctIndex;
+        if (!answered) skipped++; else if (isRight) correct++; else wrong++;
+        if (answered) picks[st.selected] = (picks[st.selected] || 0) + 1;
+
+        const lec = q.lecture || "المحاضرة";
+        if (!lecStats[lec]) lecStats[lec] = { lecture: lec, total: 0, bad: 0 };
+        lecStats[lec].total++;
+        if (!isRight) lecStats[lec].bad++;
+
+        const key = (q.topic || "General") + "||" + lec + "||" + (q.slide || "");
+        if (!topics[key]) topics[key] = { topic: q.topic || "General", lecture: lec, slide: q.slide || "", total: 0, right: 0, bad: 0, takeaway: "" };
+        topics[key].total++;
+        if (isRight) topics[key].right++;
+        else {
+          topics[key].bad++;
+          if (!topics[key].takeaway && q.takeaway) topics[key].takeaway = q.takeaway;
+        }
+        if (!isRight) wrongList.push({ q, idx, answered, picked: answered ? q.options[st.selected] : null, pickedIdx: answered ? st.selected : null });
+      });
+
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      const verdict = pct >= 85 ? "🏆 ممتاز – جاهز للمحاضرة اللي بعدها"
+        : pct >= 70 ? "👍 كويس – راجع النقاط الضعيفة المذكورة تحت"
+        : "⚠️ محتاج مراجعة تانية للمحاضرة دي قبل ما تكمل";
+
+      const allTopics = Object.values(topics).sort((x, y) => (y.bad / y.total) - (x.bad / x.total) || y.bad - x.bad);
+      const weak = allTopics.filter(t => t.bad > 0);
+      const strong = allTopics.filter(t => t.bad === 0);
+      const siteName = pdfEsc(state.siteTitle || "Physio Matics");
+      const dateStr = new Date().toLocaleString("ar-EG");
+      const letters = ["A", "B", "C", "D", "E", "F"];
+
+      // ---- generated reading of the student's performance
+      const notes = [];
+      if (strong.length) notes.push(`💪 نقاط قوتك: ${strong.slice(0, 6).map(t => pdfEsc(t.topic)).join("، ")}.`);
+      if (weak.length) notes.push(`📉 أضعف نقاطك: ${weak.slice(0, 4).map(t => `${pdfEsc(t.topic)} (${t.right}/${t.total})`).join("، ")}.`);
+      const worstLec = Object.values(lecStats).filter(l => l.bad > 0).sort((x, y) => (y.bad / y.total) - (x.bad / x.total) || y.bad - x.bad)[0];
+      if (worstLec && worstLec.bad >= 2) notes.push(`📍 أكتر غلطك في ${pdfEsc(worstLec.lecture)}: ${worstLec.bad} من ${worstLec.total} أسئلة.`);
+      if (skipped > 0) notes.push(`⏳ سبت ${skipped} سؤال من غير إجابة. حاول تجاوب حتى لو مش متأكد، وبعدها راجعه.`);
+      const answeredCount = correct + wrong;
+      const topPick = Object.keys(picks).sort((x, y) => picks[y] - picks[x])[0];
+      if (answeredCount >= 8 && topPick !== undefined && picks[topPick] / answeredCount >= 0.6) {
+        notes.push(`🎯 اخترت الاختيار ${letters[topPick] || ""} في ${picks[topPick]} من ${answeredCount} سؤال. اتأكد إنك مش بتخمّن بنمط ثابت.`);
+      }
+      if (!wrong && !skipped) notes.push("🎉 كل إجاباتك صحيحة، كمّل على المحاضرة اللي بعدها.");
+
+      const blocks = [];
+
+      // ---- 1) performance analysis
+      blocks.push({ html: `
+        <div class="head">
+          <div><h1>${siteName} — تحليل إجاباتك</h1>
+          <div>${pdfEsc(exam.title)} ${sub.name ? "• " + pdfEsc(sub.name) : ""}</div></div>
+          <div class="muted">${pdfEsc(dateStr)}</div>
+        </div>
+        <h2>📊 أولاً: تحليل أدائك</h2>
+        <div class="score">
+          <div class="pill"><b>${pct}%</b>النتيجة (${correct}/${total})</div>
+          <div class="pill ok"><b>${correct}</b>صحيحة</div>
+          <div class="pill no"><b>${wrong}</b>خاطئة</div>
+          <div class="pill sk"><b>${skipped}</b>بدون إجابة</div>
+        </div>
+        <div class="verdict">${verdict}</div>
+        ${notes.length ? `<div class="ai">${notes.map(n => `<div>${n}</div>`).join("")}</div>` : ""}` });
+
+      const rows = allTopics.map(t => {
+        const pc = Math.round((t.right / t.total) * 100);
+        const label = pc === 100 ? "✅ متمكن" : pc >= 60 ? "⚠️ محتاج مراجعة" : "❌ ضعيف";
+        return `<tr><td>${pdfEsc(t.topic)}</td><td>${pdfEsc([t.lecture, t.slide].filter(Boolean).join(" • ") || "—")}</td><td class="c">${t.right} / ${t.total}</td><td class="c">${pc}%</td><td class="c">${label}</td></tr>`;
+      });
+      for (let i = 0; i < rows.length; i += 10) {
+        blocks.push({ html: `<table><tr><th>الموضوع</th><th>المحاضرة • السلايد</th><th>صح / إجمالي</th><th>النسبة</th><th>التقييم</th></tr>${rows.slice(i, i + 10).join("")}</table>` });
+      }
+
+      // ---- 2) why each wrong answer is wrong
+      blocks.push({ keepNext: true, html: `<h2>❌ ثانياً: إجاباتك الغلط… وليه غلط (${wrongList.length})</h2>` });
+      if (!wrongList.length) blocks.push({ html: `<div class="verdict">مفيش أسئلة غلط، كل إجاباتك صحيحة. 🎉</div>` });
+      wrongList.forEach(({ q, idx, answered, picked, pickedIdx }) => {
+        const correctTxt = q.options[q.correctIndex];
+        const notesArr = Array.isArray(q.optionNotes) ? q.optionNotes : [];
+        const slideExplain = q.arExplanation || q.enExplanation || "";
+
+        let whyWrong;
+        if (!answered) {
+          whyWrong = "السؤال ده اتسابت من غير إجابة، فراجع الفكرة بتاعته في السلايد.";
+        } else if (notesArr[pickedIdx]) {
+          whyWrong = notesArr[pickedIdx];
+        } else {
+          whyWrong = `اخترت "${picked}"، لكن المطلوب في السؤال هو "${correctTxt}". ${slideExplain}`;
+        }
+        const whyCorrect = notesArr[q.correctIndex] || (notesArr[pickedIdx] ? slideExplain : "");
+
+        blocks.push({ html: `
+          <div class="qbox">
+            <div class="qmeta">Q${idx + 1} • ${pdfEsc(q.topic || "")} — 📍 ${pdfEsc([q.lecture, q.slide].filter(Boolean).join(" • ") || "—")}</div>
+            <div class="qtext">${pdfEsc(q.question)}</div>
+            <div class="bad">إجابتك: ${answered ? pdfEsc(picked) : "لم تجب عن السؤال"}</div>
+            <div class="good">الإجابة الصحيحة: ${pdfEsc(correctTxt)}</div>
+            <div class="why"><b>🔎 ليه إجابتك غلط؟</b> ${pdfEsc(whyWrong)}</div>
+            ${whyCorrect ? `<div class="why2"><b>✅ ليه الإجابة الصح هي الصح؟</b> ${pdfEsc(whyCorrect)}</div>` : ""}
+            ${q.takeaway ? `<div class="tk">💡 الخلاصة: ${pdfEsc(q.takeaway)}</div>` : ""}
+          </div>` });
+      });
+
+      // ---- 3) what to focus on in the slides (grouped by lecture, worst first)
+      blocks.push({ keepNext: true, html: `<h2>🎯 ثالثاً: ركّز على إيه في السلايدات</h2>` });
+      const byLecture = {};
+      weak.forEach(t => { (byLecture[t.lecture] = byLecture[t.lecture] || []).push(t); });
+      const lecOrder = Object.keys(byLecture).sort((x, y) => {
+        const sx = lecStats[x], sy = lecStats[y];
+        return (sy.bad / sy.total) - (sx.bad / sx.total) || sy.bad - sx.bad;
+      });
+      if (!lecOrder.length) blocks.push({ html: `<div class="verdict">مفيش نقاط محتاجة مراجعة.</div>` });
+      lecOrder.forEach((lec, n) => {
+        const st = lecStats[lec];
+        const level = st.bad / st.total >= 0.5 ? "🔴 أولوية عالية" : "🟡 أولوية متوسطة";
+        const items = byLecture[lec].sort((x, y) => y.bad - x.bad).map(t => `
+          <li><b>${pdfEsc(t.slide || "السلايد المرتبط")}</b> — ${pdfEsc(t.topic)}
+            <span class="muted">(غلطت في ${t.bad} من ${t.total})</span>
+            <div class="tk">ركّز على: ${pdfEsc(t.takeaway || ("فكرة " + t.topic + " وتفاصيلها في السلايد"))}</div></li>`).join("");
+        blocks.push({ html: `
+          <div class="lec"><div class="lech">${n + 1}. 📖 ${pdfEsc(lec)} — ${level} <span class="muted">(${st.bad} غلط من ${st.total})</span></div>
+          <ul>${items}</ul></div>` });
+      });
+
+      // ---- study plan
+      const plan = [];
+      if (lecOrder.length) plan.push(`ابدأ بـ ${pdfEsc(lecOrder[0])} لأنها أضعف محاضرة عندك.`);
+      if (lecOrder.length > 1) plan.push(`بعدها راجع ${lecOrder.slice(1).map(pdfEsc).join(" ثم ")}.`);
+      if (wrongList.length) plan.push("اقرا السلايدات المذكورة فوق، وحاول تشرح كل فكرة بكلامك من غير ما تبص.");
+      if (wrongList.length) plan.push("ارجع حل نفس الامتحان تاني بعد المراجعة وشوف الأسئلة اللي غلطت فيها اتصلحت ولا لأ.");
+      if (plan.length) blocks.push({ html: `<div class="ai"><b>🗓️ خطة المراجعة المقترحة</b>${plan.map((x, i) => `<div>${i + 1}. ${x}</div>`).join("")}</div>` });
+
+      blocks.push({ html: `<div class="foot">تم إنشاء التقرير تلقائيًا من ${siteName}</div>` });
+      return { title: exam.title, blocks };
+    }
+
+    const _pdfScriptPromises = {};
+    function loadScriptOnce(url) {
+      if (!_pdfScriptPromises[url]) {
+        _pdfScriptPromises[url] = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = url;
+          el.onload = resolve;
+          el.onerror = () => { delete _pdfScriptPromises[url]; reject(new Error("Failed to load " + url)); };
+          document.head.appendChild(el);
+        });
+      }
+      return _pdfScriptPromises[url];
+    }
+
+    window.downloadExamFramePdf = async () => {
+      const frame = document.getElementById("customExamFrame");
+      if (!frame || !frame.contentWindow || window.__pdfBusy) return;
+      window.__pdfBusy = true;
+
+      const overlay = document.createElement("div");
+      overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:Cairo,Tahoma,sans-serif;font-size:16px;font-weight:700;";
+      overlay.innerHTML = "<div>📄 بيجهز ملف الـ PDF...<br><small style='opacity:.7;font-weight:400'>ممكن ياخد لحد 20 ثانية</small></div>";
+      document.body.appendChild(overlay);
+
+      const id = String(Date.now());
+      try {
+        const libPromise = loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+        const reply = await new Promise((resolve, reject) => {
+          const timer = setTimeout(() => { window.removeEventListener("message", onMsg); reject(new Error("timeout")); }, 60000);
+          function onMsg(ev) {
+            if (ev.source !== frame.contentWindow) return;
+            const d = ev.data;
+            if (!d || d.id !== id) return;
+            if (d.type === "PM_CAPTURE_DONE") { clearTimeout(timer); window.removeEventListener("message", onMsg); resolve(d); }
+            else if (d.type === "PM_CAPTURE_ERROR") { clearTimeout(timer); window.removeEventListener("message", onMsg); reject(new Error(d.message || "capture failed")); }
+          }
+          window.addEventListener("message", onMsg);
+          frame.contentWindow.postMessage({ type: "PM_CAPTURE", id }, "*");
+        });
+        await libPromise;
+
+        const img = await new Promise((res, rej) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = () => rej(new Error("image decode failed"));
+          im.src = reply.dataUrl;
+        });
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
+        const pw = pdf.internal.pageSize.getWidth();
+        const ph = pdf.internal.pageSize.getHeight();
+        const ratio = img.width / pw;
+        const slicePx = Math.floor(ph * ratio);
+
+        let rgb = [255, 255, 255];
+        const m = String(reply.bg || "").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (m) rgb = [Number(m[1]), Number(m[2]), Number(m[3])];
+
+        let off = 0, first = true;
+        while (off < img.height) {
+          const hPx = Math.min(slicePx, img.height - off);
+          const c = document.createElement("canvas");
+          c.width = img.width; c.height = hPx;
+          c.getContext("2d").drawImage(img, 0, off, img.width, hPx, 0, 0, img.width, hPx);
+          if (!first) pdf.addPage();
+          first = false;
+          pdf.setFillColor(rgb[0], rgb[1], rgb[2]);
+          pdf.rect(0, 0, pw, ph, "F");
+          pdf.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, pw, hPx / ratio);
+          off += hPx;
+        }
+
+        const safeName = String((state.activeExam && state.activeExam.title) || "exam").replace(/[\\/:*?"<>|]+/g, "_").trim() || "exam";
+        pdf.save(safeName + " - النتيجة.pdf");
+      } catch (err) {
+        console.error("Exam PDF failed:", err);
+        alert("تعذر تحميل الـ PDF. اتأكد إن النت شغال وجرّب تاني. ولو الموقع مفتوح من جوه تطبيق (واتساب/فيسبوك) افتحه في Chrome أو Safari.");
+      } finally {
+        overlay.remove();
+        window.__pdfBusy = false;
+      }
+    };
+
+    window.downloadResultsPdf = async () => {
+      if (window.__pdfBusy) return;
+      window.__pdfBusy = true;
+
+      const overlay = document.createElement("div");
+      overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:Cairo,Tahoma,sans-serif;font-size:16px;font-weight:700;";
+      overlay.innerHTML = '<div><div id="pdfStage">📄 بيجهز ملف الـ PDF...</div><small id="pdfProgress" style="opacity:.7;font-weight:400"></small></div>';
+      document.body.appendChild(overlay);
+      const stage = (t) => { const el = document.getElementById("pdfStage"); if (el) el.textContent = t; };
+      const prog = (t) => { const el = document.getElementById("pdfProgress"); if (el) el.textContent = t; };
+      let root = null;
+
+      try {
+        const parts = buildReportParts();
+        if (!parts) throw new Error("No exam data");
+
+        stage("📄 بيجهز ملف الـ PDF...");
+        await Promise.all([
+          loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"),
+          loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")
+        ]);
+
+        await new Promise(res => {
+          if (document.getElementById("rptFontLink")) return res();
+          const l = document.createElement("link");
+          l.id = "rptFontLink"; l.rel = "stylesheet";
+          l.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap";
+          l.onload = res; l.onerror = res;
+          document.head.appendChild(l);
+          setTimeout(res, 2500);
+        });
+        try {
+          await Promise.race([
+            Promise.all([document.fonts.load("400 14px Cairo", "ابج"), document.fonts.load("700 14px Cairo", "ابج")]),
+            new Promise(r => setTimeout(r, 2500))
+          ]);
+        } catch (e) {}
+
+        root = document.createElement("div");
+        root.id = "rptRoot";
+        root.setAttribute("dir", "rtl");
+        root.setAttribute("lang", "ar");
+        root.style.cssText = "position:absolute;left:0;top:0;z-index:99998;";
+        root.innerHTML = `<style>${REPORT_CSS}</style>` + parts.blocks.map(b => `<div class="rpt-block">${b.html}</div>`).join("");
+        document.body.appendChild(root);
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const M = 28;
+        const cw = pageW - 2 * M;
+        const maxY = pageH - M;
+
+        const els = Array.from(root.querySelectorAll(".rpt-block"));
+        const items = [];
+        for (let i = 0; i < els.length; i++) {
+          prog((i + 1) + " / " + els.length);
+          const canvas = await window.html2canvas(els[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
+          items.push({ canvas, keepNext: !!parts.blocks[i].keepNext });
+          await new Promise(r => setTimeout(r, 0));
+        }
+
+        const hOf = c => (c.height * cw) / c.width;
+        let y = M;
+        items.forEach((it, i) => {
+          const c = it.canvas;
+          if (!c.width || !c.height) return;
+          const h = hOf(c);
+          const nextH = it.keepNext && items[i + 1] ? hOf(items[i + 1].canvas) : 0;
+          if (y > M && y + h + nextH > maxY) { pdf.addPage(); y = M; }
+          if (h <= maxY - M) {
+            pdf.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", M, y, cw, h);
+            y += h + 6;
+          } else {
+            if (y > M) { pdf.addPage(); y = M; }
+            const ratio = c.width / cw;
+            const slicePx = Math.floor((maxY - M) * ratio);
+            let off = 0;
+            while (off < c.height) {
+              const hPx = Math.min(slicePx, c.height - off);
+              const sc = document.createElement("canvas");
+              sc.width = c.width; sc.height = hPx;
+              sc.getContext("2d").drawImage(c, 0, off, c.width, hPx, 0, 0, c.width, hPx);
+              pdf.addImage(sc.toDataURL("image/jpeg", 0.92), "JPEG", M, y, cw, hPx / ratio);
+              off += hPx;
+              if (off < c.height) { pdf.addPage(); y = M; } else { y += hPx / ratio + 6; }
+            }
+          }
+        });
+
+        const safeName = String(parts.title || "exam").replace(/[\\/:*?"<>|]+/g, "_").trim() || "exam";
+        pdf.save(safeName + " - تحليل الإجابات.pdf");
+      } catch (err) {
+        console.error("PDF generation failed:", err);
+        alert("تعذر تجهيز ملف الـ PDF. اتأكد إن النت شغال وجرّب تاني. ولو فاتح الموقع من جوه تطبيق (واتساب/فيسبوك) افتحه في Safari أو Chrome.");
+      } finally {
+        if (root) root.remove();
+        overlay.remove();
+        window.__pdfBusy = false;
+      }
+    };
+
+    window.askDoctorTutor = () => {
+      const input = document.getElementById("tutorInput");
+      if (!input) return;
+      const qText = input.value.trim();
+      if (!qText) return;
+      state.tutorMessages.push({ sender: "student", text: qText });
+      input.value = "";
+
+      const exam = state.activeExam;
+      const lowerQ = qText.toLowerCase();
+      const matchedQ = Array.isArray(exam?.questions)
+        ? exam.questions.find(q => {
+            const topicMatch = q.topic && lowerQ.includes(String(q.topic).toLowerCase());
+            const wordMatch = q.question && String(q.question).toLowerCase().split(/\s+/).some(w => w.length > 4 && lowerQ.includes(w));
+            return topicMatch || wordMatch;
+          })
+        : null;
+
+      let reply = "";
+      if (matchedQ) {
+        const locText = [matchedQ.lecture, matchedQ.slide].filter(Boolean).join(" • ") || "المحاضرة";
+        reply = `بص يا دكتور بناءً على **${locText}** في نقطة **${matchedQ.topic || "الموضوع"}**:\n${matchedQ.arExplanation || matchedQ.enExplanation || ""}\n\nالخلاصة: ${matchedQ.takeaway || matchedQ.options?.[matchedQ.correctIndex] || ""}`;
+      } else {
+        reply = "المعلومة دي مش موجودة بشكل واضح في ملفات المحاضرة المرفوعة لهذا الامتحان، ومش هضيف معلومة من خارج المنهج. اسألني في أي نقطة من أسئلة الامتحان وهشرحهالك من السلايد بتاعتها فوراً!";
+      }
+      state.tutorMessages.push({ sender: "doctor", text: reply });
+      render();
+    };
+
+    // Admin Modal Controls (SHA-256 Encrypted)
+    let adminUnlocked = false;
+    let adminExamMode = "json";
+
+    function showAdminBanner(msg, isError = false) {
+      const banner = document.getElementById("adminActionBanner");
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.className = isError
+        ? "p-3 rounded-xl text-xs font-bold ar bg-rose-950/90 text-rose-300 border border-rose-500/50"
+        : "p-3 rounded-xl text-xs font-bold ar bg-emerald-950/90 text-emerald-300 border border-emerald-500/50";
+      banner.classList.remove("hidden");
+      setTimeout(() => banner.classList.add("hidden"), 5000);
+    }
+
+    window.switchAdminTab = (tab) => {
+      const isAdd = tab === "add";
+      const isManage = tab === "manage";
+      const isCategories = tab === "categories";
+      const isSettings = tab === "settings";
+      document.getElementById("adminPanelAdd").classList.toggle("hidden", !isAdd);
+      document.getElementById("adminPanelManage").classList.toggle("hidden", !isManage);
+      document.getElementById("adminPanelCategories").classList.toggle("hidden", !isCategories);
+      document.getElementById("adminPanelSettings").classList.toggle("hidden", !isSettings);
+
+      document.getElementById("tabAdminAdd").className = isAdd
+        ? "py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition"
+        : "py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition";
+      document.getElementById("tabAdminManage").className = isManage
+        ? "py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white transition"
+        : "py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition";
+      document.getElementById("tabAdminCategories").className = isCategories
+        ? "py-2 rounded-xl text-xs font-extrabold bg-purple-600 text-white transition"
+        : "py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition";
+      document.getElementById("tabAdminSettings").className = isSettings
+        ? "py-2 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition"
+        : "py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition";
+
+      if (isManage) renderAdminPublishedList();
+      if (isCategories) renderAdminCategoriesEditor();
+      if (isSettings) {
+        const siteInput = document.getElementById("adminSiteNameInput");
+        if (siteInput) siteInput.value = state.siteTitle;
+      }
+    };
+
+    window.renderAdminCategoriesEditor = () => {
+      const subSelect = document.getElementById("adminCatRenameSubjectSelect");
+      const listEl = document.getElementById("adminCategoriesEditorList");
+      if (!subSelect || !listEl) return;
+      const subId = subSelect.value;
+      const sub = SUBJECT_CONFIG[subId];
+      if (!sub) return;
+
+      listEl.innerHTML = sub.categories.map(cat => {
+        const currentTitle = getCategoryDisplayTitle(subId, cat);
+        const isCustomized = Boolean(state.customCategoryTitles[`${subId}__${cat.id}`]);
+        return `
+          <div class="p-3 rounded-2xl bg-slate-900 border border-slate-700 space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>الاسم الافتراضي: <strong class="text-slate-300">${cat.arTitle}</strong></span>
+              ${isCustomized ? `<span class="text-purple-400 font-bold">✨ اسم معدّل</span>` : `<span>افتراضي</span>`}
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="catTitleInput_${subId}_${cat.id}" type="text" value="${currentTitle.replace(/"/g, '&quot;')}" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-600 text-xs text-white font-bold ar" />
+              <button onclick="saveCategoryCustomTitle('${subId}', '${cat.id}')" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold shrink-0">
+                💾 حفظ
+              </button>
+              ${isCustomized ? `
+                <button onclick="resetCategoryCustomTitle('${subId}', '${cat.id}')" title="استعادة الاسم الافتراضي" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold shrink-0">
+                  ↺
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.saveCategoryCustomTitle = async (subjectId, categoryId) => {
+      const inputEl = document.getElementById(`catTitleInput_${subjectId}_${categoryId}`);
+      if (!inputEl) return;
+      const newTitle = inputEl.value.trim();
+      if (!newTitle) {
+        showAdminBanner("❌ من فضلك اكتب اسم الخانة أولاً!", true);
+        return;
+      }
+
+      const key = `${subjectId}__${categoryId}`;
+      state.customCategoryTitles[key] = newTitle;
+      try {
+        localStorage.setItem(CACHE_KEY_CAT_TITLES, JSON.stringify(state.customCategoryTitles));
+      } catch (e) {}
+
+      updateAdminCategoryOptions();
+      renderAdminPublishedList();
+      renderAdminCategoriesEditor();
+      safeRender();
+
+      if (db) {
+        try {
+          await setDoc(doc(db, "artifacts", STORAGE_APP_ID, "public", "data", "site_settings", "config"), {
+            customCategoryTitles: state.customCategoryTitles,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          showAdminBanner(`✅ تم تغيير اسم الخانة إلى "${newTitle}" وتحديثه عند كل الطلاب!`);
+        } catch (e) {
+          showAdminBanner("✅ تم الحفظ محلياً (ملاحظة السحابة: " + e.message + ")");
+        }
+      }
+    };
+
+    window.resetCategoryCustomTitle = async (subjectId, categoryId) => {
+      const key = `${subjectId}__${categoryId}`;
+      delete state.customCategoryTitles[key];
+      try {
+        localStorage.setItem(CACHE_KEY_CAT_TITLES, JSON.stringify(state.customCategoryTitles));
+      } catch (e) {}
+
+      updateAdminCategoryOptions();
+      renderAdminPublishedList();
+      renderAdminCategoriesEditor();
+      safeRender();
+
+      if (db) {
+        try {
+          await setDoc(doc(db, "artifacts", STORAGE_APP_ID, "public", "data", "site_settings", "config"), {
+            customCategoryTitles: state.customCategoryTitles,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          showAdminBanner("✅ تم استعادة الاسم الافتراضي للخانة!");
+        } catch (e) {}
+      }
+    };
+
+    window.saveSiteSettings = async () => {
+      const newTitle = document.getElementById("adminSiteNameInput").value.trim();
+      if (!newTitle) {
+        showAdminBanner("❌ من فضلك اكتب اسم الموقع أولاً!", true);
+        return;
+      }
+      state.siteTitle = newTitle;
+      localStorage.setItem("therapystation_sitename", newTitle);
+      updateSiteTitleUI();
+      safeRender();
+      if (db) {
+        try {
+          await setDoc(doc(db, "artifacts", STORAGE_APP_ID, "public", "data", "site_settings", "config"), {
+            siteTitle: newTitle,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          showAdminBanner(`✅ تم تغيير اسم الموقع إلى "${newTitle}" عند كل الطلاب بنجاح!`);
+        } catch (e) {
+          showAdminBanner("✅ تم الحفظ محلياً (ملاحظة السحابة: " + e.message + ")");
+        }
+      }
+    };
+
+    window.updateAdminPassword = async () => {
+      const newPass = document.getElementById("adminNewPassInput").value.trim();
+      const confirmPass = document.getElementById("adminConfirmPassInput").value.trim();
+      if (!newPass || newPass.length < 8) {
+        showAdminBanner("❌ الباسورد الجديد يجب أن يكون 8 أحرف/أرقام على الأقل!", true);
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showAdminBanner("❌ الباسورد غير متطابق في الخانتين!", true);
+        return;
+      }
+      if (!auth || !auth.currentUser) {
+        showAdminBanner("❌ لازم تسجل دخول الأدمن الأول.", true);
+        return;
+      }
+      try {
+        await updatePassword(auth.currentUser, newPass);
+        document.getElementById("adminNewPassInput").value = "";
+        document.getElementById("adminConfirmPassInput").value = "";
+        showAdminBanner("✅ تم تغيير باسورد الأدمن بنجاح!");
+      } catch (e) {
+        if (e && e.code === "auth/requires-recent-login") {
+          showAdminBanner("⚠️ سجّل خروج (Logout) وادخل تاني، وبعدها غيّر الباسورد.", true);
+        } else {
+          showAdminBanner("❌ تعذر تغيير الباسورد: " + (e.message || e), true);
+        }
+      }
+    };
+
+    window.setAdminExamMode = (mode) => {
+      adminExamMode = mode;
+      const isJson = mode === "json";
+      document.getElementById("jsonInputBox").classList.toggle("hidden", !isJson);
+      document.getElementById("htmlInputBox").classList.toggle("hidden", isJson);
+      document.getElementById("modeJsonBtn").className = isJson
+        ? "py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 text-white border border-emerald-400"
+        : "py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700";
+      document.getElementById("modeHtmlBtn").className = !isJson
+        ? "py-2 px-3 rounded-xl text-xs font-extrabold bg-sky-600 text-white border border-sky-400"
+        : "py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700";
+    };
+
+    window.handleHtmlFileUpload = (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = e.target.result || "";
+        document.getElementById("adminHtmlInput").value = text;
+        const statusEl = document.getElementById("htmlFileStatus");
+        if (statusEl) {
+          statusEl.textContent = `✅ تم تحميل الملف بنجاح: ${file.name} (${Math.round(text.length / 1024)} KB)`;
+          statusEl.classList.remove("hidden");
+        }
+        const titleInput = document.getElementById("adminExamTitle");
+        if (titleInput && !titleInput.value.trim()) {
+          titleInput.value = file.name.replace(/\.[^/.]+$/, "");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    window.openAdminModal = () => {
+      document.getElementById("adminModal").classList.remove("hidden");
+      if (adminUnlocked) {
+        document.getElementById("adminLockBox").classList.add("hidden");
+        document.getElementById("adminFormBox").classList.remove("hidden");
+        updateAdminCategoryOptions();
+        renderAdminPublishedList();
+        renderAdminCategoriesEditor();
+      } else {
+        setTimeout(() => document.getElementById("adminPinInput")?.focus(), 50);
+      }
+    };
+
+    window.closeAdminModal = () => {
+      document.getElementById("adminModal").classList.add("hidden");
+    };
+
+    function showAdminPanelUnlocked() {
+      adminUnlocked = true;
+      const pinInput = document.getElementById("adminPinInput");
+      if (pinInput) pinInput.value = "";
+      document.getElementById("adminPinError").classList.add("hidden");
+      document.getElementById("adminLockBox").classList.add("hidden");
+      document.getElementById("adminFormBox").classList.remove("hidden");
+      updateAdminCategoryOptions();
+      renderAdminPublishedList();
+      renderAdminCategoriesEditor();
+    }
+
+    window.unlockAdmin = async () => {
+      const email = (document.getElementById("adminEmailInput")?.value || "").trim();
+      const pin = document.getElementById("adminPinInput")?.value || "";
+      const errEl = document.getElementById("adminPinError");
+      if (!email || !pin) return;
+      if (!auth) {
+        errEl.textContent = "❌ Firebase Auth not available.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, pin);
+        const ADMIN_EMAILS = ["menna@gmail.com", "3marking5651@gmail.com", "abdoadmin@gmail.com"];
+        const signedEmail = String((cred.user && cred.user.email) || "").toLowerCase();
+        if (!ADMIN_EMAILS.includes(signedEmail)) {
+          await signOut(auth);
+          errEl.textContent = "❌ This account is not an admin.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        showAdminPanelUnlocked();
+      } catch (e) {
+        errEl.textContent = "❌ Incorrect email or password.";
+        errEl.classList.remove("hidden");
+      }
+    };
+
+    window.logoutAdmin = async () => {
+      try { if (auth) await signOut(auth); } catch (e) {}
+      adminUnlocked = false;
+      document.getElementById("adminFormBox").classList.add("hidden");
+      document.getElementById("adminLockBox").classList.remove("hidden");
+    };
+
+    if (auth) {
+      onAuthStateChanged(auth, (user) => {
+        if (user && !adminUnlocked) adminUnlocked = true;
+        if (!user) adminUnlocked = false;
+      });
+    }
+
+    window.updateAdminCategoryOptions = () => {
+      const subSelect = document.getElementById("adminSubjectSelect");
+      const catSelect = document.getElementById("adminCategorySelect");
+      if (!subSelect || !catSelect) return;
+      const subId = subSelect.value;
+      const sub = SUBJECT_CONFIG[subId];
+      if (!sub) return;
+      catSelect.innerHTML = sub.categories
+        .map(c => `<option value="${c.id}">${getCategoryDisplayTitle(subId, c)}</option>`)
+        .join("");
+    };
+
+    window.moveCloudExamCategory = async (examId, pathAppId, newCatId) => {
+      if (!db || !newCatId) return;
+      try {
+        await updateDoc(doc(db, "artifacts", pathAppId || STORAGE_APP_ID, "public", "data", "exams", examId), {
+          categoryId: newCatId
+        });
+        const target = state.cloudExams.find(e => e.id === examId);
+        if (target) target.categoryId = newCatId;
+        saveExamsToLocalCache(state.cloudExams, null);
+        await bumpCloudSyncVersion();
+        safeRender();
+        showAdminBanner("✅ تم نقل الامتحان للخانة الجديدة بنجاح!");
+      } catch (e) {
+        showAdminBanner("❌ فشل نقل الامتحان: " + e.message, true);
+      }
+    };
+
+    window.renameCloudExam = async (examId, pathAppId) => {
+      const inputEl = document.getElementById(`renameInput_${examId}`);
+      if (!db || !inputEl) return;
+      const newTitle = inputEl.value.trim();
+      if (!newTitle) {
+        showAdminBanner("❌ من فضلك اكتب اسم الامتحان الجديد أولاً!", true);
+        return;
+      }
+      try {
+        await updateDoc(doc(db, "artifacts", pathAppId || STORAGE_APP_ID, "public", "data", "exams", examId), {
+          title: newTitle
+        });
+        const target = state.cloudExams.find(e => e.id === examId);
+        if (target) target.title = newTitle;
+        saveExamsToLocalCache(state.cloudExams, null);
+        await bumpCloudSyncVersion();
+        safeRender();
+        showAdminBanner(`✅ تم تغيير اسم الامتحان إلى "${newTitle}" بنجاح!`);
+      } catch (e) {
+        showAdminBanner("❌ فشل تعديل اسم الامتحان: " + e.message, true);
+      }
+    };
+
+    window.deleteCloudExam = async (examId, pathAppId) => {
+      if (!db) return;
+      try {
+        const targetAppId = pathAppId || STORAGE_APP_ID;
+        await deleteDoc(doc(db, "artifacts", targetAppId, "public", "data", "exams", examId));
+        deleteDoc(doc(db, "artifacts", targetAppId, "public", "data", "exam_payloads", examId)).catch(() => {});
+        payloadMemoryCache.delete(examId);
+        if (runtimeAppId && runtimeAppId !== STORAGE_APP_ID) {
+          deleteDoc(doc(db, "artifacts", runtimeAppId, "public", "data", "exams", examId)).catch(() => {});
+          deleteDoc(doc(db, "artifacts", runtimeAppId, "public", "data", "exam_payloads", examId)).catch(() => {});
+        }
+        state.cloudExams = state.cloudExams.filter(e => e.id !== examId);
+        saveExamsToLocalCache(state.cloudExams, null);
+        await bumpCloudSyncVersion();
+        renderAdminPublishedList();
+        safeRender();
+        showAdminBanner("✅ تم مسح الامتحان نهائياً من السحابة ومن عند كل الطلاب!");
+      } catch (e) {
+        showAdminBanner("❌ فشل المسح: " + e.message, true);
+      }
+    };
+
+    window.askDeleteAllExams = () => {
+      document.getElementById("confirmDeleteAllBox").classList.remove("hidden");
+    };
+
+    window.cancelDeleteAllExams = () => {
+      document.getElementById("confirmDeleteAllBox").classList.add("hidden");
+    };
+
+    window.executeDeleteAllExams = async () => {
+      document.getElementById("confirmDeleteAllBox").classList.add("hidden");
+      if (!db || state.cloudExams.length === 0) return;
+      try {
+        for (const ex of state.cloudExams) {
+          const targetAppId = ex._pathAppId || STORAGE_APP_ID;
+          await deleteDoc(doc(db, "artifacts", targetAppId, "public", "data", "exams", ex.id));
+          deleteDoc(doc(db, "artifacts", targetAppId, "public", "data", "exam_payloads", ex.id)).catch(() => {});
+          payloadMemoryCache.delete(ex.id);
+        }
+        state.cloudExams = [];
+        saveExamsToLocalCache([], null);
+        await bumpCloudSyncVersion();
+        renderAdminPublishedList();
+        safeRender();
+        showAdminBanner("✅ تم مسح جميع الامتحانات المنشورة بالكامل!");
+      } catch (e) {
+        showAdminBanner("❌ حدث خطأ أثناء المسح: " + e.message, true);
+      }
+    };
+
+    function renderAdminPublishedList() {
+      const countBadge = document.getElementById("adminManageCount");
+      if (countBadge) countBadge.textContent = state.cloudExams.length;
+
+      const listEl = document.getElementById("adminPublishedList");
+      if (!listEl) return;
+      if (state.cloudExams.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-6 ar">لا توجد امتحانات منشورة حالياً على السحابة.</div>`;
+        return;
+      }
+      listEl.innerHTML = state.cloudExams.map(ex => {
+        const subObj = SUBJECT_CONFIG[ex.subjectId];
+        const subLabel = subObj ? subObj.name : ex.subjectId;
+        const catChoices = subObj
+          ? subObj.categories.map(c => ({ id: c.id, label: getCategoryDisplayTitle(ex.subjectId, c) }))
+          : [];
+        const normalizedCatId = (ex.categoryId === "lectures_quiz1" || ex.categoryId === "lectures_quiz2")
+          ? "lectures"
+          : ex.categoryId;
+
+        return `
+          <div class="bg-slate-800/90 hover:bg-slate-800 px-3.5 py-3 rounded-2xl border border-slate-700 text-xs space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="truncate">
+                <div class="font-extrabold text-white truncate">${ex.title}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">
+                  <span class="text-amber-400 font-bold">${subLabel}</span> • ${ex.examMode === "html" ? "Custom HTML" : (ex.questions?.length || 0) + " Qs"}
+                </div>
+              </div>
+              <button onclick="deleteCloudExam('${ex.id}', '${ex._pathAppId || STORAGE_APP_ID}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold shrink-0 shadow">
+                🗑️ مسح
+              </button>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-700/70">
+              <span class="text-[11px] text-slate-300 font-bold shrink-0 ar">الاسم:</span>
+              <input id="renameInput_${ex.id}" type="text" value="${ex.title.replace(/"/g, '&quot;')}" class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-600 text-[11px] text-white font-bold" />
+              <button onclick="renameCloudExam('${ex.id}', '${ex._pathAppId || STORAGE_APP_ID}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shrink-0 ar">
+                ✏️ حفظ
+              </button>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-700/70">
+              <span class="text-[11px] text-slate-300 font-bold shrink-0 ar">نقل إلى:</span>
+              <select onchange="moveCloudExamCategory('${ex.id}', '${ex._pathAppId || STORAGE_APP_ID}', this.value)" class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-600 text-[11px] text-amber-300 font-bold ar">
+                ${catChoices.map(ch => `<option value="${ch.id}" ${normalizedCatId === ch.id ? "selected" : ""}>${ch.label}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.fillSampleJson = () => {
+      const sample = [
+        {
+          type: "mcq",
+          topic: "Strength-Duration Curve",
+          lecture: "Lecture 2",
+          slide: "Slide 14",
+          question: "Which parameter on the Strength-Duration curve represents the minimum current intensity required to excite a nerve with an infinitely long pulse duration?",
+          options: ["Chronaxie", "Rheobase", "Utilization Time", "Accommodation Quotient"],
+          correctIndex: 1,
+          enExplanation: "Rheobase is the minimum intensity (in mA or V) needed to elicit a threshold response when using a long-duration pulse.",
+          arExplanation: "الـ Rheobase هو أقل شدة تيار (Intensity) نحتاجها عشان نعمل استثارة للعصب لما نستخدم مدة نبضة طويلة.",
+          takeaway: "Rheobase = Minimum Intensity; Chronaxie = Double Rheobase Duration."
+        }
+      ];
+      document.getElementById("adminJsonInput").value = JSON.stringify(sample, null, 2);
+    };
+
+    window.publishNewExam = async () => {
+      const subjectId = document.getElementById("adminSubjectSelect").value;
+      const categoryId = document.getElementById("adminCategorySelect").value;
+      const title = document.getElementById("adminExamTitle").value.trim();
+      const slidesInfo = document.getElementById("adminExamSlides").value.trim();
+
+      if (!title) {
+        showAdminBanner("❌ من فضلك اكتب اسم الامتحان!", true);
+        return;
+      }
+
+      const publishBtn = document.getElementById("publishBtn");
+      publishBtn.disabled = true;
+      publishBtn.textContent = "⏳ Publishing to Cloud...";
+
+      try {
+        const examId = `exam_${Date.now()}`;
+        const examDocRef = doc(db, "artifacts", STORAGE_APP_ID, "public", "data", "exams", examId);
+
+        if (adminExamMode === "html") {
+          const customHtml = document.getElementById("adminHtmlInput").value.trim();
+          if (!customHtml || customHtml.length < 50) {
+            throw new Error("من فضلك الصق كود الـ HTML الكامل أو ارفع ملف HTML أولاً.");
+          }
+          const payloadDocRef = doc(db, "artifacts", STORAGE_APP_ID, "public", "data", "exam_payloads", examId);
+          await setDoc(payloadDocRef, {
+            customHtml,
+            updatedAt: new Date().toISOString()
+          });
+          const newMeta = {
+            subjectId,
+            categoryId,
+            title,
+            slidesInfo: slidesInfo || "Custom Interactive Exam",
+            examMode: "html",
+            hasSeparatePayload: true,
+            questions: [],
+            createdAt: new Date().toISOString()
+          };
+          await setDoc(examDocRef, newMeta);
+          payloadMemoryCache.set(examId, customHtml);
+          state.cloudExams.push({ id: examId, _pathAppId: STORAGE_APP_ID, ...newMeta });
+          document.getElementById("adminHtmlInput").value = "";
+        } else {
+          const rawJson = document.getElementById("adminJsonInput").value.trim();
+          if (!rawJson) {
+            throw new Error("من فضلك الصق أسئلة الـ JSON أولاً.");
+          }
+          const parsedQuestions = JSON.parse(rawJson);
+          if (!Array.isArray(parsedQuestions) || parsedQuestions.length === 0) {
+            throw new Error("JSON must be a non-empty array of questions.");
+          }
+          const newMeta = {
+            subjectId,
+            categoryId,
+            title,
+            slidesInfo: slidesInfo || `${parsedQuestions.length} Questions`,
+            examMode: "json",
+            questions: parsedQuestions,
+            createdAt: new Date().toISOString()
+          };
+          await setDoc(examDocRef, newMeta);
+          state.cloudExams.push({ id: examId, _pathAppId: STORAGE_APP_ID, ...newMeta });
+          document.getElementById("adminJsonInput").value = "";
+        }
+
+        saveExamsToLocalCache(state.cloudExams, null);
+        await bumpCloudSyncVersion();
+        document.getElementById("adminExamTitle").value = "";
+        document.getElementById("adminExamSlides").value = "";
+        closeAdminModal();
+        openSubject(subjectId);
+      } catch (e) {
+        showAdminBanner("❌ خطأ أثناء النشر: " + e.message, true);
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = "🚀 Publish Live to All Students (Same Link)";
+      }
+    };
+
+    function renderSubjectCardHtml(sub, isDarkHub) {
+      const count = state.cloudExams.filter(e => e.subjectId === sub.id).length;
+      const styles = {
+        electro: "bg-slate-950 text-white border-cyan-500/60 shadow-lg shadow-cyan-950/30 hover:border-cyan-400",
+        biomech: "bg-slate-900 text-amber-50 border-amber-500/60 shadow-lg shadow-amber-950/30 hover:border-amber-400",
+        thera: "bg-slate-950 text-emerald-50 border-teal-500/60 shadow-lg shadow-teal-950/30 hover:border-teal-400",
+        neuroanat: "bg-slate-950 text-purple-50 border-purple-500/60 shadow-lg shadow-purple-950/30 hover:border-purple-400",
+        neurophys: "bg-slate-950 text-indigo-50 border-indigo-500/60 shadow-lg shadow-indigo-950/30 hover:border-indigo-400",
+        eval: isDarkHub
+          ? "bg-slate-900 text-emerald-50 border-emerald-500/60 shadow-lg shadow-emerald-950/30 hover:border-emerald-400"
+          : "bg-white text-slate-900 border-emerald-200 hover:border-emerald-500 shadow-sm"
+      };
+      const cardStyle = styles[sub.id] || styles.eval;
+      const isCardDark = sub.id !== "eval" || isDarkHub;
+
+      return `
+        <div onclick="openSubject('${sub.id}')" class="subject-card cursor-pointer rounded-2xl border-2 p-5 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between ${cardStyle}">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-3xl">${sub.icon}</span>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full" style="background:${sub.accentHex}25; color:${sub.accentHex};">
+                ${count} Exams
+              </span>
+            </div>
+            <div class="text-[11px] font-bold uppercase tracking-wider opacity-60">${sub.code}</div>
+            <div class="flex items-baseline justify-between gap-2 mt-0.5">
+              <h3 class="text-lg sm:text-xl font-extrabold">${sub.name}</h3>
+              <span class="text-sm font-bold ar" style="color:${sub.accentHex};">${sub.arName}</span>
+            </div>
+            <p class="text-xs opacity-75 mt-2 leading-relaxed">${sub.tagline}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t ${isCardDark ? 'border-slate-800' : 'border-slate-100'} flex items-center justify-between text-xs font-extrabold">
+            <span>Enter Subject Lab</span>
+            <span>→</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHubView() {
+      const isDarkHub = state.themeMode === "dark";
+      let syncBadge = `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">🟢 ${state.cloudExams.length} Live Exams</span>`;
+      if (state.cloudStatus === "connecting") {
+        syncBadge = `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 animate-pulse">⏳ Syncing Cloud...</span>`;
+      } else if (state.cloudStatus === "error") {
+        syncBadge = `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800" title="${state.cloudErrorMsg}">⚠️ Cloud Offline</span>`;
+      }
+
+      return `
+        <div class="space-y-6 sm:space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl sm:text-4xl font-black tracking-wide ${isDarkHub ? 'luxury-brand-title-dark' : 'luxury-brand-title'}">${state.siteTitle}</h1>
+              <p class="text-xs sm:text-sm opacity-75 ar mt-1">اختر الفرقة الدراسية والترم للوصول إلى جميع المواد والامتحانات</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openAboutModal()" class="text-xs font-black px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 shadow-md shadow-emerald-900/25 ring-1 ring-emerald-300/60 transition ar">
+                ✨ عن المنصة — إيه الموقع ده؟
+              </button>
+              ${syncBadge}
+            </div>
+          </div>
+
+          <!-- Second Year Section Card -->
+          <section class="rounded-3xl border-2 p-5 sm:p-7 ${isDarkHub ? 'bg-slate-900/90 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900 shadow-sm'} space-y-5">
+            <div class="flex items-center justify-between border-b ${isDarkHub ? 'border-slate-800' : 'border-slate-100'} pb-4 ar">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center text-2xl shadow">
+                  🎓
+                </div>
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-500">Academic Year 2</span>
+                  <h2 class="text-xl sm:text-2xl font-black">سنة تانية (Second Year)</h2>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1.5 rounded-full ${isDarkHub ? 'bg-slate-800 text-emerald-400' : 'bg-emerald-50 text-emerald-700'}">
+                6 Subjects Active
+              </span>
+            </div>
+
+            <!-- Terms Grid inside Second Year -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 ar">
+              <!-- First Term -->
+              <div onclick="openTerm('second_term1')" class="cursor-pointer group rounded-2xl border-2 p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 ${isDarkHub ? 'bg-slate-950 border-emerald-500/60 hover:border-emerald-400 shadow-lg shadow-emerald-950/30' : 'bg-gradient-to-br from-emerald-50/80 to-white border-emerald-300 hover:border-emerald-500 shadow-sm'} flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-500">🟢 متاح الآن</span>
+                    <span class="text-2xl">📘</span>
+                  </div>
+                  <h3 class="text-xl sm:text-2xl font-black">الترم الأول (First Term)</h3>
+                  <p class="text-xs opacity-75 mt-1.5 leading-relaxed">
+                    يشمل <strong>مواد الـ Basics</strong> (Evaluation, Therapeutic Exercise, Electrotherapy) + <strong>Biomechanics, Neuroanatomy, Neurophysiology</strong>.
+                  </p>
+                </div>
+                <div class="pt-3 border-t ${isDarkHub ? 'border-slate-800' : 'border-emerald-200/70'} flex items-center justify-between text-xs font-extrabold text-emerald-500">
+                  <span>دخول مواد الترم الأول (6 مواد)</span>
+                  <span>←</span>
+                </div>
+              </div>
+
+              <!-- Second Term (Placeholder for future) -->
+              <div onclick="openTerm('second_term2')" class="cursor-pointer rounded-2xl border-2 p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 ${isDarkHub ? 'bg-slate-950/60 border-slate-800 hover:border-slate-600' : 'bg-slate-50 border-slate-200 hover:border-slate-400'} flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-extrabold px-3 py-1 rounded-full ${isDarkHub ? 'bg-slate-800 text-amber-400' : 'bg-amber-100 text-amber-800'}">⏳ قريباً</span>
+                    <span class="text-2xl">📙</span>
+                  </div>
+                  <h3 class="text-xl sm:text-2xl font-black">الترم الثاني (Second Term)</h3>
+                  <p class="text-xs opacity-75 mt-1.5 leading-relaxed">
+                    مجهّز لإضافة مواد وامتحانات الترم الثاني فور بداية الدراسة.
+                  </p>
+                </div>
+                <div class="pt-3 border-t ${isDarkHub ? 'border-slate-800' : 'border-slate-200'} flex items-center justify-between text-xs font-extrabold opacity-70">
+                  <span>عرض حالة الترم الثاني</span>
+                  <span>←</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderTermView() {
+      const isDarkHub = state.themeMode === "dark";
+
+      if (state.activeTermId === "second_term2") {
+        return `
+          <div class="space-y-6 ar">
+            <div class="rounded-3xl border-2 p-6 sm:p-8 ${isDarkHub ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900'} flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-500/20 text-amber-500">سنة تانية • الترم الثاني</span>
+                <h1 class="text-2xl sm:text-3xl font-black mt-2">الترم الثاني (Second Term)</h1>
+                <p class="text-xs sm:text-sm opacity-75 mt-1">سيتم تفعيل وإضافة مواد الترم الثاني هنا قريباً.</p>
+              </div>
+              <button onclick="goBackStep()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border border-current/25 hover:bg-white/10 transition">
+                → رجوع للرئيسية
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const basicsSubjects = ["eval", "thera", "electro"].map(id => SUBJECT_CONFIG[id]);
+      const coreSubjects = ["biomech", "neuroanat", "neurophys"].map(id => SUBJECT_CONFIG[id]);
+
+      return `
+        <div class="space-y-8">
+          <!-- Term Header -->
+          <div class="rounded-3xl border-2 p-5 sm:p-7 ${isDarkHub ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900 shadow-sm'} flex flex-wrap items-center justify-between gap-4">
+            <div class="ar">
+              <div class="text-xs font-extrabold text-emerald-500">🎓 سنة تانية (Second Year) ➔ الترم الأول</div>
+              <h1 class="text-xl sm:text-3xl font-black mt-1">مواد الترم الأول (First Term Subjects)</h1>
+              <p class="text-xs sm:text-sm opacity-75 mt-1">مقسّمة إلى مجموعة مواد الـ Basics وباقي المواد الأساسية</p>
+            </div>
+            <button onclick="goBackStep()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border border-current/25 hover:bg-white/10 transition flex items-center gap-1.5">
+              <span>←</span> <span>رجوع</span>
+            </button>
+          </div>
+
+          <!-- GROUP 1: BASICS BUNDLE (Evaluation + Therapeutic Exercise + Electrotherapy) -->
+          <section class="rounded-3xl border-2 p-5 sm:p-7 ${isDarkHub ? 'bg-slate-900/70 border-teal-500/40' : 'bg-teal-50/40 border-teal-200'} space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b ${isDarkHub ? 'border-slate-800' : 'border-teal-200/70'} ar">
+              <div>
+                <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-teal-500/20 text-teal-500">🧩 BUNDLE</span>
+                <h2 class="text-lg sm:text-2xl font-black mt-1 ${isDarkHub ? 'text-white' : 'text-slate-900'}">مواد الـ Basics (Evaluation • Therapeutic • Electro)</h2>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full ${isDarkHub ? 'bg-slate-800 text-teal-300' : 'bg-white text-teal-800 border border-teal-200'}">
+                3 Subjects
+              </span>
+            </div>
+
+            <div class="device-grid grid grid-cols-1 md:grid-cols-3 gap-5">
+              ${basicsSubjects.map(sub => renderSubjectCardHtml(sub, isDarkHub)).join("")}
+            </div>
+          </section>
+
+          <!-- GROUP 2: CORE SUBJECTS (Biomechanics + Neuroanatomy + Neurophysiology) -->
+          <section class="rounded-3xl border-2 p-5 sm:p-7 ${isDarkHub ? 'bg-slate-900/70 border-indigo-500/40' : 'bg-indigo-50/30 border-indigo-200'} space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b ${isDarkHub ? 'border-slate-800' : 'border-indigo-200/70'} ar">
+              <div>
+                <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-400">🧠 CORE SCIENCES</span>
+                <h2 class="text-lg sm:text-2xl font-black mt-1 ${isDarkHub ? 'text-white' : 'text-slate-900'}">باقي مواد الترم الأول (Biomechanics • Neuroanatomy • Neurophysiology)</h2>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full ${isDarkHub ? 'bg-slate-800 text-indigo-300' : 'bg-white text-indigo-800 border border-indigo-200'}">
+                3 Subjects
+              </span>
+            </div>
+
+            <div class="device-grid grid grid-cols-1 md:grid-cols-3 gap-5">
+              ${coreSubjects.map(sub => renderSubjectCardHtml(sub, isDarkHub)).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSubjectView() {
+      const sub = SUBJECT_CONFIG[state.activeSubjectId];
+      const subExams = state.cloudExams.filter(e => e.subjectId === sub.id);
+
+      return `
+        <div class="space-y-6 sm:space-y-8">
+          <div class="rounded-3xl p-5 sm:p-8 ${sub.cardClass}">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 text-xs font-extrabold px-3 py-1 rounded-full mb-2" style="background-color: ${sub.accentHex}25; color: ${sub.accentHex};">
+                  <span>${sub.icon}</span>
+                  <span>${sub.code} • IMMERSIVE LAB MODE</span>
+                </div>
+                <h1 class="text-xl sm:text-4xl font-extrabold flex items-center gap-2.5">
+                  <span>${sub.name}</span>
+                  <span class="text-lg sm:text-2xl ar" style="color: ${sub.accentHex};">(${sub.arName})</span>
+                </h1>
+                <p class="text-xs sm:text-sm opacity-80 mt-1.5">${sub.tagline}</p>
+              </div>
+              <button onclick="goBackStep()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border border-current/25 hover:bg-white/10 transition flex items-center gap-1.5">
+                <span>←</span> <span>رجوع للمواد</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-6 sm:space-y-8">
+            ${sub.categories.map(cat => {
+              const catExams = cat.id === "lectures"
+                ? subExams.filter(e => e.categoryId === "lectures" || e.categoryId === "lectures_quiz1" || e.categoryId === "lectures_quiz2")
+                : subExams.filter(e => e.categoryId === cat.id);
+              const displayCatTitle = getCategoryDisplayTitle(sub.id, cat);
+
+              return `
+                <section class="rounded-3xl border-2 p-4 sm:p-6 ${cat.styleClass} transition-all">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-current/10">
+                    <div>
+                      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${sub.isDark ? 'bg-black/30' : 'bg-slate-200/70 text-slate-800'}">${cat.badge}</span>
+                      <h3 class="text-lg sm:text-2xl font-black ar mt-1">${displayCatTitle}</h3>
+                      <p class="text-xs opacity-70">${cat.enSub}</p>
+                    </div>
+                    <span class="text-xs font-extrabold px-3 py-1 rounded-full border border-current/20">
+                      ${catExams.length} Available
+                    </span>
+                  </div>
+
+                  ${catExams.length === 0 ? `
+                    <div class="text-center py-6 opacity-75 text-xs sm:text-sm ar">
+                      لسه مفيش امتحانات مضافة في الخانة دي حالياً — أول ما الدكتور يرفع امتحان هيظهر هنا تلقائياً!
+                    </div>
+                  ` : `
+                    <div class="device-grid grid grid-cols-1 md:grid-cols-2 gap-4">
+                      ${catExams.map(ex => `
+                        <div class="rounded-2xl p-4 sm:p-5 border border-current/15 ${sub.isDark ? 'bg-black/15 hover:bg-black/25' : 'bg-slate-50 hover:bg-slate-100'} transition flex flex-col justify-between gap-4">
+                          <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:${sub.accentHex}20; color:${sub.accentHex};">
+                                ${ex.examMode === "html" ? "✨ Custom Interactive Exam" : `${ex.questions.length} Questions • No Timer`}
+                              </span>
+                              <span class="text-[11px] opacity-65 font-semibold">${ex.slidesInfo || ""}</span>
+                            </div>
+                            <h5 class="text-base sm:text-lg font-extrabold leading-snug">${ex.title}</h5>
+                          </div>
+
+                          <button onclick="launchEmbeddedExam('${ex.id}')" class="w-full py-3 rounded-xl font-extrabold text-xs sm:text-sm ${sub.isDark ? 'text-slate-950' : 'text-white'} shadow-md transition hover:brightness-110" style="background-color: ${sub.accentHex};">
+                            ▶ Start Interactive Exam Now
+                          </button>
+                        </div>
+                      `).join("")}
+                    </div>
+                  `}
+                </section>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamView() {
+      const exam = state.activeExam;
+      const sub = SUBJECT_CONFIG[exam.subjectId] || SUBJECT_CONFIG.electro;
+      const isDark = sub.isDark;
+
+      if (exam._loadingPayload) {
+        return `
+          <div class="rounded-3xl p-12 text-center ${sub.cardClass} space-y-3">
+            <div class="text-3xl animate-bounce">⚡</div>
+            <div class="text-base sm:text-lg font-extrabold">جاري تحميل الامتحان التفاعلي...</div>
+            <div class="text-xs opacity-70">Loading "${exam.title}" on demand...</div>
+          </div>
+        `;
+      }
+
+      if (exam.examMode === "html" && exam.customHtml) {
+        return `
+          <div id="floatingFocusExitBar" class="${state.focusMode ? "flex" : "hidden"} items-center justify-between gap-2 mb-3 px-4 py-2.5 rounded-2xl bg-amber-500 text-slate-950 shadow-lg">
+            <span class="text-xs font-black ar">🎯 وضع التركيز الكامل مفعّل — ${exam.title}</span>
+            <button onclick="toggleFocusMode()" class="px-3.5 py-1.5 rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 text-xs font-extrabold transition">
+              ✕ Exit Focus
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="goBackStep()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold ${isDark ? "bg-slate-800 text-slate-200 hover:bg-slate-700" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"} flex items-center gap-1.5">
+                <span>←</span> <span>رجوع لـ ${sub.name}</span>
+              </button>
+              <button onclick="toggleFocusMode()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${state.focusMode ? "bg-amber-500 text-slate-950 border-amber-300 shadow" : (isDark ? "bg-slate-900 text-amber-300 border-amber-500/40 hover:bg-slate-800" : "bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100")}">
+                <span>🎯</span> <span id="focusModeBtnLabel">${state.focusMode ? "Exit Focus" : "Focus Mode"}</span>
+              </button>
+              <button onclick="downloadExamFramePdf()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 ar">
+                <span>📄</span> <span>حمّل نتيجتك PDF</span>
+              </button>
+            </div>
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full" style="background:${sub.accentHex}20; color:${sub.accentHex};">
+              ✨ ${exam.title}
+            </span>
+          </div>
+          <div class="w-full rounded-3xl overflow-hidden shadow-2xl border ${isDark ? "border-slate-700" : "border-slate-200"}" style="height: ${state.focusMode ? "88vh" : "82vh"};">
+            <iframe id="customExamFrame" class="w-full h-full border-0 bg-white" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+          </div>
+        `;
+      }
+
+      const q = exam.questions[state.currentQIndex];
+      const ansState = state.answers[state.currentQIndex] || {};
+      const isSubmitted = ansState.submitted === true;
+      const isCorrect = isSubmitted && ansState.selected === q.correctIndex;
+
+      return `
+        <div class="space-y-6">
+          <div id="floatingFocusExitBar" class="${state.focusMode ? "flex" : "hidden"} items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-amber-500 text-slate-950 shadow-lg">
+            <span class="text-xs font-black ar">🎯 وضع التركيز الكامل مفعّل — ${exam.title}</span>
+            <button onclick="toggleFocusMode()" class="px-3.5 py-1.5 rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 text-xs font-extrabold transition">
+              ✕ Exit Focus
+            </button>
+          </div>
+          <div class="rounded-2xl p-4 ${sub.cardClass} flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button onclick="goBackStep()" class="px-3 py-2 rounded-xl text-xs font-extrabold border border-current/25 hover:bg-white/10 transition flex items-center gap-1">
+                <span>←</span> <span>رجوع</span>
+              </button>
+              <div>
+                <div class="text-xs font-extrabold opacity-70">${sub.name} • ${q.lecture || ""} (${q.slide || ""})</div>
+                <h2 class="text-base sm:text-lg font-extrabold">${exam.title}</h2>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleFocusMode()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition flex items-center gap-1 ${state.focusMode ? "bg-amber-500 text-slate-950 border-amber-300 shadow" : "border-current/25 hover:bg-white/10"}">
+                <span>🎯</span> <span id="focusModeBtnLabel">${state.focusMode ? "Exit Focus" : "Focus Mode"}</span>
+              </button>
+              <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-500">⏱️ No Timer</span>
+              <button onclick="finishExam()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow">
+                Submit Exam
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 ${sub.cardClass}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+              <span class="font-extrabold">Smart Question Navigator (${state.currentQIndex + 1} / ${exam.questions.length})</span>
+              <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                <span class="px-2 py-0.5 rounded bg-emerald-500 text-white">Green = Correct</span>
+                <span class="px-2 py-0.5 rounded bg-rose-500 text-white">Red = Wrong</span>
+                <span class="px-2 py-0.5 rounded bg-orange-500 text-white">Orange = Selected</span>
+                <span class="px-2 py-0.5 rounded bg-amber-300 text-slate-950">Yellow = Unanswered</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${exam.questions.map((item, i) => {
+                const st = state.answers[i];
+                let colorClass = "bg-amber-300 text-slate-950";
+                if (st?.submitted) {
+                  colorClass = st.selected === item.correctIndex ? "bg-emerald-500 text-white" : "bg-rose-500 text-white";
+                } else if (st?.selected !== undefined) {
+                  colorClass = "bg-orange-500 text-white";
+                }
+                const ring = i === state.currentQIndex ? "ring-4 ring-sky-400 scale-110" : "";
+                return `
+                  <button onclick="jumpToQuestion(${i})" class="w-9 h-9 rounded-xl font-extrabold text-xs transition ${colorClass} ${ring}">
+                    ${i + 1}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="rounded-3xl p-5 sm:p-8 ${sub.cardClass} space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full" style="background:${sub.accentHex}25; color:${sub.accentHex};">
+                Question ${state.currentQIndex + 1} • ${q.type === "tf" ? "True / False" : "MCQ"}
+              </span>
+              <span class="text-xs font-bold opacity-70">${q.topic || ""}</span>
+            </div>
+
+            <h3 class="text-base sm:text-xl font-extrabold leading-relaxed">${q.question}</h3>
+
+            <div class="space-y-3">
+              ${q.options.map((opt, idx) => {
+                const selected = ansState.selected === idx;
+                let btnStyle = isDark
+                  ? "border-slate-700 bg-slate-800/70 hover:border-slate-500"
+                  : "border-slate-200 bg-slate-50 hover:border-emerald-400";
+
+                if (isSubmitted) {
+                  if (idx === q.correctIndex) {
+                    btnStyle = "border-emerald-500 bg-emerald-500/20 text-emerald-500 font-extrabold";
+                  } else if (selected && idx !== q.correctIndex) {
+                    btnStyle = "border-rose-500 bg-rose-500/20 text-rose-500 font-extrabold";
+                  }
+                } else if (selected) {
+                  btnStyle = "border-orange-500 bg-orange-500/20 font-extrabold";
+                }
+
+                return `
+                  <button onclick="selectOption(${idx})" ${isSubmitted ? "disabled" : ""} class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3 ${btnStyle}">
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black border border-current/30">
+                      ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span class="text-sm sm:text-base">${opt}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-current/10">
+              <button onclick="jumpToQuestion(${Math.max(0, state.currentQIndex - 1)})" ${state.currentQIndex === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl text-xs font-extrabold border border-current/25 disabled:opacity-40">
+                ← Previous
+              </button>
+
+              ${!isSubmitted ? `
+                <div class="flex flex-col items-center gap-1.5">
+                  <button onclick="submitCurrentQuestion()" class="px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold ${isDark ? 'text-slate-950' : 'text-white'} shadow-lg" style="background-color:${sub.accentHex};">
+                    ✓ Submit Answer
+                  </button>
+                  <span id="jsonSelectWarning" class="hidden text-xs font-extrabold text-amber-500 ar">⚠️ اختر إجابة أولاً قبل التأكيد!</span>
+                </div>
+              ` : `
+                <span class="text-xs sm:text-sm font-extrabold ${isCorrect ? "text-emerald-500" : "text-rose-500"}">
+                  ${isCorrect ? "✅ Correct Answer!" : "❌ Incorrect — Review Explanation Below"}
+                </span>
+              `}
+
+              <button onclick="jumpToQuestion(${Math.min(exam.questions.length - 1, state.currentQIndex + 1)})" ${state.currentQIndex === exam.questions.length - 1 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl text-xs font-extrabold border border-current/25 disabled:opacity-40">
+                Next →
+              </button>
+            </div>
+
+            ${isSubmitted ? `
+              <div class="mt-6 rounded-2xl p-5 border-2 ${isCorrect ? "border-emerald-500/50 bg-emerald-500/10" : "border-rose-500/50 bg-rose-500/10"} space-y-4">
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wider opacity-75 mb-1">📘 Academic Explanation (${q.lecture || ""} • ${q.slide || ""})</div>
+                  <p class="text-xs sm:text-sm leading-relaxed">${q.enExplanation || ""}</p>
+                </div>
+                <div class="pt-3 border-t border-current/15 ar">
+                  <div class="text-xs font-extrabold text-amber-500 mb-1">🇪🇬 الشرح المبسط بالمصري:</div>
+                  <p class="text-sm leading-relaxed">${q.arExplanation || ""}</p>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResultsView() {
+      const exam = state.activeExam;
+      const sub = SUBJECT_CONFIG[exam.subjectId] || SUBJECT_CONFIG.electro;
+      let correct = 0, incorrect = 0, unanswered = 0;
+
+      exam.questions.forEach((q, idx) => {
+        const st = state.answers[idx];
+        if (!st || st.selected === undefined) unanswered++;
+        else if (st.selected === q.correctIndex) correct++;
+        else incorrect++;
+      });
+
+      const pct = exam.questions.length ? Math.round((correct / exam.questions.length) * 100) : 0;
+      let statusBanner = "";
+      if (pct >= 85) statusBanner = "🏆 EXCELLENT – READY FOR THE NEXT LECTURE";
+      else if (pct >= 70) statusBanner = "👍 GOOD – REVIEW WEAK TOPICS";
+      else statusBanner = "⚠️ RETURN TO STUDY – THIS LECTURE NEEDS MORE REVISION";
+
+      const filteredQuestions = exam.questions
+        .map((q, idx) => ({ q, idx, st: state.answers[idx] }))
+        .filter(({ q, st }) => {
+          if (state.reviewFilter === "incorrect") return st && st.selected !== undefined && st.selected !== q.correctIndex;
+          if (state.reviewFilter === "unanswered") return !st || st.selected === undefined;
+          return true;
+        });
+
+      return `
+        <div class="space-y-8">
+          <div class="rounded-3xl p-6 sm:p-8 ${sub.cardClass} text-center space-y-4">
+            <button onclick="downloadResultsPdf()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base shadow-lg ar">
+              📄 حمّل تحليل إجاباتك PDF (الأخطاء + الشرح + ركّز على إيه)
+            </button>
+            <div class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-500">
+              ${statusBanner}
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black">${correct} / ${exam.questions.length} (${pct}%)</h2>
+            <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-extrabold">
+              <span class="text-emerald-500">✅ Correct: ${correct}</span>
+              <span class="text-rose-500">❌ Incorrect: ${incorrect}</span>
+              <span class="text-amber-500">⏳ Unanswered: ${unanswered}</span>
+            </div>
+            <div class="pt-3 flex flex-wrap justify-center gap-3">
+              <button onclick="goBackStep()" class="px-5 py-2.5 rounded-xl border border-current/30 font-extrabold text-xs">
+                ← رجوع للامتحان
+              </button>
+              <button onclick="launchEmbeddedExam('${exam.id}')" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">
+                🔄 Retake Exam
+              </button>
+              <button onclick="openSubject('${sub.id}')" class="px-5 py-2.5 rounded-xl border border-current/30 font-extrabold text-xs">
+                📚 Back to ${sub.name}
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl p-6 ${sub.cardClass} space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg sm:text-xl font-black ar">🩺 MY PERSONAL AI TUTOR – الدكتور اللي بيشرحلي</h3>
+              <span class="text-xs font-bold opacity-70">Strict Lecture-Grounded</span>
+            </div>
+            <div class="space-y-3 max-h-64 overflow-y-auto p-3 rounded-2xl bg-black/10">
+              ${state.tutorMessages.map(m => `
+                <div class="p-3 rounded-2xl text-xs sm:text-sm ar ${m.sender === "doctor" ? "bg-emerald-500/15 border border-emerald-500/30" : "bg-slate-800 text-amber-200"}">
+                  <div class="font-extrabold mb-1">${m.sender === "doctor" ? "🩺 الدكتور:" : "👨‍🎓 إنت:"}</div>
+                  <div class="whitespace-pre-line leading-relaxed">${m.text}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="flex gap-2">
+              <input id="tutorInput" type="text" onkeydown="if(event.key==='Enter') askDoctorTutor()" placeholder="اسأل الدكتور: ليه إجابتي غلط؟ أو اشرحلي نقطة معينة..." class="flex-1 px-4 py-3 rounded-xl bg-black/10 border border-current/20 text-xs sm:text-sm ar focus:outline-none" />
+              <button onclick="askDoctorTutor()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">
+                اسأل
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl p-6 ${sub.cardClass} space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-lg font-extrabold">COMPLETE MISTAKE ANALYSIS &amp; REVISION CENTER</h3>
+              <div class="flex gap-2 text-xs font-extrabold">
+                <button onclick="setReviewFilter('all')" class="px-3 py-1.5 rounded-xl ${state.reviewFilter === 'all' ? 'bg-emerald-600 text-white' : 'bg-black/10'}">All (${exam.questions.length})</button>
+                <button onclick="setReviewFilter('incorrect')" class="px-3 py-1.5 rounded-xl ${state.reviewFilter === 'incorrect' ? 'bg-rose-600 text-white' : 'bg-black/10'}">Incorrect (${incorrect})</button>
+                <button onclick="setReviewFilter('unanswered')" class="px-3 py-1.5 rounded-xl ${state.reviewFilter === 'unanswered' ? 'bg-amber-500 text-slate-950' : 'bg-black/10'}">Unanswered (${unanswered})</button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              ${filteredQuestions.map(({ q, idx, st }) => {
+                const studentAns = st && st.selected !== undefined ? q.options[st.selected] : "Unanswered";
+                const correctAns = q.options[q.correctIndex];
+                return `
+                  <div class="p-4 rounded-2xl border border-current/15 bg-black/5 space-y-2">
+                    <div class="text-xs font-extrabold opacity-75">Q${idx + 1} • ${q.topic || ""} (${q.lecture || ""} - ${q.slide || ""})</div>
+                    <div class="font-bold text-sm sm:text-base">${q.question}</div>
+                    <div class="text-xs font-bold text-rose-500">Your Answer: ${studentAns}</div>
+                    <div class="text-xs font-bold text-emerald-500">Correct Answer: ${correctAns}</div>
+                    <p class="text-xs opacity-85 pt-1">${q.enExplanation || ""}</p>
+                    <p class="text-xs text-amber-600 ar pt-1">🇪🇬 ${q.arExplanation || ""}</p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById("appRoot");
+      const homeBtn = document.getElementById("homeNavBtn");
+      const backBtn = document.getElementById("topBackArrowBtn");
+      applyFocusModeUI();
+
+      if (state.view === "hub") {
+        homeBtn.classList.add("hidden");
+        if (backBtn) {
+          backBtn.classList.add("hidden");
+          backBtn.classList.remove("flex");
+        }
+        root.innerHTML = renderHubView();
+      } else if (state.view === "term") {
+        homeBtn.classList.remove("hidden");
+        if (backBtn) {
+          backBtn.classList.remove("hidden");
+          backBtn.classList.add("flex");
+        }
+        root.innerHTML = renderTermView();
+      } else if (state.view === "subject") {
+        homeBtn.classList.remove("hidden");
+        if (backBtn) {
+          backBtn.classList.remove("hidden");
+          backBtn.classList.add("flex");
+        }
+        root.innerHTML = renderSubjectView();
+      } else if (state.view === "exam") {
+        homeBtn.classList.remove("hidden");
+        if (backBtn) {
+          backBtn.classList.remove("hidden");
+          backBtn.classList.add("flex");
+        }
+        if (state.activeExam && state.activeExam.examMode === "html" && state.activeExam.customHtml && state.mountedHtmlExamId === state.activeExam.id && document.getElementById("customExamFrame")) {
+          return;
+        }
+        root.innerHTML = renderExamView();
+        if (state.activeExam && state.activeExam.examMode === "html" && state.activeExam.customHtml) {
+          const frame = document.getElementById("customExamFrame");
+          if (frame) {
+            state.mountedHtmlExamId = state.activeExam.id;
+            frame.src = buildSafeHtmlBlobUrl(state.activeExam.customHtml);
+          }
+        }
+      } else if (state.view === "results") {
+        homeBtn.classList.remove("hidden");
+        if (backBtn) {
+          backBtn.classList.remove("hidden");
+          backBtn.classList.add("flex");
+        }
+        root.innerHTML = renderResultsView();
+      }
+    }
+
+    render();
+    initCloudExamsSync();
+  </script>
+</body>
+</html>
