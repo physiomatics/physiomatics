@@ -1652,7 +1652,59 @@
     `;
 
     // ---- Local answer analysis (no external AI, runs fully inside this page) ----
-    function buildReportParts() {
+    // ===== AI analysis endpoint (Cloudflare Worker). If it is empty/unreachable, the built-in analysis is used =====
+    const ANALYSIS_API_URL = "https://physio-analysis.3marking010.workers.dev";
+
+    function buildAnalysisPayload() {
+      const exam = state.activeExam;
+      const clip = (t, n) => String(t || "").slice(0, n);
+      return {
+        examTitle: clip(exam.title, 150),
+        subject: clip((SUBJECT_CONFIG[exam.subjectId] || {}).name, 80),
+        questions: exam.questions.map((q, idx) => {
+          const st = state.answers[idx];
+          const answered = st && st.selected !== undefined;
+          const isCorrect = !!(answered && st.selected === q.correctIndex);
+          return {
+            n: idx + 1,
+            topic: clip(q.topic, 120),
+            lecture: clip(q.lecture, 80),
+            slide: clip(q.slide, 80),
+            question: clip(q.question, 600),
+            options: (q.options || []).map(o => clip(o, 250)),
+            studentAnswer: answered ? clip(q.options[st.selected], 250) : null,
+            correctAnswer: clip(q.options[q.correctIndex], 250),
+            isCorrect,
+            reference: isCorrect ? "" : clip([q.enExplanation, q.arExplanation, q.takeaway].filter(Boolean).join(" | "), 900)
+          };
+        })
+      };
+    }
+
+    async function fetchAiAnalysis(payload) {
+      if (!ANALYSIS_API_URL) return null;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 60000);
+      try {
+        const r = await fetch(ANALYSIS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const data = await r.json();
+        if (!data || !Array.isArray(data.mistakes)) throw new Error("Unexpected response");
+        return data;
+      } catch (e) {
+        console.warn("AI analysis unavailable, using built-in analysis:", e);
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function buildReportParts(ai) {
       const exam = state.activeExam;
       if (!exam || !Array.isArray(exam.questions)) return null;
       const sub = SUBJECT_CONFIG[exam.subjectId] || {};
@@ -1700,6 +1752,7 @@
 
       // ---- generated reading of the student's performance
       const notes = [];
+      if (ai && ai.overall) notes.push(`🧠 ${pdfEsc(ai.overall)}`);
       if (strong.length) notes.push(`💪 نقاط قوتك: ${strong.slice(0, 6).map(t => pdfEsc(t.topic)).join("، ")}.`);
       if (weak.length) notes.push(`📉 أضعف نقاطك: ${weak.slice(0, 4).map(t => `${pdfEsc(t.topic)} (${t.right}/${t.total})`).join("، ")}.`);
       const worstLec = Object.values(lecStats).filter(l => l.bad > 0).sort((x, y) => (y.bad / y.total) - (x.bad / x.total) || y.bad - x.bad)[0];
@@ -1756,7 +1809,11 @@
         } else {
           whyWrong = `اخترت "${picked}"، لكن المطلوب في السؤال هو "${correctTxt}". ${slideExplain}`;
         }
-        const whyCorrect = notesArr[q.correctIndex] || (notesArr[pickedIdx] ? slideExplain : "");
+        let whyCorrect = notesArr[q.correctIndex] || (notesArr[pickedIdx] ? slideExplain : "");
+        const aiM = ai && Array.isArray(ai.mistakes) ? ai.mistakes.find(m => Number(m.index) === idx + 1) : null;
+        if (aiM && aiM.whyWrong) whyWrong = aiM.whyWrong;
+        if (aiM && aiM.whyCorrect) whyCorrect = aiM.whyCorrect;
+        const aiTip = aiM && aiM.tip ? aiM.tip : "";
 
         blocks.push({ html: `
           <div class="qbox">
@@ -1766,7 +1823,7 @@
             <div class="good">الإجابة الصحيحة: ${pdfEsc(correctTxt)}</div>
             <div class="why"><b>🔎 ليه إجابتك غلط؟</b> ${pdfEsc(whyWrong)}</div>
             ${whyCorrect ? `<div class="why2"><b>✅ ليه الإجابة الصح هي الصح؟</b> ${pdfEsc(whyCorrect)}</div>` : ""}
-            ${q.takeaway ? `<div class="tk">💡 الخلاصة: ${pdfEsc(q.takeaway)}</div>` : ""}
+            ${aiTip ? `<div class="tk">💡 ${pdfEsc(aiTip)}</div>` : (q.takeaway ? `<div class="tk">💡 الخلاصة: ${pdfEsc(q.takeaway)}</div>` : "")}
           </div>` });
       });
 
@@ -1778,8 +1835,24 @@
         const sx = lecStats[x], sy = lecStats[y];
         return (sy.bad / sy.total) - (sx.bad / sx.total) || sy.bad - sx.bad;
       });
-      if (!lecOrder.length) blocks.push({ html: `<div class="verdict">مفيش نقاط محتاجة مراجعة.</div>` });
-      lecOrder.forEach((lec, n) => {
+      const aiFocus = (ai && Array.isArray(ai.focus) ? ai.focus : []).map(f => {
+        const locs = [];
+        (Array.isArray(f.indexes) ? f.indexes : []).forEach(n => {
+          const q = exam.questions[Number(n) - 1];
+          if (!q) return;
+          const label = [q.lecture, q.slide].filter(Boolean).join(" • ");
+          if (label && !locs.includes(label)) locs.push(label);
+        });
+        return { where: locs.join(" ، ") || "السلايدات المرتبطة", what: f.what || "" };
+      }).filter(f => f.what);
+
+      if (!lecOrder.length && !aiFocus.length) blocks.push({ html: `<div class="verdict">مفيش نقاط محتاجة مراجعة.</div>` });
+      if (aiFocus.length) {
+        aiFocus.forEach(f => {
+          blocks.push({ html: `<div class="lec"><div class="lech">📖 ${pdfEsc(f.where)}</div><div>${pdfEsc(f.what)}</div></div>` });
+        });
+      }
+      (aiFocus.length ? [] : lecOrder).forEach((lec, n) => {
         const st = lecStats[lec];
         const level = st.bad / st.total >= 0.5 ? "🔴 أولوية عالية" : "🟡 أولوية متوسطة";
         const items = byLecture[lec].sort((x, y) => y.bad - x.bad).map(t => `
@@ -1893,14 +1966,15 @@
 
       const overlay = document.createElement("div");
       overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:Cairo,Tahoma,sans-serif;font-size:16px;font-weight:700;";
-      overlay.innerHTML = '<div><div id="pdfStage">📄 بيجهز ملف الـ PDF...</div><small id="pdfProgress" style="opacity:.7;font-weight:400"></small></div>';
+      overlay.innerHTML = '<div><div id="pdfStage">🧠 بيحلل إجاباتك...</div><small id="pdfProgress" style="opacity:.7;font-weight:400"></small></div>';
       document.body.appendChild(overlay);
       const stage = (t) => { const el = document.getElementById("pdfStage"); if (el) el.textContent = t; };
       const prog = (t) => { const el = document.getElementById("pdfProgress"); if (el) el.textContent = t; };
       let root = null;
 
       try {
-        const parts = buildReportParts();
+        const ai = await fetchAiAnalysis(buildAnalysisPayload());
+        const parts = buildReportParts(ai);
         if (!parts) throw new Error("No exam data");
 
         stage("📄 بيجهز ملف الـ PDF...");
