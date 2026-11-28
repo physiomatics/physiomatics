@@ -1022,91 +1022,183 @@
     };
 
     let activeBlobUrl = null;
-    // Runs inside the HTML-exam iframe: captures the full page as an image and sends it to the host page.
-    function pmCaptureHelper() {
-      if (window.__pmCaptureReady) return;
-      window.__pmCaptureReady = true;
+    // Runs inside the HTML-exam iframe: tells the host when the exam is finished and sends the questions + student answers.
+    function pmExamBridge() {
+      if (window.__pmBridgeReady) return;
+      window.__pmBridgeReady = true;
 
-      function loadScript(src) {
-        return new Promise(function (resolve, reject) {
-          var el = document.createElement("script");
-          el.src = src;
-          el.onload = resolve;
-          el.onerror = function () { reject(new Error("load failed")); };
-          document.head.appendChild(el);
-        });
+      var RESULT_RE = /(your\s+(final\s+)?score|final\s+score|exam\s+(results?|completed?|finished|summary)|score\s+report|performance\s+(report|summary|analysis)|retake(\s+(the\s+)?(exam|quiz))?|restart\s+(the\s+)?(exam|quiz)|نتيجتك|النتيجة النهائية|نتيجة الامتحان|نتيجه الامتحان|إعادة الامتحان|اعادة الامتحان)/gi;
+      var FINISH_RE = /(submit\s+(the\s+)?(exam|quiz|test|all)|finish|end\s+(the\s+)?(exam|quiz|test)|إنهاء|انهاء|أنهي|انهي|تسليم|سلّم الامتحان|سلم الامتحان)/i;
+      var baseline = null, finishClicked = false;
+
+      function visibleText() { return (document.body && document.body.innerText) || ""; }
+      function check() {
+        var t = visibleText();
+        var n = (t.match(RESULT_RE) || []).length;
+        if (baseline === null) baseline = n;
+        var finished = n > baseline || (finishClicked && /(score|النتيجة|الدرجة)[\s\S]{0,60}\d|\d+\s*%/i.test(t));
+        parent.postMessage({ type: "PM_STATUS", finished: !!finished }, "*");
       }
-      function isTransparent(c) { return !c || c === "transparent" || c === "rgba(0, 0, 0, 0)"; }
+      setTimeout(check, 900);
+      setInterval(check, 1000);
+      document.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest && e.target.closest("button, a, input[type=button], input[type=submit], [role=button], [onclick]");
+        if (!b) return;
+        var label = String(b.innerText || b.value || "");
+        if (FINISH_RE.test(label)) finishClicked = true;
+        if (/retake|restart|إعادة|اعادة/i.test(label)) finishClicked = false;
+        setTimeout(check, 400);
+      }, true);
 
-      window.addEventListener("message", async function (ev) {
-        var d = ev.data;
-        if (!d || d.type !== "PM_CAPTURE") return;
-        var marked = [];
-        try {
-          if (!window.html2canvas) {
-            await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
-          }
-          var de = document.documentElement, b = document.body;
+      // ---- read the exam data from the page's own variables
+      var Q_KEYS = ["question", "questionText", "q", "stem", "text", "prompt", "title"];
+      var O_KEYS = ["options", "choices", "opts", "answers"];
+      var C_KEYS = ["correctIndex", "correct", "correctAnswer", "answerIndex", "answer", "ans", "correctOption", "key"];
+      var A_KEYS = ["userAnswer", "selected", "selectedIndex", "studentAnswer", "chosen", "userChoice", "selectedOption", "response"];
 
-          // find inner scroll containers so the whole page (not just the visible part) is captured
-          var all = document.querySelectorAll("*");
-          var extra = 0;
-          for (var i = 0; i < all.length; i++) {
-            var el = all[i];
-            var cs = getComputedStyle(el);
-            if ((cs.overflowY === "auto" || cs.overflowY === "scroll") && el.scrollHeight > el.clientHeight + 4) {
-              extra += (el.scrollHeight - el.clientHeight);
-              var n = el;
-              while (n && n !== de) {
-                if (marked.indexOf(n) === -1) { n.setAttribute("data-pm-expand", "1"); marked.push(n); }
-                n = n.parentElement;
-              }
-            }
-          }
-          var estH = Math.max(de.scrollHeight, b.scrollHeight) + extra;
-          var estW = Math.max(de.scrollWidth, b.scrollWidth, 320);
-          var scale = Math.max(0.5, Math.min(2, Math.sqrt(16000000 / (estW * estH))));
-
-          var bg = getComputedStyle(b).backgroundColor;
-          if (isTransparent(bg)) bg = getComputedStyle(de).backgroundColor;
-          if (isTransparent(bg)) bg = "#ffffff";
-
-          var canvas = await window.html2canvas(b, {
-            scale: scale,
-            backgroundColor: bg,
-            useCORS: true,
-            logging: false,
-            scrollX: 0,
-            scrollY: 0,
-            windowWidth: de.clientWidth,
-            onclone: function (doc) {
-              var list = doc.querySelectorAll("[data-pm-expand]");
-              for (var j = 0; j < list.length; j++) {
-                list[j].style.overflow = "visible";
-                list[j].style.height = "auto";
-                list[j].style.maxHeight = "none";
-              }
-              doc.documentElement.style.height = "auto";
-              doc.documentElement.style.overflow = "visible";
-              doc.body.style.height = "auto";
-              doc.body.style.minHeight = "0";
-              doc.body.style.overflow = "visible";
-            }
-          });
-
-          parent.postMessage({
-            type: "PM_CAPTURE_DONE",
-            id: d.id,
-            dataUrl: canvas.toDataURL("image/jpeg", 0.9),
-            width: canvas.width,
-            height: canvas.height,
-            bg: bg
-          }, "*");
-        } catch (err) {
-          parent.postMessage({ type: "PM_CAPTURE_ERROR", id: d.id, message: String(err && err.message || err) }, "*");
-        } finally {
-          marked.forEach(function (n) { n.removeAttribute("data-pm-expand"); });
+      function pick(o, keys) {
+        for (var i = 0; i < keys.length; i++) if (o[keys[i]] !== undefined && o[keys[i]] !== null && o[keys[i]] !== "") return o[keys[i]];
+        return undefined;
+      }
+      function plain(v) {
+        if (v === undefined || v === null) return "";
+        if (typeof v === "object") v = pick(v, ["text", "label", "option", "value"]) || "";
+        var s = String(v);
+        if (/<[a-z\/][^>]*>/i.test(s)) {
+          var d = new DOMParser().parseFromString(s, "text/html");
+          s = d.body.textContent || "";
         }
+        return s.trim();
+      }
+      function rawOptions(q) {
+        var o = pick(q, O_KEYS);
+        if (Array.isArray(o) && o.length > 1) return { list: o, keys: null };
+        if (o && typeof o === "object") { var k = Object.keys(o); if (k.length > 1) return { list: k.map(function (x) { return o[x]; }), keys: k }; }
+        if (/^(tf|true.?false|boolean)$/i.test(String(q.type || "")) || typeof pick(q, C_KEYS) === "boolean") return { list: ["True", "False"], keys: null };
+        return null;
+      }
+      function isQuestionList(a) {
+        if (!Array.isArray(a) || !a.length) return false;
+        var good = 0;
+        for (var i = 0; i < a.length; i++) {
+          var q = a[i];
+          if (q && typeof q === "object" && typeof pick(q, Q_KEYS) === "string" && rawOptions(q)) good++;
+        }
+        return good >= a.length * 0.8;
+      }
+      function roots() {
+        var names = {}, out = [];
+        Array.prototype.forEach.call(document.scripts, function (sc) {
+          var re = /\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)|\bwindow\.([A-Za-z_$][\w$]*)\s*=/g, m;
+          while ((m = re.exec(sc.textContent || ""))) names[m[1] || m[2]] = 1;
+        });
+        Object.keys(names).forEach(function (n) {
+          try { var v = (0, eval)(n); if (v && typeof v === "object" && !v.nodeType && v !== window) out.push({ name: n, value: v }); } catch (e) {}
+        });
+        return out;
+      }
+      function walk(list) {
+        var found = [], seen = new Set();
+        (function go(v, name, depth) {
+          if (!v || typeof v !== "object" || v.nodeType || v === window || seen.has(v)) return;
+          seen.add(v);
+          found.push({ name: name, value: v });
+          if (depth >= 3) return;
+          if (v instanceof Map || v instanceof Set) return;
+          Object.keys(v).slice(0, 400).forEach(function (k) { try { go(v[k], k, depth + 1); } catch (e) {} });
+        });
+        var queue = list.map(function (r) { return { v: r.value, n: r.name, d: 0 }; });
+        while (queue.length) {
+          var it = queue.shift(), v = it.v;
+          if (!v || typeof v !== "object" || v.nodeType || v === window || seen.has(v)) continue;
+          seen.add(v);
+          found.push({ name: it.n, value: v });
+          if (it.d >= 3 || v instanceof Map || v instanceof Set) continue;
+          Object.keys(v).slice(0, 400).forEach(function (k) { try { queue.push({ v: v[k], n: k, d: it.d + 1 }); } catch (e) {} });
+        }
+        return found;
+      }
+      // converts any answer form (index, letter, option text, option key, boolean) to an option index
+      function toIndex(v, q, ro, oneBased) {
+        if (v === undefined || v === null || v === "") return -1;
+        if (Array.isArray(v)) v = v[0];
+        if (v && typeof v === "object") v = pick(v, A_KEYS.concat(["answer", "choice", "index", "value"]));
+        if (v === undefined || v === null || v === "") return -1;
+        var n = ro.list.length, i;
+        if (typeof v === "boolean") v = v ? "True" : "False";
+        if (typeof v === "number") { i = oneBased ? v - 1 : v; return i >= 0 && i < n ? i : -1; }
+        var s = plain(v);
+        if (ro.keys && ro.keys.indexOf(s) !== -1) return ro.keys.indexOf(s);
+        for (i = 0; i < n; i++) if (plain(ro.list[i]).toLowerCase() === s.toLowerCase()) return i;
+        if (/^[a-h]$/i.test(s)) { i = s.toUpperCase().charCodeAt(0) - 65; return i < n ? i : -1; }
+        if (/^\d+$/.test(s)) { i = Number(s) - (oneBased ? 1 : 0); return i >= 0 && i < n ? i : -1; }
+        return -1;
+      }
+      function extract() {
+        var all = walk(roots());
+        var lists = all.filter(function (x) { return isQuestionList(x.value); });
+        if (!lists.length) return null;
+        // prefer the list the student actually took (it may be a shuffled/filtered copy)
+        lists.sort(function (a, b) {
+          var r = function (x) { return /active|current|exam|shuffled|session/i.test(x.name) ? 1 : 0; };
+          return b.value.length - a.value.length || r(b) - r(a);
+        });
+        var qs = lists[0].value;
+        var ros = qs.map(rawOptions);
+
+        var oneBased = qs.some(function (q, i) { var c = pick(q, C_KEYS); return typeof c === "number" && c === ros[i].list.length; });
+        var correct = qs.map(function (q, i) {
+          var j = ros[i].list.findIndex(function (o) { return o && typeof o === "object" && (o.correct === true || o.isCorrect === true); });
+          return j !== -1 ? j : toIndex(pick(q, C_KEYS), q, ros[i], oneBased);
+        });
+        if (correct.filter(function (c) { return c >= 0; }).length < qs.length * 0.8) return null;
+
+        var answers = qs.map(function (q, i) { return toIndex(pick(q, A_KEYS), q, ros[i], false); });
+        if (!answers.some(function (a) { return a >= 0; })) {
+          var best = null, bestScore = 0;
+          all.forEach(function (x) {
+            if (x.value === qs || !/answer|response|select|choice|chosen|user|picked/i.test(x.name) || /correct|key/i.test(x.name)) return;
+            var v = x.value, map = {};
+            if (v instanceof Map) v.forEach(function (val, k) { map[k] = val; }); else map = v;
+            var keys = Object.keys(map);
+            if (!keys.length || keys.length > qs.length + 1) return;
+            var ids = qs.map(function (q) { return q.id === undefined ? null : String(q.id); });
+            var byId = map["0"] === undefined && keys.every(function (k) { return ids.indexOf(k) !== -1; });
+            var cand = qs.map(function (q, i) { return toIndex(map[byId ? ids[i] : i], q, ros[i], false); });
+            var score = cand.filter(function (a) { return a >= 0; }).length;
+            if (score > bestScore) { best = cand; bestScore = score; }
+          });
+          if (best) answers = best; else return null;
+        }
+
+        var questions = [], picked = {};
+        qs.forEach(function (q, i) {
+          if (correct[i] < 0) return;
+          var notes = pick(q, ["optionNotes", "optionExplanations", "rationales"]);
+          if (answers[i] >= 0) picked[questions.length] = { selected: answers[i] };
+          questions.push({
+            number: i + 1,
+            topic: plain(pick(q, ["topic", "category", "section"])),
+            lecture: plain(pick(q, ["lecture", "lec", "chapter", "source"])),
+            slide: plain(pick(q, ["slide", "slides", "slideRef", "page", "reference", "ref"])),
+            question: plain(pick(q, Q_KEYS)),
+            options: ros[i].list.map(plain),
+            correctIndex: correct[i],
+            optionNotes: Array.isArray(notes) ? notes.map(plain) : [],
+            enExplanation: plain(pick(q, ["enExplanation", "explanation", "explain", "rationale", "feedback"])),
+            arExplanation: plain(pick(q, ["arExplanation", "explanationAr", "arabicExplanation", "explanation_ar", "ar"])),
+            takeaway: plain(pick(q, ["takeaway", "zatoona", "summary", "tip", "keyPoint"]))
+          });
+        });
+        return { questions: questions, answers: picked };
+      }
+
+      window.addEventListener("message", function (ev) {
+        var d = ev.data;
+        if (ev.source !== parent || !d || d.type !== "PM_GET_RESULTS") return;
+        var data = null;
+        try { data = extract(); } catch (e) {}
+        parent.postMessage({ type: "PM_RESULTS", id: d.id, data: data }, "*");
       });
     }
 
@@ -1177,7 +1269,7 @@
         tagClose
       ].join("\n");
 
-      const captureShim = tagOpen + "(" + pmCaptureHelper.toString() + ")();" + tagClose;
+      const captureShim = tagOpen + "(" + pmExamBridge.toString() + ")();" + tagClose;
 
       let cleanHtml = String(rawHtml || "").trim();
       const fence = String.fromCharCode(96, 96, 96);
@@ -1617,51 +1709,44 @@
     }
 
     const REPORT_CSS = `
-      #rptRoot { font-family: 'Cairo','Segoe UI',Tahoma,sans-serif; color:#0f172a; font-size:13px; line-height:1.7; width:640px; background:#fff; direction:rtl; text-align:right; }
-      #rptRoot .rpt-block { padding: 2px 0; background:#fff; }
-      #rptRoot h1 { font-size:20px; margin:0 0 2px; }
-      #rptRoot h2 { font-size:16px; margin:14px 0 6px; padding-bottom:4px; border-bottom:2px solid #059669; color:#065f46; }
-      #rptRoot .head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:3px solid #059669; padding-bottom:8px; }
-      #rptRoot .muted { color:#64748b; font-size:11px; }
-      #rptRoot .score { display:flex; gap:8px; margin:10px 0; }
-      #rptRoot .pill { flex:1; text-align:center; border:1px solid #cbd5e1; border-radius:10px; padding:6px; font-size:11px; }
-      #rptRoot .pill b { display:block; font-size:20px; }
-      #rptRoot .ok b { color:#059669; } #rptRoot .no b { color:#e11d48; } #rptRoot .sk b { color:#d97706; }
-      #rptRoot .verdict { background:#ecfdf5; border:1px solid #10b981; border-radius:10px; padding:8px 12px; font-weight:700; }
-      #rptRoot table { width:100%; border-collapse:collapse; margin-top:4px; }
-      #rptRoot th, #rptRoot td { border:1px solid #cbd5e1; padding:5px 7px; text-align:right; vertical-align:top; font-size:12px; }
-      #rptRoot th { background:#f1f5f9; }
-      #rptRoot td.c { text-align:center; white-space:nowrap; }
-      #rptRoot .qbox { border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px; margin:4px 0; }
-      #rptRoot .qmeta { font-size:11px; color:#64748b; font-weight:700; }
-      #rptRoot .qtext { font-weight:700; margin:2px 0 4px; unicode-bidi:plaintext; }
-      #rptRoot .bad { color:#e11d48; font-weight:700; unicode-bidi:plaintext; }
-      #rptRoot .good { color:#059669; font-weight:700; unicode-bidi:plaintext; }
-      #rptRoot .en { margin-top:4px; font-size:12px; color:#334155; text-align:left; direction:ltr; }
-      #rptRoot .arx { margin-top:3px; font-size:12px; color:#92400e; }
-      #rptRoot .tk { margin-top:3px; font-size:12px; font-weight:700; color:#065f46; }
-      #rptRoot .lec { border:1px solid #a7f3d0; background:#f0fdf4; border-radius:10px; padding:8px 12px; margin:4px 0; }
-      #rptRoot .lech { font-weight:800; color:#065f46; margin-bottom:2px; }
-      #rptRoot ul { margin:4px 0; padding-right:18px; }
-      #rptRoot li { margin-bottom:6px; }
-      #rptRoot .foot { margin-top:10px; text-align:center; color:#94a3b8; font-size:10px; }
-      #rptRoot .ai { margin-top:8px; background:#eff6ff; border:1px solid #93c5fd; border-radius:10px; padding:8px 12px; }
-      #rptRoot .why { margin-top:5px; color:#7f1d1d; }
-      #rptRoot .why2 { margin-top:4px; color:#14532d; }
+      #rptRoot { font-family:'Cairo','Segoe UI',Tahoma,sans-serif; color:#0f172a; font-size:14px; line-height:1.65; width:640px; background:#fff; direction:rtl; text-align:right; }
+      #rptRoot * { box-sizing:border-box; }
+      #rptRoot .rpt-block { padding:3px 0; background:#fff; }
+      #rptRoot h1 { font-size:21px; margin:0; font-weight:800; }
+      #rptRoot h2 { font-size:17px; margin:10px 0 4px; padding-bottom:4px; border-bottom:2px solid #047857; color:#065f46; font-weight:800; }
+      #rptRoot .head { border-bottom:3px solid #047857; padding-bottom:8px; }
+      #rptRoot .muted { color:#475569; font-size:12px; }
+      #rptRoot .score { margin-top:8px; background:#ecfdf5; border:1px solid #10b981; border-radius:8px; padding:7px 12px; font-weight:700; }
+      #rptRoot .qbox { border:1px solid #94a3b8; border-radius:8px; padding:8px 11px; }
+      #rptRoot .qmeta { font-size:11.5px; color:#475569; font-weight:700; unicode-bidi:plaintext; }
+      #rptRoot .qtext, #rptRoot .bad, #rptRoot .good, #rptRoot .tx { unicode-bidi:plaintext; text-align:start; overflow-wrap:anywhere; }
+      #rptRoot .qtext { font-weight:700; margin:2px 0 4px; }
+      #rptRoot .bad { color:#be123c; font-weight:700; }
+      #rptRoot .good { color:#047857; font-weight:700; }
+      #rptRoot .why { margin-top:4px; background:#f8fafc; border-radius:6px; padding:4px 8px; }
+      #rptRoot .why b { display:block; font-size:12px; color:#334155; }
+      #rptRoot .lec { border:1px solid #6ee7b7; background:#f0fdf4; border-radius:8px; padding:6px 11px; }
+      #rptRoot .lech { font-weight:800; color:#065f46; unicode-bidi:plaintext; text-align:start; }
+      #rptRoot .z { border-bottom:1px solid #cbd5e1; padding:4px 2px; display:flex; gap:8px; }
+      #rptRoot .z b { color:#065f46; white-space:nowrap; direction:ltr; }
+      #rptRoot .z .tx { flex:1; }
+      #rptRoot.compact { font-size:12.5px; line-height:1.5; }
+      #rptRoot.compact .qbox { padding:5px 9px; }
+      #rptRoot.compact .why { margin-top:2px; padding:2px 7px; }
     `;
 
-    // ---- Local answer analysis (no external AI, runs fully inside this page) ----
-    // ===== AI analysis endpoint (Cloudflare Worker). If it is empty/unreachable, the built-in analysis is used =====
+    // ===== AI analysis endpoint (Cloudflare Worker). If it is empty/unreachable, the exam's own explanations are used =====
     const ANALYSIS_API_URL = "https://physio-analysis.3marking010.workers.dev";
+    const PDF_MAX_PAGES = 15;
 
-    function buildAnalysisPayload() {
+    function buildAnalysisPayload(data) {
       const exam = state.activeExam;
       const clip = (t, n) => String(t || "").slice(0, n);
       return {
         examTitle: clip(exam.title, 150),
         subject: clip((SUBJECT_CONFIG[exam.subjectId] || {}).name, 80),
-        questions: exam.questions.map((q, idx) => {
-          const st = state.answers[idx];
+        questions: data.questions.map((q, idx) => {
+          const st = data.answers[idx];
           const answered = st && st.selected !== undefined;
           const isCorrect = !!(answered && st.selected === q.correctIndex);
           return {
@@ -1703,176 +1788,137 @@
       }
     }
 
-    function buildReportParts(ai) {
+    // maxChars limits each explanation; used only when the report would exceed the page limit
+    function buildReportParts(data, ai, maxChars = Infinity) {
       const exam = state.activeExam;
-      if (!exam || !Array.isArray(exam.questions)) return null;
       const sub = SUBJECT_CONFIG[exam.subjectId] || {};
-      const total = exam.questions.length;
-      let correct = 0, wrong = 0, skipped = 0;
-      const topics = {};
-      const lecStats = {};
-      const picks = {};
+      const total = data.questions.length;
+      const cut = (t, n = maxChars) => {
+        const s = String(t || "").trim();
+        return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s;
+      };
+      let correct = 0, skipped = 0;
       const wrongList = [];
-
-      exam.questions.forEach((q, idx) => {
-        const st = state.answers[idx];
-        const answered = st && st.selected !== undefined;
-        const isRight = answered && st.selected === q.correctIndex;
-        if (!answered) skipped++; else if (isRight) correct++; else wrong++;
-        if (answered) picks[st.selected] = (picks[st.selected] || 0) + 1;
-
-        const lec = q.lecture || "المحاضرة";
-        if (!lecStats[lec]) lecStats[lec] = { lecture: lec, total: 0, bad: 0 };
-        lecStats[lec].total++;
-        if (!isRight) lecStats[lec].bad++;
-
-        const key = (q.topic || "General") + "||" + lec + "||" + (q.slide || "");
-        if (!topics[key]) topics[key] = { topic: q.topic || "General", lecture: lec, slide: q.slide || "", total: 0, right: 0, bad: 0, takeaway: "" };
-        topics[key].total++;
-        if (isRight) topics[key].right++;
-        else {
-          topics[key].bad++;
-          if (!topics[key].takeaway && q.takeaway) topics[key].takeaway = q.takeaway;
-        }
-        if (!isRight) wrongList.push({ q, idx, answered, picked: answered ? q.options[st.selected] : null, pickedIdx: answered ? st.selected : null });
+      data.questions.forEach((q, idx) => {
+        const st = data.answers[idx];
+        if (!st || st.selected === undefined) { skipped++; return; }
+        if (st.selected === q.correctIndex) { correct++; return; }
+        const aiM = ai && Array.isArray(ai.mistakes) ? ai.mistakes.find(m => Number(m.index) === idx + 1) : null;
+        wrongList.push({ q, n: q.number || idx + 1, pickedIdx: st.selected, aiM: aiM || {} });
       });
-
       const pct = total ? Math.round((correct / total) * 100) : 0;
-      const verdict = pct >= 85 ? "🏆 ممتاز – جاهز للمحاضرة اللي بعدها"
-        : pct >= 70 ? "👍 كويس – راجع النقاط الضعيفة المذكورة تحت"
-        : "⚠️ محتاج مراجعة تانية للمحاضرة دي قبل ما تكمل";
-
-      const allTopics = Object.values(topics).sort((x, y) => (y.bad / y.total) - (x.bad / x.total) || y.bad - x.bad);
-      const weak = allTopics.filter(t => t.bad > 0);
-      const strong = allTopics.filter(t => t.bad === 0);
       const siteName = pdfEsc(state.siteTitle || "Physio Matics");
-      const dateStr = new Date().toLocaleString("ar-EG");
-      const letters = ["A", "B", "C", "D", "E", "F"];
-
-      // ---- generated reading of the student's performance
-      const notes = [];
-      if (ai && ai.overall) notes.push(`🧠 ${pdfEsc(ai.overall)}`);
-      if (strong.length) notes.push(`💪 نقاط قوتك: ${strong.slice(0, 6).map(t => pdfEsc(t.topic)).join("، ")}.`);
-      if (weak.length) notes.push(`📉 أضعف نقاطك: ${weak.slice(0, 4).map(t => `${pdfEsc(t.topic)} (${t.right}/${t.total})`).join("، ")}.`);
-      const worstLec = Object.values(lecStats).filter(l => l.bad > 0).sort((x, y) => (y.bad / y.total) - (x.bad / x.total) || y.bad - x.bad)[0];
-      if (worstLec && worstLec.bad >= 2) notes.push(`📍 أكتر غلطك في ${pdfEsc(worstLec.lecture)}: ${worstLec.bad} من ${worstLec.total} أسئلة.`);
-      if (skipped > 0) notes.push(`⏳ سبت ${skipped} سؤال من غير إجابة. حاول تجاوب حتى لو مش متأكد، وبعدها راجعه.`);
-      const answeredCount = correct + wrong;
-      const topPick = Object.keys(picks).sort((x, y) => picks[y] - picks[x])[0];
-      if (answeredCount >= 8 && topPick !== undefined && picks[topPick] / answeredCount >= 0.6) {
-        notes.push(`🎯 اخترت الاختيار ${letters[topPick] || ""} في ${picks[topPick]} من ${answeredCount} سؤال. اتأكد إنك مش بتخمّن بنمط ثابت.`);
-      }
-      if (!wrong && !skipped) notes.push("🎉 كل إجاباتك صحيحة، كمّل على المحاضرة اللي بعدها.");
-
+      const where = q => [q.lecture, q.slide].filter(Boolean).join(" • ");
       const blocks = [];
 
-      // ---- 1) performance analysis
       blocks.push({ html: `
-        <div class="head">
-          <div><h1>${siteName} — تحليل إجاباتك</h1>
-          <div>${pdfEsc(exam.title)} ${sub.name ? "• " + pdfEsc(sub.name) : ""}</div></div>
-          <div class="muted">${pdfEsc(dateStr)}</div>
-        </div>
-        <h2>📊 أولاً: تحليل أدائك</h2>
-        <div class="score">
-          <div class="pill"><b>${pct}%</b>النتيجة (${correct}/${total})</div>
-          <div class="pill ok"><b>${correct}</b>صحيحة</div>
-          <div class="pill no"><b>${wrong}</b>خاطئة</div>
-          <div class="pill sk"><b>${skipped}</b>بدون إجابة</div>
-        </div>
-        <div class="verdict">${verdict}</div>
-        ${notes.length ? `<div class="ai">${notes.map(n => `<div>${n}</div>`).join("")}</div>` : ""}` });
+        <div class="head"><h1>${siteName} — مراجعة أخطائك</h1>
+          <div class="tx">${pdfEsc(exam.title)}${sub.name ? " • " + pdfEsc(sub.name) : ""}</div>
+          <div class="muted">${pdfEsc(new Date().toLocaleString("ar-EG"))}</div></div>
+        <div class="score">النتيجة: ${correct} من ${total} (${pct}%) — غلط: ${wrongList.length}${skipped ? ` — من غير إجابة: ${skipped}` : ""}</div>` });
 
-      const rows = allTopics.map(t => {
-        const pc = Math.round((t.right / t.total) * 100);
-        const label = pc === 100 ? "✅ متمكن" : pc >= 60 ? "⚠️ محتاج مراجعة" : "❌ ضعيف";
-        return `<tr><td>${pdfEsc(t.topic)}</td><td>${pdfEsc([t.lecture, t.slide].filter(Boolean).join(" • ") || "—")}</td><td class="c">${t.right} / ${t.total}</td><td class="c">${pc}%</td><td class="c">${label}</td></tr>`;
-      });
-      for (let i = 0; i < rows.length; i += 10) {
-        blocks.push({ html: `<table><tr><th>الموضوع</th><th>المحاضرة • السلايد</th><th>صح / إجمالي</th><th>النسبة</th><th>التقييم</th></tr>${rows.slice(i, i + 10).join("")}</table>` });
+      if (!wrongList.length) {
+        blocks.push({ html: `<div class="score">${skipped ? "مفيش إجابات غلط في الأسئلة اللي جاوبتها." : "🎉 كل إجاباتك صحيحة، مفيش أخطاء تراجعها."}</div>` });
+        return { title: exam.title, blocks };
       }
 
-      // ---- 2) why each wrong answer is wrong
-      blocks.push({ keepNext: true, html: `<h2>❌ ثانياً: إجاباتك الغلط… وليه غلط (${wrongList.length})</h2>` });
-      if (!wrongList.length) blocks.push({ html: `<div class="verdict">مفيش أسئلة غلط، كل إجاباتك صحيحة. 🎉</div>` });
-      wrongList.forEach(({ q, idx, answered, picked, pickedIdx }) => {
-        const correctTxt = q.options[q.correctIndex];
-        const notesArr = Array.isArray(q.optionNotes) ? q.optionNotes : [];
-        const slideExplain = q.arExplanation || q.enExplanation || "";
-
-        let whyWrong;
-        if (!answered) {
-          whyWrong = "السؤال ده اتسابت من غير إجابة، فراجع الفكرة بتاعته في السلايد.";
-        } else if (notesArr[pickedIdx]) {
-          whyWrong = notesArr[pickedIdx];
-        } else {
-          whyWrong = `اخترت "${picked}"، لكن المطلوب في السؤال هو "${correctTxt}". ${slideExplain}`;
+      // ---- 1) wrong answers
+      blocks.push({ keepNext: true, html: `<h2>❌ أولاً: إجاباتك الغلط وشرحها (${wrongList.length})</h2>` });
+      wrongList.forEach(({ q, n, pickedIdx, aiM }) => {
+        const notes = Array.isArray(q.optionNotes) ? q.optionNotes : [];
+        const explain = q.arExplanation || q.enExplanation || "";
+        const whyWrong = aiM.whyWrong || notes[pickedIdx] || "";
+        const whyRight = aiM.whyCorrect || notes[q.correctIndex] || explain;
+        if (!maxChars) { // very large exams: one line per mistake so everything fits
+          blocks.push({ html: `<div class="z"><b>Q${n}</b><div class="tx">${pdfEsc(cut(q.question, 70))} — ✅ ${pdfEsc(cut(q.options[q.correctIndex], 60))}</div></div>` });
+          return;
         }
-        let whyCorrect = notesArr[q.correctIndex] || (notesArr[pickedIdx] ? slideExplain : "");
-        const aiM = ai && Array.isArray(ai.mistakes) ? ai.mistakes.find(m => Number(m.index) === idx + 1) : null;
-        if (aiM && aiM.whyWrong) whyWrong = aiM.whyWrong;
-        if (aiM && aiM.whyCorrect) whyCorrect = aiM.whyCorrect;
-        const aiTip = aiM && aiM.tip ? aiM.tip : "";
-
         blocks.push({ html: `
           <div class="qbox">
-            <div class="qmeta">Q${idx + 1} • ${pdfEsc(q.topic || "")} — 📍 ${pdfEsc([q.lecture, q.slide].filter(Boolean).join(" • ") || "—")}</div>
+            <div class="qmeta">Q${n}${q.topic ? " • " + pdfEsc(q.topic) : ""}${where(q) ? " • 📍 " + pdfEsc(where(q)) : ""}</div>
             <div class="qtext">${pdfEsc(q.question)}</div>
-            <div class="bad">إجابتك: ${answered ? pdfEsc(picked) : "لم تجب عن السؤال"}</div>
-            <div class="good">الإجابة الصحيحة: ${pdfEsc(correctTxt)}</div>
-            <div class="why"><b>🔎 ليه إجابتك غلط؟</b> ${pdfEsc(whyWrong)}</div>
-            ${whyCorrect ? `<div class="why2"><b>✅ ليه الإجابة الصح هي الصح؟</b> ${pdfEsc(whyCorrect)}</div>` : ""}
-            ${aiTip ? `<div class="tk">💡 ${pdfEsc(aiTip)}</div>` : (q.takeaway ? `<div class="tk">💡 الخلاصة: ${pdfEsc(q.takeaway)}</div>` : "")}
+            <div class="bad">❌ إجابتك: ${pdfEsc(q.options[pickedIdx])}</div>
+            ${whyWrong ? `<div class="why"><b>ليه غلط؟</b><div class="tx">${pdfEsc(cut(whyWrong))}</div></div>` : ""}
+            <div class="good">✅ الصح: ${pdfEsc(q.options[q.correctIndex])}</div>
+            ${whyRight ? `<div class="why"><b>الشرح</b><div class="tx">${pdfEsc(cut(whyRight))}</div></div>` : ""}
           </div>` });
       });
 
-      // ---- 3) what to focus on in the slides (grouped by lecture, worst first)
-      blocks.push({ keepNext: true, html: `<h2>🎯 ثالثاً: ركّز على إيه في السلايدات</h2>` });
-      const byLecture = {};
-      weak.forEach(t => { (byLecture[t.lecture] = byLecture[t.lecture] || []).push(t); });
-      const lecOrder = Object.keys(byLecture).sort((x, y) => {
-        const sx = lecStats[x], sy = lecStats[y];
-        return (sy.bad / sy.total) - (sx.bad / sx.total) || sy.bad - sx.bad;
+      // ---- 2) what to study in the slides, based on the wrong answers only
+      blocks.push({ keepNext: true, html: `<h2>🎯 ثانياً: محتاج تذاكر إيه من السلايدات</h2>` });
+      const byLec = {};
+      wrongList.forEach(({ q, n }) => {
+        const lec = q.lecture || "المحاضرة";
+        const key = (q.slide || "") + "||" + (q.topic || "");
+        const group = byLec[lec] || (byLec[lec] = { count: 0, items: {} });
+        group.count++;
+        (group.items[key] || (group.items[key] = { slide: q.slide, topic: q.topic, nums: [] })).nums.push(n);
       });
-      const aiFocus = (ai && Array.isArray(ai.focus) ? ai.focus : []).map(f => {
-        const locs = [];
-        (Array.isArray(f.indexes) ? f.indexes : []).forEach(n => {
-          const q = exam.questions[Number(n) - 1];
-          if (!q) return;
-          const label = [q.lecture, q.slide].filter(Boolean).join(" • ");
-          if (label && !locs.includes(label)) locs.push(label);
-        });
-        return { where: locs.join(" ، ") || "السلايدات المرتبطة", what: f.what || "" };
-      }).filter(f => f.what);
-
-      if (!lecOrder.length && !aiFocus.length) blocks.push({ html: `<div class="verdict">مفيش نقاط محتاجة مراجعة.</div>` });
-      if (aiFocus.length) {
-        aiFocus.forEach(f => {
-          blocks.push({ html: `<div class="lec"><div class="lech">📖 ${pdfEsc(f.where)}</div><div>${pdfEsc(f.what)}</div></div>` });
-        });
-      }
-      (aiFocus.length ? [] : lecOrder).forEach((lec, n) => {
-        const st = lecStats[lec];
-        const level = st.bad / st.total >= 0.5 ? "🔴 أولوية عالية" : "🟡 أولوية متوسطة";
-        const items = byLecture[lec].sort((x, y) => y.bad - x.bad).map(t => `
-          <li><b>${pdfEsc(t.slide || "السلايد المرتبط")}</b> — ${pdfEsc(t.topic)}
-            <span class="muted">(غلطت في ${t.bad} من ${t.total})</span>
-            <div class="tk">ركّز على: ${pdfEsc(t.takeaway || ("فكرة " + t.topic + " وتفاصيلها في السلايد"))}</div></li>`).join("");
-        blocks.push({ html: `
-          <div class="lec"><div class="lech">${n + 1}. 📖 ${pdfEsc(lec)} — ${level} <span class="muted">(${st.bad} غلط من ${st.total})</span></div>
-          <ul>${items}</ul></div>` });
+      Object.keys(byLec).sort((x, y) => byLec[y].count - byLec[x].count).forEach(lec => {
+        const rows = Object.values(byLec[lec].items).map(t =>
+          `<div class="tx">• ${pdfEsc([t.slide, t.topic].filter(Boolean).join(" — ") || "راجع فكرة الأسئلة دي")} (${t.nums.map(n => "Q" + n).join("، ")})</div>`);
+        for (let i = 0; i < rows.length; i += 12) {
+          blocks.push({ html: `<div class="lec"><div class="lech">📖 ${pdfEsc(lec)}${i ? " (تابع)" : ` — ${byLec[lec].count} غلط`}</div>${rows.slice(i, i + 12).join("")}</div>` });
+        }
       });
 
-      // ---- study plan
-      const plan = [];
-      if (lecOrder.length) plan.push(`ابدأ بـ ${pdfEsc(lecOrder[0])} لأنها أضعف محاضرة عندك.`);
-      if (lecOrder.length > 1) plan.push(`بعدها راجع ${lecOrder.slice(1).map(pdfEsc).join(" ثم ")}.`);
-      if (wrongList.length) plan.push("اقرا السلايدات المذكورة فوق، وحاول تشرح كل فكرة بكلامك من غير ما تبص.");
-      if (wrongList.length) plan.push("ارجع حل نفس الامتحان تاني بعد المراجعة وشوف الأسئلة اللي غلطت فيها اتصلحت ولا لأ.");
-      if (plan.length) blocks.push({ html: `<div class="ai"><b>🗓️ خطة المراجعة المقترحة</b>${plan.map((x, i) => `<div>${i + 1}. ${x}</div>`).join("")}</div>` });
+      if (!maxChars) return { title: exam.title, blocks };
 
-      blocks.push({ html: `<div class="foot">تم إنشاء التقرير تلقائيًا من ${siteName}</div>` });
+      // ---- 3) the gist
+      blocks.push({ keepNext: true, html: `<h2>🫒 ثالثاً: الزتونة</h2>` });
+      const seen = new Set();
+      wrongList.forEach(({ q, n, aiM }) => {
+        const explain = String(q.arExplanation || q.enExplanation || "");
+        const firstSentence = explain.split(/(?<=[.!؟?])\s+/)[0];
+        const gist = q.takeaway || aiM.tip || firstSentence || `${q.question} ← ${q.options[q.correctIndex]}`;
+        if (seen.has(gist)) return;
+        seen.add(gist);
+        blocks.push({ html: `<div class="z"><b>Q${n}</b><div class="tx">${pdfEsc(cut(gist, Math.min(maxChars, 260)))}</div></div>` });
+      });
+
       return { title: exam.title, blocks };
+    }
+
+    // splits blocks into A4 pages (sizes in CSS px)
+    function paginateBlocks(heights, blocks, pageH) {
+      const pages = [[]];
+      let y = 0;
+      heights.forEach((h, i) => {
+        const need = h + (blocks[i].keepNext ? (heights[i + 1] || 0) : 0);
+        if (y > 0 && y + need > pageH) { pages.push([]); y = 0; }
+        const height = Math.min(h, pageH);
+        pages[pages.length - 1].push({ i, y, h: height, full: h });
+        y += height;
+      });
+      return pages;
+    }
+
+    // picks the most detailed layout that stays within PDF_MAX_PAGES
+    function layoutReport(root, data, ai) {
+      const M = 28, cw = 595.28 - 2 * M, contentH = 841.89 - 2 * M - 14;
+      const levels = [
+        { width: 640, max: Infinity, compact: false },
+        { width: 640, max: Infinity, compact: true },
+        { width: 680, max: 450, compact: true },
+        { width: 720, max: 280, compact: true },
+        { width: 760, max: 170, compact: true },
+        { width: 800, max: 90, compact: true },
+        { width: 860, max: 45, compact: true },
+        { width: 760, max: 0, compact: true }
+      ];
+      let result;
+      for (const lv of levels) {
+        const parts = buildReportParts(data, ai, lv.max);
+        root.style.width = lv.width + "px";
+        root.className = lv.compact ? "compact" : "";
+        root.innerHTML = `<style>${REPORT_CSS}</style>` + parts.blocks.map(b => `<div class="rpt-block">${b.html}</div>`).join("");
+        const els = Array.from(root.querySelectorAll(".rpt-block"));
+        const heights = els.map(e => e.getBoundingClientRect().height);
+        const pages = paginateBlocks(heights, parts.blocks, contentH * lv.width / cw);
+        result = { parts, els, pages, width: lv.width, M, cw };
+        if (pages.length <= PDF_MAX_PAGES) break;
+      }
+      return result;
     }
 
     const _pdfScriptPromises = {};
@@ -1889,77 +1935,46 @@
       return _pdfScriptPromises[url];
     }
 
+    // ---- HTML exams: show the download button only after the exam is finished
+    window.addEventListener("message", (ev) => {
+      const frame = document.getElementById("customExamFrame");
+      if (!frame || ev.source !== frame.contentWindow || !ev.data || ev.data.type !== "PM_STATUS") return;
+      const btn = document.getElementById("examPdfBtn");
+      if (btn) btn.classList.toggle("hidden", !ev.data.finished);
+    });
+
+    function requestFrameResults(frame) {
+      return new Promise((resolve) => {
+        const id = String(Date.now());
+        const done = (v) => { clearTimeout(timer); window.removeEventListener("message", onMsg); resolve(v); };
+        const timer = setTimeout(() => done(null), 8000);
+        function onMsg(ev) {
+          if (ev.source !== frame.contentWindow || !ev.data || ev.data.type !== "PM_RESULTS" || ev.data.id !== id) return;
+          done(ev.data.data);
+        }
+        window.addEventListener("message", onMsg);
+        frame.contentWindow.postMessage({ type: "PM_GET_RESULTS", id }, "*");
+      });
+    }
+
     window.downloadExamFramePdf = async () => {
       const frame = document.getElementById("customExamFrame");
       if (!frame || !frame.contentWindow || window.__pdfBusy) return;
-      window.__pdfBusy = true;
-
-      const overlay = document.createElement("div");
-      overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:Cairo,Tahoma,sans-serif;font-size:16px;font-weight:700;";
-      overlay.innerHTML = "<div>📄 بيجهز ملف الـ PDF...<br><small style='opacity:.7;font-weight:400'>ممكن ياخد لحد 20 ثانية</small></div>";
-      document.body.appendChild(overlay);
-
-      const id = String(Date.now());
-      try {
-        const libPromise = loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
-        const reply = await new Promise((resolve, reject) => {
-          const timer = setTimeout(() => { window.removeEventListener("message", onMsg); reject(new Error("timeout")); }, 60000);
-          function onMsg(ev) {
-            if (ev.source !== frame.contentWindow) return;
-            const d = ev.data;
-            if (!d || d.id !== id) return;
-            if (d.type === "PM_CAPTURE_DONE") { clearTimeout(timer); window.removeEventListener("message", onMsg); resolve(d); }
-            else if (d.type === "PM_CAPTURE_ERROR") { clearTimeout(timer); window.removeEventListener("message", onMsg); reject(new Error(d.message || "capture failed")); }
-          }
-          window.addEventListener("message", onMsg);
-          frame.contentWindow.postMessage({ type: "PM_CAPTURE", id }, "*");
-        });
-        await libPromise;
-
-        const img = await new Promise((res, rej) => {
-          const im = new Image();
-          im.onload = () => res(im);
-          im.onerror = () => rej(new Error("image decode failed"));
-          im.src = reply.dataUrl;
-        });
-
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
-        const pw = pdf.internal.pageSize.getWidth();
-        const ph = pdf.internal.pageSize.getHeight();
-        const ratio = img.width / pw;
-        const slicePx = Math.floor(ph * ratio);
-
-        let rgb = [255, 255, 255];
-        const m = String(reply.bg || "").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-        if (m) rgb = [Number(m[1]), Number(m[2]), Number(m[3])];
-
-        let off = 0, first = true;
-        while (off < img.height) {
-          const hPx = Math.min(slicePx, img.height - off);
-          const c = document.createElement("canvas");
-          c.width = img.width; c.height = hPx;
-          c.getContext("2d").drawImage(img, 0, off, img.width, hPx, 0, 0, img.width, hPx);
-          if (!first) pdf.addPage();
-          first = false;
-          pdf.setFillColor(rgb[0], rgb[1], rgb[2]);
-          pdf.rect(0, 0, pw, ph, "F");
-          pdf.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, pw, hPx / ratio);
-          off += hPx;
-        }
-
-        const safeName = String((state.activeExam && state.activeExam.title) || "exam").replace(/[\\/:*?"<>|]+/g, "_").trim() || "exam";
-        pdf.save(safeName + " - النتيجة.pdf");
-      } catch (err) {
-        console.error("Exam PDF failed:", err);
-        alert("تعذر تحميل الـ PDF. اتأكد إن النت شغال وجرّب تاني. ولو الموقع مفتوح من جوه تطبيق (واتساب/فيسبوك) افتحه في Chrome أو Safari.\n\nتفاصيل الخطأ: " + String((err && err.message) || err));
-      } finally {
-        overlay.remove();
-        window.__pdfBusy = false;
+      const data = await requestFrameResults(frame);
+      if (!data || !data.questions.length) {
+        alert("تعذر قراءة إجاباتك من الامتحان ده، فمقدرناش نعمل التقرير. بلّغ الدكتور باسم الامتحان.");
+        return;
       }
+      await generateReportPdf(data);
     };
 
     window.downloadResultsPdf = async () => {
+      const exam = state.activeExam;
+      if (!exam || !Array.isArray(exam.questions)) return;
+      await generateReportPdf({ questions: exam.questions, answers: state.answers });
+    };
+
+    async function generateReportPdf(data) {
       if (window.__pdfBusy) return;
       window.__pdfBusy = true;
 
@@ -1972,9 +1987,8 @@
       let root = null;
 
       try {
-        const ai = await fetchAiAnalysis(buildAnalysisPayload());
-        const parts = buildReportParts(ai);
-        if (!parts) throw new Error("No exam data");
+        const wrongExists = data.questions.some((q, i) => data.answers[i] && data.answers[i].selected !== undefined && data.answers[i].selected !== q.correctIndex);
+        const ai = wrongExists ? await fetchAiAnalysis(buildAnalysisPayload(data)) : null;
 
         stage("📄 بيجهز ملف الـ PDF...");
         await Promise.all([
@@ -2003,56 +2017,33 @@
         root.setAttribute("dir", "rtl");
         root.setAttribute("lang", "ar");
         root.style.cssText = "position:absolute;left:0;top:0;z-index:99998;";
-        root.innerHTML = `<style>${REPORT_CSS}</style>` + parts.blocks.map(b => `<div class="rpt-block">${b.html}</div>`).join("");
         document.body.appendChild(root);
 
+        const { parts, els, pages, width, M, cw } = layoutReport(root, data, ai);
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
-        const pageW = pdf.internal.pageSize.getWidth();
-        const pageH = pdf.internal.pageSize.getHeight();
-        const M = 28;
-        const cw = pageW - 2 * M;
-        const maxY = pageH - M;
+        const k = cw / width; // pt per CSS px
+        const total = Math.min(pages.length, PDF_MAX_PAGES);
 
-        const els = Array.from(root.querySelectorAll(".rpt-block"));
-        const items = [];
-        for (let i = 0; i < els.length; i++) {
-          prog((i + 1) + " / " + els.length);
-          const canvas = await window.html2canvas(els[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
-          items.push({ canvas, keepNext: !!parts.blocks[i].keepNext });
-          await new Promise(r => setTimeout(r, 0));
+        for (let p = 0; p < total; p++) {
+          if (p) pdf.addPage();
+          prog("صفحة " + (p + 1) + " / " + total);
+          for (const it of pages[p]) {
+            // scale 3.5 ≈ 300 dpi on A4; PNG keeps the text edges sharp
+            const canvas = await window.html2canvas(els[it.i], { scale: 3.5, backgroundColor: "#ffffff", useCORS: true, logging: false });
+            if (!canvas.width || !canvas.height) continue;
+            const fit = Math.min(1, it.h / it.full); // shrink a block that is taller than a page
+            pdf.addImage(canvas.toDataURL("image/png"), "PNG", M + (cw * (1 - fit)) / 2, M + it.y * k, cw * fit, it.full * k * fit, undefined, "FAST");
+            canvas.width = canvas.height = 0;
+            await new Promise(r => setTimeout(r, 0));
+          }
+          pdf.setFontSize(9);
+          pdf.setTextColor(100);
+          pdf.text((p + 1) + " / " + total, 297.64, 841.89 - 16, { align: "center" });
         }
 
-        const hOf = c => (c.height * cw) / c.width;
-        let y = M;
-        items.forEach((it, i) => {
-          const c = it.canvas;
-          if (!c.width || !c.height) return;
-          const h = hOf(c);
-          const nextH = it.keepNext && items[i + 1] ? hOf(items[i + 1].canvas) : 0;
-          if (y > M && y + h + nextH > maxY) { pdf.addPage(); y = M; }
-          if (h <= maxY - M) {
-            pdf.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", M, y, cw, h);
-            y += h + 6;
-          } else {
-            if (y > M) { pdf.addPage(); y = M; }
-            const ratio = c.width / cw;
-            const slicePx = Math.floor((maxY - M) * ratio);
-            let off = 0;
-            while (off < c.height) {
-              const hPx = Math.min(slicePx, c.height - off);
-              const sc = document.createElement("canvas");
-              sc.width = c.width; sc.height = hPx;
-              sc.getContext("2d").drawImage(c, 0, off, c.width, hPx, 0, 0, c.width, hPx);
-              pdf.addImage(sc.toDataURL("image/jpeg", 0.92), "JPEG", M, y, cw, hPx / ratio);
-              off += hPx;
-              if (off < c.height) { pdf.addPage(); y = M; } else { y += hPx / ratio + 6; }
-            }
-          }
-        });
-
         const safeName = String(parts.title || "exam").replace(/[\\/:*?"<>|]+/g, "_").trim() || "exam";
-        pdf.save(safeName + " - تحليل الإجابات.pdf");
+        pdf.save(safeName + " - مراجعة الأخطاء.pdf");
       } catch (err) {
         console.error("PDF generation failed:", err);
         alert("تعذر تجهيز ملف الـ PDF. اتأكد إن النت شغال وجرّب تاني. ولو فاتح الموقع من جوه تطبيق (واتساب/فيسبوك) افتحه في Safari أو Chrome.");
@@ -2061,7 +2052,7 @@
         overlay.remove();
         window.__pdfBusy = false;
       }
-    };
+    }
 
     window.askDoctorTutor = () => {
       const input = document.getElementById("tutorInput");
@@ -2940,8 +2931,8 @@
               <button onclick="toggleFocusMode()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${state.focusMode ? "bg-amber-500 text-slate-950 border-amber-300 shadow" : (isDark ? "bg-slate-900 text-amber-300 border-amber-500/40 hover:bg-slate-800" : "bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100")}">
                 <span>🎯</span> <span id="focusModeBtnLabel">${state.focusMode ? "Exit Focus" : "Focus Mode"}</span>
               </button>
-              <button onclick="downloadExamFramePdf()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 ar">
-                <span>📄</span> <span>حمّل نتيجتك PDF</span>
+              <button id="examPdfBtn" onclick="downloadExamFramePdf()" class="hidden px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 ar">
+                <span>📄</span> <span>حمّل مراجعة أخطائك PDF</span>
               </button>
             </div>
             <span class="text-xs font-extrabold px-3 py-1 rounded-full" style="background:${sub.accentHex}20; color:${sub.accentHex};">
@@ -3125,7 +3116,7 @@
         <div class="space-y-8">
           <div class="rounded-3xl p-6 sm:p-8 ${sub.cardClass} text-center space-y-4">
             <button onclick="downloadResultsPdf()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base shadow-lg ar">
-              📄 حمّل تحليل إجاباتك PDF (الأخطاء + الشرح + ركّز على إيه)
+              📄 حمّل مراجعة أخطائك PDF (الشرح + تذاكر إيه + الزتونة)
             </button>
             <div class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-500">
               ${statusBanner}
