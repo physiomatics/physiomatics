@@ -38,10 +38,119 @@
     }
 
     /* =====================================================================
-       1. DEDICATED MOBILE APP UI (Ultra-Tailored Phone Experience)
+       1. DEDICATED MOBILE APP UI (Ultra-Tailored Native Phone Experience)
        ===================================================================== */
     body.mobile-layout-mode {
-      padding-bottom: 92px;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      overflow-x: hidden;
+    }
+    body.mobile-layout-mode #topNavbar {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    body.mobile-layout-mode #topNavbar .nav-inner {
+      padding: 0.55rem 0.75rem !important;
+      gap: 0.4rem !important;
+      flex-wrap: nowrap !important;
+    }
+    body.mobile-layout-mode #brandLogoBadge {
+      width: 2.1rem !important;
+      height: 2.1rem !important;
+      font-size: 0.8rem !important;
+      border-radius: 0.65rem !important;
+    }
+    body.mobile-layout-mode #brandSiteTitle {
+      font-size: 0.88rem !important;
+      max-width: 118px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.mobile-layout-mode .brand-subtitle-text,
+    body.mobile-layout-mode #navAboutBtn,
+    body.mobile-layout-mode #homeNavBtn {
+      display: none !important;
+    }
+    body.mobile-layout-mode #mainContainer {
+      width: 100% !important;
+      max-width: 460px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding: 0.85rem 0.85rem 1.75rem 0.85rem !important;
+      min-height: calc(100vh - 60px);
+    }
+    @media (min-width: 520px) {
+      body.mobile-layout-mode #mainContainer {
+        margin-top: 0.75rem !important;
+        margin-bottom: 0.75rem !important;
+        border-radius: 2rem !important;
+        border: 1.5px solid rgba(148, 163, 184, 0.35);
+        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
+      }
+    }
+    body.mobile-layout-mode .device-grid {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+      gap: 0.85rem !important;
+    }
+    body.mobile-layout-mode .subject-card {
+      padding: 1.1rem !important;
+      border-radius: 1.35rem !important;
+    }
+    body.mobile-layout-mode section.rounded-3xl,
+    body.mobile-layout-mode div.rounded-3xl {
+      border-radius: 1.45rem !important;
+      padding: 1.05rem !important;
+    }
+    body.mobile-layout-mode .flashcard-face {
+      min-height: 310px !important;
+      padding: 1.15rem !important;
+      border-radius: 1.45rem !important;
+    }
+    body.mobile-layout-mode #customExamFrameWrapper {
+      height: calc(100vh - 185px) !important;
+      min-height: 460px !important;
+      border-radius: 1.25rem !important;
+    }
+    body.mobile-layout-mode #mobileBottomDock {
+      display: flex !important;
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* =====================================================================
+       2. DEDICATED LAPTOP / TABLET / IPAD WORKSTATION UI
+       ===================================================================== */
+    body.desktop-layout-mode #mainContainer {
+      max-width: 1260px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 1.75rem 2rem;
+    }
+    body.desktop-layout-mode #mobileBottomDock {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       FOCUS MODE (Distraction-Free Exam Workspace via Explicit Toggle)
+       ===================================================================== */
+    body.focus-mode-active #topNavbar,
+    body.focus-mode-active #mobileBottomDock {
+      display: none !important;
+    }
+    body.focus-mode-active.mobile-layout-mode {
+      padding-bottom: 16px !important;
+    }
+    body.focus-mode-active #mainContainer {
+      max-width: 1380px !important;
+      padding-top: 0.85rem !important;
+    }
+    body.focus-mode-active.mobile-layout-mode #mainContainer {
+      max-width: 480px !important;
+      margin-top: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    body.focus-mode-active.mobile-layout-mode #customExamFrameWrapper {
+      height: calc(100vh - 96px) !important;
     }
     body.mobile-layout-mode #mainContainer {
       max-width: 430px !important;
@@ -100,25 +209,104 @@
     }
 
     /* =====================================================================
-       SUBJECT IMMERSIVE MOODS
-       ===================================================================== */
-    .mood-electro {
-      background-color: #070d19 !important;
-      background-image:
-        radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 75%, rgba(59, 130, 246, 0.16), transparent 45%),
-        linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-      color: #f0f9ff;
+    /* 3D Flip Card Studio + Smooth Horizontal Photo-Gallery Swipe */
+    .flashcard-perspective {
+      perspective: 1800px;
+      -webkit-perspective: 1800px;
+      touch-action: pan-y;
+      overflow-x: clip;
     }
-    @keyframes electricPulse {
-      0%, 100% { box-shadow: 0 0 14px rgba(6, 182, 212, 0.28), inset 0 0 10px rgba(6, 182, 212, 0.1); border-color: rgba(6, 182, 212, 0.55); }
-      50% { box-shadow: 0 0 26px rgba(59, 130, 246, 0.55), inset 0 0 16px rgba(6, 182, 212, 0.22); border-color: rgba(34, 211, 238, 0.95); }
+    .flashcard-swipe-stage {
+      position: relative;
+      width: 100%;
+      touch-action: pan-y;
+      will-change: transform, opacity;
+    }
+    @keyframes slideInFromRight {
+      0% { opacity: 0.35; transform: translateX(48px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes slideInFromLeft {
+      0% { opacity: 0.35; transform: translateX(-48px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .card-enter-next {
+      animation: slideInFromRight 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-enter-prev {
+      animation: slideInFromLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flashcard-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      width: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      cursor: pointer;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      grid-area: 1 / 1;
+      width: 100%;
+      min-height: 360px;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.72), 0 0 26px rgba(6, 182, 212, 0.16);
+      touch-action: pan-y;
+    }
+    .flashcard-front {
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+      z-index: 2;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      z-index: 1;
+    }
+    .flashcard-inner.is-flipped .flashcard-front {
+      pointer-events: none;
+    }
+    .flashcard-inner.is-flipped .flashcard-back {
+      z-index: 3;
+      pointer-events: auto;
+    }
+    @keyframes scanlineSweep {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(450%); }
+    }
+    .electro-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: linear-gradient(to bottom, transparent, rgba(34, 211, 238, 0.14), transparent);
+      animation: scanlineSweep 4.2s linear infinite;
+      pointer-events: none;
+    }
+
+    .mood-electro {
+      background-color: #060b14 !important;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(6, 182, 212, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(59, 130, 246, 0.15), transparent 45%);
+      color: #f8fafc;
     }
     .electro-card-glow {
-      animation: electricPulse 3s infinite ease-in-out;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(7, 13, 25, 0.96));
+      background: linear-gradient(145deg, #0b1324, #070d19) !important;
+      color: #f8fafc !important;
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 14px 36px -10px rgba(6, 182, 212, 0.25);
     }
 
     .mood-biomech {
@@ -206,41 +394,41 @@
 
   <!-- Top Navigation Bar -->
   <header id="topNavbar" class="sticky top-0 z-40 backdrop-blur-md border-b border-slate-200/80 bg-white/90 text-slate-900 transition-colors duration-300">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="nav-inner max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <!-- Left: Back Arrow + Brand -->
-      <div class="flex items-center gap-2">
-        <button id="topBackArrowBtn" onclick="goBackStep()" title="الرجوع للصفحة السابقة" class="hidden w-9 h-9 rounded-xl bg-slate-200/90 hover:bg-slate-300 text-slate-900 font-black text-lg flex items-center justify-center shadow-sm transition active:scale-95">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="topBackArrowBtn" onclick="goBackStep()" title="الرجوع للصفحة السابقة" class="hidden w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-slate-200/90 hover:bg-slate-300 text-slate-900 font-black text-base sm:text-lg flex items-center justify-center shadow-sm transition active:scale-95">
           ←
         </button>
 
-        <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
-          <div id="brandLogoBadge" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-emerald-600 to-teal-800 text-white font-extrabold flex items-center justify-center shadow-md border border-amber-300/40" style="font-family: 'Cinzel', serif;">
+        <div class="flex items-center gap-2 sm:gap-2.5 cursor-pointer min-w-0" onclick="goHome()">
+          <div id="brandLogoBadge" class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-amber-500 via-emerald-600 to-teal-800 text-white font-extrabold flex items-center justify-center shadow-md border border-amber-300/40" style="font-family: 'Cinzel', serif;">
             PM
           </div>
-          <div>
+          <div class="min-w-0">
             <div id="brandSiteTitle" class="luxury-brand-title font-black text-sm sm:text-lg tracking-wide leading-none">Physio Matics</div>
-            <div class="text-[10px] opacity-70 font-semibold tracking-wider uppercase mt-0.5">Royal Exam Portal</div>
+            <div class="brand-subtitle-text text-[10px] opacity-70 font-semibold tracking-wider uppercase mt-0.5">Royal Exam Portal</div>
           </div>
         </div>
       </div>
 
       <!-- Dedicated Device Layout Switcher -->
-      <div class="flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 shadow-inner">
-        <button id="btnDesktopMode" onclick="setDeviceLayout('desktop')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-slate-900 text-white shadow-sm transition flex items-center gap-1.5">
+      <div class="flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 shadow-inner shrink-0">
+        <button id="btnDesktopMode" onclick="setDeviceLayout('desktop')" title="وضع اللابتوب والآيباد" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-slate-900 text-white shadow-sm transition flex items-center gap-1.5">
           <span>💻</span> <span class="hidden sm:inline">Laptop / iPad</span>
         </button>
-        <button id="btnMobileMode" onclick="setDeviceLayout('mobile')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+        <button id="btnMobileMode" onclick="setDeviceLayout('mobile')" title="وضع التلفون المخصص" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
           <span>📱</span> <span class="hidden sm:inline">Phone UI</span>
         </button>
       </div>
 
       <!-- Right Controls: About Button + Theme Toggle + Home + Admin -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button onclick="openAboutModal()" title="تعرف على المنصة" class="px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 shadow-md shadow-emerald-900/30 ring-1 ring-emerald-300/60 transition flex items-center gap-1.5 ar">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="navAboutBtn" onclick="openAboutModal()" title="تعرف على المنصة" class="px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 shadow-md shadow-emerald-900/30 ring-1 ring-emerald-300/60 transition flex items-center gap-1.5 ar">
           <span>✨</span> <span>عن المنصة</span>
         </button>
 
-        <button id="themeToggleBtn" onclick="toggleSiteTheme()" title="تبديل الوضع الليلي / النهاري" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200/80 text-slate-800 hover:bg-slate-300 transition flex items-center gap-1">
+        <button id="themeToggleBtn" onclick="toggleSiteTheme()" title="تبديل الوضع الليلي / النهاري" class="px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200/80 text-slate-800 hover:bg-slate-300 transition flex items-center gap-1">
           <span id="themeToggleIcon">🌙</span>
           <span id="themeToggleLabel" class="hidden sm:inline">Dark</span>
         </button>
@@ -249,7 +437,7 @@
           🏠 الرئيسية
         </button>
 
-        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-400 border border-amber-500/40 hover:bg-slate-800 shadow-sm transition">
+        <button onclick="openAdminModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-slate-900 text-amber-400 border border-amber-500/40 hover:bg-slate-800 shadow-sm transition">
           ⚡ Admin
         </button>
       </div>
@@ -262,26 +450,30 @@
   </main>
 
   <!-- Dedicated Mobile Bottom App Dock -->
-  <nav id="mobileBottomDock" class="hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 text-white px-2 py-2 justify-around items-center shadow-2xl">
-    <button onclick="goHome()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-white px-2 py-1">
+  <nav id="mobileBottomDock" class="hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800/90 text-white px-2 pt-2 justify-around items-center shadow-[0_-10px_30px_rgba(0,0,0,0.4)]">
+    <button onclick="goHome()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-white active:scale-95 transition px-2.5 py-1 rounded-xl">
       <span class="text-base">🏠</span>
       <span>الرئيسية</span>
     </button>
-    <button onclick="openAboutModal()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 rounded-xl px-2.5 py-1 ar">
+    <button onclick="openTerm('second_term1')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-teal-300 hover:text-white active:scale-95 transition px-2.5 py-1 rounded-xl ar">
+      <span class="text-base">📚</span>
+      <span>المواد</span>
+    </button>
+    <button onclick="openAboutModal()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 active:scale-95 transition rounded-xl px-2.5 py-1 ar">
       <span class="text-base">✨</span>
       <span>عن المنصة</span>
     </button>
-    <button onclick="toggleSiteTheme()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-cyan-400 px-2 py-1">
+    <button onclick="toggleSiteTheme()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-cyan-400 active:scale-95 transition px-2.5 py-1 rounded-xl">
       <span class="text-base" id="mobileThemeIcon">🌙</span>
       <span>المظهر</span>
     </button>
-    <button onclick="openAdminModal()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-amber-400 px-2 py-1">
-      <span class="text-base">➕</span>
+    <button onclick="openAdminModal()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-amber-400 active:scale-95 transition px-2.5 py-1 rounded-xl">
+      <span class="text-base">⚡</span>
       <span>Admin</span>
     </button>
   </nav>
 
-  <!-- Platform Guide Modal: إيه الموقع ده؟ هيفيدني في إيه؟ مميزاته؟ -->
+  <!-- Platform Guide Modal -->
   <div id="aboutPlatformModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeAboutModal()">
     <div class="platform-guide-font bg-[#0e1626] text-slate-100 border border-emerald-500/35 rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl space-y-5 my-6">
       <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
@@ -295,7 +487,6 @@
       </div>
 
       <div class="space-y-3.5 text-sm leading-relaxed">
-        <!-- 1. إيه الموقع ده؟ -->
         <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5">
           <div class="text-sm sm:text-base font-extrabold text-emerald-400">1. إيه الموقع ده؟</div>
           <p class="text-xs sm:text-sm text-slate-200">
@@ -303,7 +494,6 @@
           </p>
         </div>
 
-        <!-- 2. هيفيدني في إيه؟ -->
         <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5">
           <div class="text-sm sm:text-base font-extrabold text-amber-300">2. هيفيدني في إيه؟</div>
           <p class="text-xs sm:text-sm text-slate-200">
@@ -311,13 +501,12 @@
           </p>
         </div>
 
-        <!-- 3. مميزاته؟ -->
         <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
           <div class="text-sm sm:text-base font-extrabold text-sky-300">3. مميزاته؟</div>
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200 pr-1">
             <li>• تصحيح فوري لكل سؤال مع شرح مبسط بالمصري ورقم السلايد.</li>
+            <li>• فلاش كاردز تفاعلية 3D لحفظ الديرماتوم والمياتوم مع تريال 20 كارت لاختبار نفسك.</li>
             <li>• تحليل إجاباتك بعد الحل وتحديد نقط ضعفك ومكانها فين في المحاضرة.</li>
-            <li>• حل براحتك بدون ضغط تايمر، مع تنقل سريع بين الأسئلة وتجربة مريحة على الموبايل واللابتوب.</li>
           </ul>
         </div>
       </div>
@@ -344,7 +533,6 @@
         </div>
       </div>
 
-      <!-- Admin Lock Step (Firebase Authentication) -->
       <div id="adminLockBox" class="space-y-3">
         <label class="block text-xs font-bold text-slate-300">🔐 Doctor Admin Login (Email &amp; Password)</label>
         <input id="adminEmailInput" type="email" autocomplete="username" dir="ltr" placeholder="Admin Email..." class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400" />
@@ -355,9 +543,7 @@
         <p id="adminPinError" class="text-xs text-rose-400 hidden">❌ Incorrect email or password.</p>
       </div>
 
-      <!-- Admin Content Form -->
       <div id="adminFormBox" class="hidden space-y-4">
-        <!-- Admin Top Tabs -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 bg-slate-950 rounded-2xl border border-slate-800">
           <button id="tabAdminAdd" onclick="switchAdminTab('add')" class="py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition">
             ➕ إضافة امتحان
@@ -478,14 +664,12 @@
           <div id="adminPublishedList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- PANEL 3: RENAME CATEGORIES (أسماء الخانات) -->
+        <!-- PANEL 3: RENAME CATEGORIES -->
         <div id="adminPanelCategories" class="hidden space-y-4 ar">
           <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h4 class="text-sm font-extrabold text-purple-400">🏷️ تعديل أسماء الخانات في كل مادة</h4>
-                <p class="text-xs text-slate-400 mt-0.5">اختر المادة، وعدّل اسم أي خانة (مثل: أسئلة المحاضرات، تجميعات، للمذاكرين فقط...) وهيظهر الاسم الجديد عند كل الطلاب فوراً.</p>
-              </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-purple-400">🏷️ تعديل أسماء الخانات في كل مادة</h4>
+              <p class="text-xs text-slate-400 mt-0.5">اختر المادة، وعدّل اسم أي خانة وهيظهر الاسم الجديد عند كل الطلاب فوراً.</p>
             </div>
 
             <div>
@@ -525,7 +709,7 @@
               <h4 class="text-sm font-extrabold text-emerald-400">🛡️ تغيير باسورد الأدمن (Firebase Authentication)</h4>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">محمي بالكامل</span>
             </div>
-            <p class="text-xs text-slate-400">الباسورد محفوظ عند Firebase وليس في كود الصفحة. لو الجلسة قديمة هيطلب منك تسجل خروج وتدخل تاني قبل التغيير.</p>
+            <p class="text-xs text-slate-400">الباسورد محفوظ عند Firebase وليس في كود الصفحة.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input id="adminNewPassInput" type="password" placeholder="الباسورد الجديد..." class="px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white ltr" dir="ltr" />
               <input id="adminConfirmPassInput" type="password" placeholder="تأكيد الباسورد الجديد..." class="px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white ltr" dir="ltr" />
@@ -554,74 +738,6 @@
     const CACHE_KEY_CAT_TITLES = "ts_cached_cat_titles_v1";
     const CACHE_KEY_ADMIN_HASH = "ts_admin_sha256_v4";
     const payloadMemoryCache = new Map();
-
-    // SHA-256 cryptographic digest for the doctor admin password (raw password never stored in code)
-    const ADMIN_SALT = "PhysioMatics::DoctorGuard::2026::";
-    let DEFAULT_ADMIN_SHA256 = "";
-
-    async function getDefaultAdminHash() {
-      if (!DEFAULT_ADMIN_SHA256) {
-        DEFAULT_ADMIN_SHA256 = "";
-      }
-      return DEFAULT_ADMIN_SHA256;
-    }
-
-    async function computeSha256Hex(rawInput) {
-      const data = new TextEncoder().encode(ADMIN_SALT + String(rawInput || "").trim());
-      if (window.crypto && window.crypto.subtle) {
-        const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
-        return Array.from(new Uint8Array(hashBuffer))
-          .map(b => b.toString(16).padStart(2, "0"))
-          .join("");
-      }
-      return fallbackSha256(ADMIN_SALT + String(rawInput || "").trim());
-    }
-
-    function fallbackSha256(ascii) {
-      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
-      const mathPow = Math.pow, maxWord = mathPow(2, 32);
-      let result = "", words = [], asciiBitLength = ascii.length * 8;
-      const hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-      const k = [
-        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-      ];
-      ascii += "\x80";
-      while (ascii.length % 64 - 56) ascii += "\x00";
-      for (let i = 0; i < ascii.length; i++) {
-        const j = ascii.charCodeAt(i);
-        words[i >> 2] |= j << ((3 - i) % 4) * 8;
-      }
-      words[words.length] = ((asciiBitLength / maxWord) | 0);
-      words[words.length] = (asciiBitLength);
-      for (let j = 0; j < words.length;) {
-        const w = words.slice(j, j += 16);
-        const oldHash = hash.slice(0);
-        for (let i = 0; i < 64; i++) {
-          const w15 = w[i - 15], w2 = w[i - 2];
-          const a = hash[0], e = hash[4];
-          const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
-          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-          hash.unshift((temp1 + temp2) | 0);
-          hash[4] = (hash[4] + temp1) | 0;
-          hash.pop();
-        }
-        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-      }
-      for (let i = 0; i < 8; i++) {
-        for (let j = 3; j + 1; j--) {
-          const b = (hash[i] >> (j * 8)) & 255;
-          result += ((b < 16) ? 0 : "") + b.toString(16);
-        }
-      }
-      return result;
-    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyCNqi_aI9uLtcwoYoSS4Y40MmEcPpfDVxs",
@@ -910,8 +1026,508 @@
       }
     }
 
+    function getCategoryDisplayTitle(subjectId, catObj) {
+      const key = `${subjectId}__${catObj.id}`;
+      return state.customCategoryTitles[key] || catObj.arTitle;
+    }
+
+    // =========================================================================
+    // COMPREHENSIVE DERMATOMES, MYOTOMES, PERIPHERAL NERVES & REFLEXES DATABASE
+    // Clinical Reference: Magee's Orthopedic Physical Assessment (7th Ed.),
+    // Kendall's Muscles: Testing & Function, & ASIA International Standards
+    // =========================================================================
+    const DERMATOME_MYOTOME_DECK = [
+      // --- CERVICAL & UPPER LIMB DERMATOMES (C2 - T2) ---
+      {
+        id: "dm_c2_derm",
+        root: "C2",
+        region: "upper",
+        category: "dermatome",
+        motorActionEn: "Upper Cervical Flexion & Extension (Nodding)",
+        motorActionAr: "إيماءة الرأس للأمام والخلف (حركة 'أيوة')",
+        targetEn: "Posterior Occiput (Back of Head) & Upper Posterior Neck (Greater Occipital Nerve)",
+        targetAr: "مؤخرة الرأس من الخلف وأعلى الرقبة الخلفية",
+        musclesAndNerve: "Sensory: Greater Occipital Nerve (C2) • Motor: Longus Capitis & Rectus Capitis",
+        reflex: "None",
+        mnemonicAr: "C2 = قفا الرأس من ورا (Occiput) — مكان ما بتسند راسك على المخدة.",
+        electroClinical: "موضع أساسي لأقطاب TENS في علاج Cervicogenic Headache و Occipital Neuralgia.",
+        reference: "Magee (7th Ed.) / ASIA Standards"
+      },
+      {
+        id: "dm_c3_derm",
+        root: "C3",
+        region: "upper",
+        category: "dermatome",
+        motorActionEn: "Cervical Lateral Flexion (Ear to Shoulder)",
+        motorActionAr: "ميل الرقبة للجانب (تقريب الأذن للكتف)",
+        targetEn: "Lateral & Posterior Neck, Supraclavicular Fossa & Lower Pinna of Ear",
+        targetAr: "جانبي الرقبة والجزء السفلي من صيوان الأذن ومنطقة فوق الترقوة",
+        musclesAndNerve: "Sensory: Superficial Cervical Plexus • Motor: Scalenes & Upper Trapezius",
+        reflex: "None",
+        mnemonicAr: "C3 = رقبتك من الجنب زي ياقة القميص العالية (Turtleneck).",
+        electroClinical: "تحديد حدود التنميل في إصابات العمود الفقري العنقي العليا قبل تطبيق أي تيار علاجي.",
+        reference: "Magee / ASIA Standards"
+      },
+      {
+        id: "dm_c4_derm",
+        root: "C4",
+        region: "upper",
+        category: "dermatome",
+        motorActionEn: "Shoulder Elevation / Shrug + Diaphragm Breathing",
+        motorActionAr: "رفع الكتفين لأعلى (Shoulder Shrug) + الحجاب الحاجز",
+        targetEn: "Top of Shoulder (Acromioclavicular Joint) & Cape Area over Upper Trapezius",
+        targetAr: "أعلى الكتف (مفصل الـ AC) ومنطقة الكتافات فوق الـ Trapezius",
+        musclesAndNerve: "Sensory: Supraclavicular Nerves • Motor: Upper Trapezius, Levator Scapulae & Diaphragm",
+        reflex: "None",
+        mnemonicAr: "C4 = الكتافات العسكرية فوق الكتف (Top of Shoulder) وبترفع كتفك لفوق.",
+        electroClinical: "تُستخدم لتحديد مستوى إصابات الحبل الشوكي العنقية العليا ووضع أقطاب الـ TENS لآلام الكتف والرقبة.",
+        reference: "Magee (7th Ed.) / ASIA Standards"
+      },
+      {
+        id: "dm_c5_derm",
+        root: "C5",
+        region: "upper",
+        category: "dermatome",
+        motorActionEn: "Shoulder Abduction (Deltoid) & Elbow Flexion (Biceps)",
+        motorActionAr: "إبعاد الكتف للجانب 90° (Deltoid) وثني الكوع (Biceps)",
+        targetEn: "Lateral Aspect of Upper Arm (Deltoid Badge Area / Lateral Antecubital Fossa)",
+        targetAr: "الجانب الخارجي للذراع العلوي (منطقة عضلة الـ Deltoid وحتى الكوع من الخارج)",
+        musclesAndNerve: "Sensory: Axillary Nerve • Motor: Deltoid, Supraspinatus & Biceps Brachii",
+        reflex: "Biceps Reflex (C5-C6)",
+        mnemonicAr: "C5 = بادج الكتف من بره (Deltoid area) — مكان حقنة التطعيم.",
+        electroClinical: "مهمة جداً في تقييم إصابات الـ Axillary Nerve و Upper Trunk Brachial Plexus (Erb's Palsy).",
+        reference: "Magee / ASIA International Standards"
+      },
+      {
+        id: "dm_c6_derm",
+        root: "C6",
+        region: "upper",
+        category: "dermatome",
+        motorActionEn: "Wrist Extension (ECRL/ECRB) & Elbow Flexion",
+        motorActionAr: "فرد رسغ اليد لأعلى (Wrist Extension) وثني الكوع",
+        targetEn: "Lateral Forearm, Thumb (1st Digit) & Radial Half of Index Finger",
+        targetAr: "الجانب الخارجي للساعد + الإبهام (الصباع الكبير) ونصف السبابة",
+        musclesAndNerve: "Sensory: Lateral Antebrachial Cutaneous & Radial • Motor: Extensor Carpi Radialis & Brachioradialis",
+        reflex: "Brachioradialis & Biceps Reflex (C6)",
+        mnemonicAr: "ارفع صباعك الكبير لفوق اعمل لايك 👍 أو اعمل رقم 6 بالإبهام والسبابة = C6.",
+        electroClinical: "أكثر جذر عصبي يتأثر في الانزلاق الغضروفي العنقي C5-C6؛ أساسي في تحديد مسار أقطاب الـ TENS.",
+        reference: "Magee / Hoppenfeld Physical Examination"
+      },
+      {
+        id: "dm_c7_derm",
+        root: "C7",
+        region: "upper",
+        category: "dermatome",
+        motorActionEn: "Elbow Extension (Triceps), Wrist Flexion & Finger Extension",
+        motorActionAr: "فرد الكوع للخلف (Triceps) وثني الرسغ وفرد الأصابع",
+        targetEn: "Middle Finger (3rd Digit) & Central Posterior Forearm / Central Palm",
+        targetAr: "الصباع الأوسط (Middle Finger) ومنتصف راحة وظهر اليد",
+        musclesAndNerve: "Sensory: Median & Radial Nerves • Motor: Triceps Brachii, FCR & Extensor Digitorum",
+        reflex: "Triceps Reflex (C7)",
+        mnemonicAr: "C7 = الصباع الوسطاني (رقم 3 في النص) — أطول صباع في الإيد.",
+        electroClinical: "الأكثر شيوعاً في حالات الـ Cervical Radiculopathy (غضروف C6-C7).",
+        reference: "Magee / ASIA Standards"
+      },
+      {
+        id: "dm_c8_derm",
+        root: "C8",
+        region: "upper",
+        category: "dermatome",
+        motorActionEn: "Finger Flexion / Power Grip (FDP & FDS)",
+        motorActionAr: "قبضة اليد وثني الأصابع بقوة (Finger Flexion)",
+        targetEn: "Little Finger (5th Digit), Ring Finger & Medial Border of Hand / Distal Ulnar Forearm",
+        targetAr: "الصباع الصغير (الخنصر) والبنصر والجانب الداخلي لليد",
+        musclesAndNerve: "Sensory: Ulnar Nerve • Motor: Flexor Digitorum Profundus & Superficialis",
+        reflex: "Finger Flexors Reflex (C8)",
+        mnemonicAr: "C8 = الصباع الصغير (أخر صباع في الإيد زي ما C8 أخر جذر عنقي).",
+        electroClinical: "يُختبر لتفريق إصابة جذر C8 عن انضغاط العصب الزندي (Ulnar Nerve Entrapment عند الكوع).",
+        reference: "Magee / Kendall's Muscles"
+      },
+      {
+        id: "dm_t1_derm",
+        root: "T1",
+        region: "upper",
+        category: "dermatome",
+        motorActionEn: "Finger Abduction & Adduction (Intrinsic Hand Muscles)",
+        motorActionAr: "تبعيد وتقريب الأصابع عن بعضها (عضلات اليد الدقيقة)",
+        targetEn: "Medial Aspect of Forearm & Medial Antecubital Fossa (Ulnar Forearm)",
+        targetAr: "الجانب الداخلي للساعد من الكوع لحد الرسغ (Medial Forearm)",
+        musclesAndNerve: "Sensory: Medial Antebrachial Cutaneous • Motor: Dorsal/Palmar Interossei & Abductor Digiti Minimi",
+        reflex: "None",
+        mnemonicAr: "C8 أخد الصباع الصغير، فـ T1 يطلع ياخد الساعد من جوه (Medial Forearm).",
+        electroClinical: "يساعد في تشخيص Thoracic Outlet Syndrome (TOS) وإصابات الجذع السفلي للضفيرة العضدية (Klumpke's Palsy).",
+        reference: "Magee / ASIA Standards"
+      },
+      {
+        id: "dm_t2_derm",
+        root: "T2",
+        region: "upper",
+        category: "dermatome",
+        motorActionEn: "Upper Intercostal Trunk Stabilization",
+        motorActionAr: "تثبيت الجزء العلوي من القفص الصدري والعضلات بين الضلوع",
+        targetEn: "Medial Aspect of Upper Arm & Apex of Axilla (Armpit)",
+        targetAr: "الجانب الداخلي للذراع العلوي وقمة الإبط (Axilla)",
+        musclesAndNerve: "Sensory: Intercostobrachial Nerve (T2) • Motor: Upper Intercostal Muscles",
+        reflex: "None",
+        mnemonicAr: "T1 خد الساعد من جوه، و T2 يطلع يكمل الذراع من جوه لحد الإبط (Axilla).",
+        electroClinical: "مهم جداً في آلام ما بعد جراحات الثدي (Post-Mastectomy Pain) وتوزيع التنميل الصدري العلوي.",
+        reference: "Magee / ASIA Standards"
+      },
+
+      // --- CERVICAL & UPPER LIMB MYOTOMES (C1/C2 - T1) ---
+      {
+        id: "dm_c1_c2_myo",
+        root: "C1 – C2",
+        region: "upper",
+        category: "myotome",
+        motorActionEn: "Upper Cervical Flexion & Extension (Nodding)",
+        motorActionAr: "إيماءة الرأس للأمام والخلف (ثني وفرد الفقرات العنقية العليا)",
+        targetEn: "Upper Cervical Flexion & Extension (Rectus Capitis, Longus Capitis & Suboccipitals)",
+        targetAr: "إيماءة الرأس للأمام والخلف (ثني وفرد الفقرات العنقية العليا)",
+        musclesAndNerve: "Muscles: Longus Capitis, Rectus Capitis Anterior/Lateralis • Nerve: Cervical Plexus (C1-C2)",
+        reflex: "None",
+        mnemonicAr: "C1-C2 = حركة 'أيوة' براسك (Nodding) عند مفصل الـ Atlanto-occipital.",
+        electroClinical: "تُقيّم بحذر شديد في حالات Whiplash Injury وعدم استقرار الفقرات العنقية العليا.",
+        reference: "Magee (7th Ed.)"
+      },
+      {
+        id: "dm_c3_myo",
+        root: "C3",
+        region: "upper",
+        category: "myotome",
+        motorActionEn: "Cervical Lateral Flexion (Ear to Shoulder)",
+        motorActionAr: "ميل الرقبة للجانب (تقريب الأذن للكتف)",
+        targetEn: "Cervical Lateral Flexion (Scalenes, Upper Trapezius & Sternocleidomastoid)",
+        targetAr: "ميل الرقبة للجانب (Cervical Lateral Flexion — تقريب الأذن للكتف)",
+        musclesAndNerve: "Muscles: Scalenus Medius/Anterior, Upper Trapezius, Levator Scapulae • Nerve: Cervical Spinal Nerves",
+        reflex: "None",
+        mnemonicAr: "C3 = ميّل رقبتك يمين وشمال (Lateral Flexion) عشان تريح العصب.",
+        electroClinical: "مهمة لتقييم تشنج عضلات الرقبة الجانبية قبل جلسات TENS أو Interferential.",
+        reference: "Magee (7th Ed.)"
+      },
+      {
+        id: "dm_c4_myo",
+        root: "C4",
+        region: "upper",
+        category: "myotome",
+        motorActionEn: "Shoulder Elevation / Shrug + Diaphragm Contraction",
+        motorActionAr: "رفع الكتفين لأعلى (Shoulder Shrug) + الحجاب الحاجز",
+        targetEn: "Shoulder Elevation / Shrug (Upper Trapezius & Levator Scapulae) + Diaphragm",
+        targetAr: "رفع الكتفين لأعلى (Shoulder Shrug) + عضلة الحجاب الحاجز",
+        musclesAndNerve: "Muscles: Upper Trapezius, Levator Scapulae, Diaphragm • Nerve: Dorsal Scapular, Accessory & Phrenic (C3-C5)",
+        reflex: "None",
+        mnemonicAr: "C3, 4, 5 keep the diaphragm alive — و C4 بترفع كتفك لفوق (مليش دعوة!).",
+        electroClinical: "مهم قبل استخدام NMES على عضلات الكتف أو الرقبة في حالات إصابات النخاع الشوكي.",
+        reference: "Magee (7th Ed.) / Kendall"
+      },
+      {
+        id: "dm_c5_myo",
+        root: "C5",
+        region: "upper",
+        category: "myotome",
+        motorActionEn: "Shoulder Abduction (Deltoid) & Elbow Flexion (Biceps)",
+        motorActionAr: "إبعاد الكتف للجانب 90° (Deltoid) وثني الكوع (Biceps)",
+        targetEn: "Shoulder Abduction (Deltoid & Supraspinatus) & Elbow Flexion (Biceps Brachii)",
+        targetAr: "إبعاد الكتف للجانب (Shoulder Abduction) وثني الكوع (Biceps)",
+        musclesAndNerve: "Muscles: Deltoid, Supraspinatus, Biceps Brachii, Brachialis • Nerves: Axillary, Suprascapular & Musculocutaneous",
+        reflex: "Biceps Reflex (C5-C6)",
+        mnemonicAr: "C5 = ارفع دراعك لبره 90 درجة (Deltoid) أو اثني كوعك (Biceps).",
+        electroClinical: "النقطة الحركية (Motor Point) للـ Middle Deltoid أساسية في NMES لعلاج Shoulder Subluxation.",
+        reference: "Magee / ASIA Key Muscles"
+      },
+      {
+        id: "dm_c6_myo",
+        root: "C6",
+        region: "upper",
+        category: "myotome",
+        motorActionEn: "Wrist Extension (ECRL/ECRB) & Elbow Flexion",
+        motorActionAr: "فرد رسغ اليد لأعلى (Wrist Extension) وثني الكوع",
+        targetEn: "Wrist Extension (ECRL & ECRB) & Elbow Flexion / Supination (Brachioradialis & Biceps)",
+        targetAr: "فرد رسغ اليد لأعلى (Wrist Extension) وثني الكوع",
+        musclesAndNerve: "Muscles: Extensor Carpi Radialis Longus & Brevis, Brachioradialis • Nerve: Radial Nerve (C6)",
+        reflex: "Brachioradialis Reflex (C6)",
+        mnemonicAr: "C6 = ارفع كف إيدك لفوق (Wrist Extension) زي إشارة 'قف' ✋.",
+        electroClinical: "مفتاح رئيسي في تأهيل Quadriplegia (Tenodesis Grasp) باستخدام FES/NMES.",
+        reference: "ASIA Key Muscles / Magee"
+      },
+      {
+        id: "dm_c7_myo",
+        root: "C7",
+        region: "upper",
+        category: "myotome",
+        motorActionEn: "Elbow Extension (Triceps), Wrist Flexion & Finger Extension",
+        motorActionAr: "فرد الكوع للخلف (Triceps) وثني الرسغ وفرد الأصابع",
+        targetEn: "Elbow Extension (Triceps Brachii), Wrist Flexion (FCR) & Finger Extension (EDC)",
+        targetAr: "فرد الكوع للخلف (Triceps) وثني الرسغ وفرد الأصابع",
+        musclesAndNerve: "Muscles: Triceps Brachii, Flexor Carpi Radialis, Extensor Digitorum • Nerves: Radial & Median Nerves",
+        reflex: "Triceps Reflex (C7)",
+        mnemonicAr: "C7 = زق الباب بإيدك (Elbow Extension بالـ Triceps) وافرد صوابعك.",
+        electroClinical: "ضعف الـ Triceps مع غياب Triceps Reflex علامة ذهبية لإصابة C7.",
+        reference: "ASIA Key Muscles / Magee"
+      },
+      {
+        id: "dm_c8_myo",
+        root: "C8",
+        region: "upper",
+        category: "myotome",
+        motorActionEn: "Finger Flexion / Power Grip (FDP & FDS)",
+        motorActionAr: "قبضة اليد وثني الأصابع بقوة (Finger Flexion)",
+        targetEn: "Finger Flexion / Grip (Flexor Digitorum Profundus & Superficialis) & Thumb Opposition",
+        targetAr: "قبضة اليد وثني الأصابع (Finger Flexion — Middle & Distal Phalanx)",
+        musclesAndNerve: "Muscles: Flexor Digitorum Profundus (FDP) & Superficialis (FDS) • Nerves: Median & Ulnar Nerves",
+        reflex: "Finger Flexors Reflex (C8)",
+        mnemonicAr: "C8 = اقبض إيدك جامد (Finger Flexion) — 8 شبه حلقة القبضة المقفولة.",
+        electroClinical: "يُختبر قبل وبعد جلسات التنبيه الكهربائي لعضلات الساعد الأمامية.",
+        reference: "ASIA Key Muscles / Magee"
+      },
+      {
+        id: "dm_t1_myo",
+        root: "T1",
+        region: "upper",
+        category: "myotome",
+        motorActionEn: "Finger Abduction & Adduction (Intrinsic Hand Muscles)",
+        motorActionAr: "تبعيد وتقريب الأصابع عن بعضها (عضلات اليد الدقيقة)",
+        targetEn: "Finger Abduction & Adduction (Dorsal & Palmar Interossei, Abductor Digiti Minimi)",
+        targetAr: "تبعيد وتقريب الأصابع عن بعضها (عضلات اليد الدقيقة Intrinsic Hand Muscles)",
+        musclesAndNerve: "Muscles: Dorsal & Palmar Interossei, Abductor Digiti Minimi, Lumbricals • Nerve: Ulnar Nerve (T1)",
+        reflex: "None",
+        mnemonicAr: "T1 = فرّق صوابعك عن بعض (Abduction of Little Finger / Interossei).",
+        electroClinical: "تأثر T1 يسبب ضمور عضلات اليد الصغيرة ويحتاج Interrupted Galvanic / Triangular Pulse عند وجود Denervation.",
+        reference: "ASIA Key Muscles / Kendall"
+      },
+
+      // --- TRUNK & LOWER LIMB DERMATOMES (T4, T10, L1 - S4) ---
+      {
+        id: "dm_t4_t10_derm",
+        root: "T4 & T10",
+        region: "lower",
+        category: "dermatome",
+        motorActionEn: "Thoracic Trunk Flexion, Rotation & Forced Expiration",
+        motorActionAr: "ثني ودوران الجذع (عضلات البطن والضلوع)",
+        targetEn: "T4: Nipple Line (4th Intercostal Space) • T10: Umbilicus (Belly Button)",
+        targetAr: "T4: خط حلمة الصدر • T10: منطقة السرة (Umbilicus)",
+        musclesAndNerve: "Sensory: Intercostal Nerves (T4 & T10) • Motor: Intercostals & Rectus Abdominis",
+        reflex: "Superficial Abdominal Reflex (Upper T7-T9, Lower T10-T12)",
+        mnemonicAr: "T4 = Teat (Nipple) • T10 = Ten = Belly Button (السرة).",
+        electroClinical: "أهم علامتين لتحديد مستوى الإصابة في النخاع الشوكي الصدري قبل وضع أقطاب الـ NMES.",
+        reference: "Magee / ASIA Standards"
+      },
+      {
+        id: "dm_l1_derm",
+        root: "L1",
+        region: "lower",
+        category: "dermatome",
+        motorActionEn: "Initiation of Hip Flexion (Iliopsoas Upper Fibers)",
+        motorActionAr: "بداية ثني مفصل الفخذ لأعلى (Iliopsoas)",
+        targetEn: "Inguinal Region & Upper Anterior Medial Thigh (Just below Inguinal Ligament)",
+        targetAr: "منطقة المغبن (Groin) وأعلى الفخذ من الأمام تحت الرباط الإربي",
+        musclesAndNerve: "Sensory: Iliohypogastric & Ilioinguinal Nerves • Motor: Iliopsoas & Lower Abdominal Wall",
+        reflex: "Cremasteric Reflex (L1-L2)",
+        mnemonicAr: "L1 = أول خط تحت الحزام مباشرة (Inguinal Ligament).",
+        electroClinical: "تحديد حدود التنميل في إصابات العمود الفقري القطني العلوي.",
+        reference: "Magee / ASIA Standards"
+      },
+      {
+        id: "dm_l2_derm",
+        root: "L2",
+        region: "lower",
+        category: "dermatome",
+        motorActionEn: "Hip Flexion (Iliopsoas) & Hip Adduction",
+        motorActionAr: "ثني مفصل الفخذ لأعلى (Hip Flexion) وتقريب الفخذ",
+        targetEn: "Mid-Anterior Thigh (Anteromedial Thigh)",
+        targetAr: "منتصف الفخذ من الأمام والداخل (Mid-Anterior Thigh)",
+        musclesAndNerve: "Sensory: Anterior & Lateral Femoral Cutaneous • Motor: Iliopsoas, Sartorius & Adductors",
+        reflex: "None",
+        mnemonicAr: "L1 فوق عند الحزام، L2 في نص الفخذ، L3 فوق الركبة.",
+        electroClinical: "مهم لتفريق Meralgia Paresthetica (Lateral Femoral Cutaneous) عن إصابة جذر L2.",
+        reference: "Magee / Hoppenfeld"
+      },
+      {
+        id: "dm_l3_derm",
+        root: "L3",
+        region: "lower",
+        category: "dermatome",
+        motorActionEn: "Knee Extension (Quadriceps Femoris) & Hip Adduction",
+        motorActionAr: "فرد الركبة للأمام (Quadriceps) وتقريب الفخذ",
+        targetEn: "Medial Epicondyle of Femur & Lower Medial Thigh / Medial Knee",
+        targetAr: "أسفل الفخذ من الداخل والجانب الداخلي للركبة (Medial Knee)",
+        musclesAndNerve: "Sensory: Saphenous & Medial Femoral Cutaneous • Motor: Quadriceps Femoris (Femoral Nerve)",
+        reflex: "Patellar Tendon Reflex (L3-L4)",
+        mnemonicAr: "L3 = عند الركبة من جوه (Medial Femoral Condyle) وبيفرد الركبة (Quadriceps).",
+        electroClinical: "تقييم التنميل المصاحب لخشونة الركبة أو انضغاط العصب الفخذي (Femoral Nerve).",
+        reference: "Magee / ASIA Standards"
+      },
+      {
+        id: "dm_l4_derm",
+        root: "L4",
+        region: "lower",
+        category: "dermatome",
+        motorActionEn: "Ankle Dorsiflexion & Foot Inversion (Tibialis Anterior)",
+        motorActionAr: "رفع مشط القدم لأعلى وللداخل (Ankle Dorsiflexion)",
+        targetEn: "Medial Malleolus, Medial Aspect of Leg & Medial Side of Great Toe",
+        targetAr: "الجانب الداخلي للساق (القصبة من جوه) والكعب الداخلي (Medial Malleolus)",
+        musclesAndNerve: "Sensory: Saphenous Nerve • Motor: Tibialis Anterior (Deep Peroneal Nerve)",
+        reflex: "Patellar (Knee Jerk) Reflex (L4)",
+        mnemonicAr: "L4 = الساق من جوه لحد الكعب الداخلي (Medial Malleolus) وبيرفع مشط رجلك.",
+        electroClinical: "يتأثر في الانزلاق الغضروفي L3-L4؛ موضع شائع لأقطاب TENS في آلام الساق الداخلية.",
+        reference: "Magee / ASIA Standards"
+      },
+      {
+        id: "dm_l5_derm",
+        root: "L5",
+        region: "lower",
+        category: "dermatome",
+        motorActionEn: "Great Toe Extension (EHL) & Hip Abduction (Gluteus Medius)",
+        motorActionAr: "رفع الصباع الكبير للقدم لأعلى (EHL) وإبعاد الفخذ",
+        targetEn: "Dorsum of Foot, Lateral Leg & Web Space Between 1st and 2nd Toes",
+        targetAr: "وش القدم من فوق (Dorsum of Foot) والجانب الخارجي للساق",
+        musclesAndNerve: "Sensory: Superficial & Deep Peroneal Nerves • Motor: Extensor Hallucis Longus & Gluteus Medius",
+        reflex: "Medial Hamstring / Tibialis Posterior (L5)",
+        mnemonicAr: "L5 = وش رجلك من فوق (Dorsum of foot) والصباع الكبير.",
+        electroClinical: "أشهر جذر يتأثر في غضروف L4-L5؛ يجب فحص الإحساس قبل وضع أقطاب FES لعلاج Foot Drop.",
+        reference: "Magee / Hoppenfeld"
+      },
+      {
+        id: "dm_s1_derm",
+        root: "S1",
+        region: "lower",
+        category: "dermatome",
+        motorActionEn: "Ankle Plantarflexion (Gastrocnemius/Soleus) & Foot Eversion",
+        motorActionAr: "الوقوف على أطراف الأصابع (Plantarflexion) وقلب القدم للخارج",
+        targetEn: "Lateral Malleolus, Lateral Border of Foot, Heel & Little Toe (5th Toe)",
+        targetAr: "الجانب الخارجي للقدم (الصباع الصغير) والكعب الخارجي وباطن القدم",
+        musclesAndNerve: "Sensory: Sural Nerve • Motor: Gastrocnemius, Soleus & Peroneus Longus/Brevis",
+        reflex: "Achilles Tendon (Ankle Jerk) Reflex (S1)",
+        mnemonicAr: "S1 = حرف S على حرف القدم من بره (Lateral foot & Little toe) + الكعب.",
+        electroClinical: "يتأثر في غضروف L5-S1 (عرق النسا الكلاسيكي Sciatica)؛ يحدد مسار أقطاب TENS الخلفية.",
+        reference: "Magee / ASIA Standards"
+      },
+      {
+        id: "dm_s2_derm",
+        root: "S2",
+        region: "lower",
+        category: "dermatome",
+        motorActionEn: "Knee Flexion (Hamstrings) & Intrinsic Toe Flexion",
+        motorActionAr: "ثني الركبة للخلف (Hamstrings) وثني أصابع القدم",
+        targetEn: "Posterior Thigh, Popliteal Fossa & Posterior Calf",
+        targetAr: "الجزء الخلفي للفخذ وحفرة الركبة الخلفية (Popliteal Fossa)",
+        musclesAndNerve: "Sensory: Posterior Femoral Cutaneous • Motor: Hamstrings (Biceps Femoris, Semitendinosus)",
+        reflex: "None",
+        mnemonicAr: "S2 = ظهر الفخذ من ورا وحفرة الركبة الخلفية (Popliteal Fossa) وبيثني الركبة.",
+        electroClinical: "مهم في تقييم آلام عرق النسا الخلفية وإصابات المخروط النخاعي (Conus Medullaris).",
+        reference: "Magee / ASIA Standards"
+      },
+      {
+        id: "dm_s3_s4_derm",
+        root: "S3 – S4",
+        region: "lower",
+        category: "dermatome",
+        motorActionEn: "Pelvic Floor & External Anal / Urethral Sphincter Contraction",
+        motorActionAr: "انقباض عضلات قاع الحوض والصمامات (Pelvic Floor & Sphincters)",
+        targetEn: "Perianal Area & Concentric Rings around Anus (Saddle Area)",
+        targetAr: "منطقة العجان (Saddle Area / Perianal Region)",
+        musclesAndNerve: "Sensory: Pudendal Nerve (S2-S4) • Motor: Levator Ani & External Sphincters",
+        reflex: "Anal Wink Reflex (S2-S4) & Bulbocavernosus Reflex",
+        mnemonicAr: "S2, 3, 4 keep the floor off the floor — منطقة السرج (Saddle Anesthesia = Red Flag!).",
+        electroClinical: "فقدان الإحساس هنا يعني Cauda Equina Syndrome (حالة طوارئ جراحية — ممنوع العلاج الطبيعي التقليدي!).",
+        reference: "Magee (7th Ed.) / ASIA Standards"
+      },
+
+      // --- LOWER LIMB MYOTOMES (L1 - S2) ---
+      {
+        id: "dm_l1_l2_myo",
+        root: "L1 – L2",
+        region: "lower",
+        category: "myotome",
+        motorActionEn: "Hip Flexion (Iliopsoas, Pectineus & Rectus Femoris)",
+        motorActionAr: "ثني مفصل الفخذ لأعلى (Hip Flexion — Iliopsoas)",
+        targetEn: "Hip Flexion (Iliopsoas, Pectineus & Rectus Femoris)",
+        targetAr: "ثني مفصل الفخذ لأعلى (Hip Flexion — Iliopsoas)",
+        musclesAndNerve: "Muscles: Iliopsoas (Psoas Major + Iliacus), Sartorius • Nerves: Lumbar Plexus (L1-L3) & Femoral Nerve",
+        reflex: "Cremasteric Reflex (L1-L2)",
+        mnemonicAr: "L2 = ارفع فخذك لفوق (Hip Flexion) وأنت قاعد.",
+        electroClinical: "أول عضلة مفتاحية في الطرف السفلي حسب تصنيف ASIA العالمي.",
+        reference: "ASIA Key Muscles / Magee"
+      },
+      {
+        id: "dm_l3_myo",
+        root: "L3",
+        region: "lower",
+        category: "myotome",
+        motorActionEn: "Knee Extension (Quadriceps Femoris) & Hip Adduction",
+        motorActionAr: "فرد الركبة للأمام (Knee Extension — Quadriceps)",
+        targetEn: "Knee Extension (Quadriceps Femoris) & Hip Adduction",
+        targetAr: "فرد الركبة للأمام (Knee Extension — Quadriceps)",
+        musclesAndNerve: "Muscles: Quadriceps Femoris (Rectus Femoris, Vastus Lateralis/Medialis/Intermedius) • Nerve: Femoral Nerve (L2-L4)",
+        reflex: "Patellar Reflex (L3-L4)",
+        mnemonicAr: "L3 = اشوط الكورة وافرد ركبتك (Knee Extension).",
+        electroClinical: "الـ Quadriceps أكثر عضلة نستخدم عليها NMES / Russian Current لاستعادة القوة بعد الإصابات.",
+        reference: "ASIA Key Muscles / Magee"
+      },
+      {
+        id: "dm_l4_myo",
+        root: "L4",
+        region: "lower",
+        category: "myotome",
+        motorActionEn: "Ankle Dorsiflexion & Foot Inversion (Tibialis Anterior)",
+        motorActionAr: "رفع مشط القدم لأعلى وللداخل (Ankle Dorsiflexion — Tibialis Anterior)",
+        targetEn: "Ankle Dorsiflexion & Foot Inversion (Tibialis Anterior)",
+        targetAr: "رفع مشط القدم لأعلى وللداخل (Ankle Dorsiflexion — Tibialis Anterior)",
+        musclesAndNerve: "Muscles: Tibialis Anterior, Tibialis Posterior • Nerve: Deep Peroneal Nerve (L4-L5)",
+        reflex: "Patellar Tendon Reflex (L4)",
+        mnemonicAr: "L4 = ارفع مشط رجلك لفوق وامشي على كعبك (Dorsiflexion).",
+        electroClinical: "العضلة المستهدفة في أجهزة Peroneal FES لعلاج سقوط القدم (Foot Drop).",
+        reference: "ASIA Key Muscles / Magee"
+      },
+      {
+        id: "dm_l5_myo",
+        root: "L5",
+        region: "lower",
+        category: "myotome",
+        motorActionEn: "Great Toe Extension (EHL) & Hip Abduction (Gluteus Medius)",
+        motorActionAr: "رفع الصباع الكبير للقدم لأعلى (EHL) وإبعاد الفخذ (Trendelenburg)",
+        targetEn: "Great Toe Extension (Extensor Hallucis Longus) & Hip Abduction (Gluteus Medius)",
+        targetAr: "رفع الصباع الكبير للقدم لأعلى (Great Toe Extension) وإبعاد الفخذ (Trendelenburg)",
+        musclesAndNerve: "Muscles: Extensor Hallucis Longus (EHL), Gluteus Medius, EDL • Nerves: Deep Peroneal & Superior Gluteal Nerves",
+        reflex: "Medial Hamstring Reflex (L5)",
+        mnemonicAr: "L5 = ارفع صباع رجلك الكبير لفوق (Extensor Hallucis Longus).",
+        electroClinical: "اختبار أساسي لتفريق غضروف L4-L5 عن L5-S1.",
+        reference: "ASIA Key Muscles / Magee"
+      },
+      {
+        id: "dm_s1_myo",
+        root: "S1",
+        region: "lower",
+        category: "myotome",
+        motorActionEn: "Ankle Plantarflexion (Gastrocnemius & Soleus) & Foot Eversion",
+        motorActionAr: "الوقوف على أطراف الأصابع (Plantarflexion) وقلب القدم للخارج (Eversion)",
+        targetEn: "Ankle Plantarflexion (Gastrocnemius & Soleus) & Foot Eversion (Peroneus Longus/Brevis)",
+        targetAr: "الوقوف على أطراف الأصابع (Plantarflexion) وقلب القدم للخارج (Eversion)",
+        musclesAndNerve: "Muscles: Gastrocnemius, Soleus, Peroneus Longus & Brevis • Nerves: Tibial & Superficial Peroneal Nerves",
+        reflex: "Achilles Tendon Reflex (S1)",
+        mnemonicAr: "S1 = دوس بنزين أو اقف على طراطيف صوابعك (Plantarflexion).",
+        electroClinical: "تُحفز بالـ NMES لتحسين مرحلة الـ Push-off أثناء المشي.",
+        reference: "ASIA Key Muscles / Magee"
+      },
+      {
+        id: "dm_s2_myo",
+        root: "S2",
+        region: "lower",
+        category: "myotome",
+        motorActionEn: "Knee Flexion (Hamstrings) & Intrinsic Toe Flexion",
+        motorActionAr: "ثني الركبة للخلف (Hamstrings) وثني أصابع القدم",
+        targetEn: "Knee Flexion (Hamstrings) & Intrinsic Toe Flexion",
+        targetAr: "ثني الركبة للخلف (Hamstrings) وثني أصابع القدم",
+        musclesAndNerve: "Muscles: Biceps Femoris, Semitendinosus, Semimembranosus • Nerve: Sciatic Nerve (Tibial Division)",
+        reflex: "None",
+        mnemonicAr: "S2 = اثني ركبتك لورا (Knee Flexion).",
+        electroClinical: "مهم في توازن القوى العضلية بين Quadriceps و Hamstrings أثناء برامج التأهيل الكهربائي.",
+        reference: "Magee (7th Ed.)"
+      }
+    ];
+
     const state = {
-      view: "hub", // hub | term | subject | exam | results
+      view: "hub", // hub | term | subject | flashcards | exam | results
       activeTermId: "second_term1",
       siteTitle: localStorage.getItem("therapystation_sitename") || "Physio Matics",
       adminPassHash: localStorage.getItem(CACHE_KEY_ADMIN_HASH) || "",
@@ -928,7 +1544,23 @@
       answers: {},
       reviewFilter: "all",
       tutorMessages: [],
-      focusMode: false
+      focusMode: false,
+      flashcardsState: {
+        showPrimer: true,
+        primerPage: 0,
+        mode: "study", // study | trial
+        regionFilter: "all", // all | upper | lower
+        typeFilter: "all", // all | dermatome | myotome
+        reverseMode: false,
+        deck: [],
+        currentIndex: 0,
+        slideDir: "",
+        isFlipped: false,
+        masteredIds: [],
+        reviewAgainIds: [],
+        trialScore: { known: 0, missed: 0, missedCards: [] },
+        trialCompleted: false
+      }
     };
 
     function applyFocusModeUI() {
@@ -963,11 +1595,6 @@
     window.closeAboutModal = () => {
       document.getElementById("aboutPlatformModal")?.classList.add("hidden");
     };
-
-    function getCategoryDisplayTitle(subjectId, catObj) {
-      const key = `${subjectId}__${catObj.id}`;
-      return state.customCategoryTitles[key] || catObj.arTitle;
-    }
 
     function updateSiteTitleUI() {
       const titleEl = document.getElementById("brandSiteTitle");
@@ -1005,6 +1632,8 @@
       applyThemeButtonsUI();
       if (state.view === "hub" || state.view === "term") {
         applyMood(state.themeMode === "dark" ? "mood-hub-dark" : "mood-hub-light", state.themeMode === "dark");
+      } else if (state.view === "flashcards") {
+        applyMood("mood-electro", true);
       } else if (state.activeSubjectId && SUBJECT_CONFIG[state.activeSubjectId]) {
         const sub = SUBJECT_CONFIG[state.activeSubjectId];
         if (state.themeMode === "light" && sub.id === "eval") {
@@ -1022,7 +1651,6 @@
     };
 
     let activeBlobUrl = null;
-    // Runs inside the HTML-exam iframe: tells the host when the exam is finished and sends the questions + student answers.
     function pmExamBridge() {
       if (window.__pmBridgeReady) return;
       window.__pmBridgeReady = true;
@@ -1050,7 +1678,6 @@
         setTimeout(check, 400);
       }, true);
 
-      // ---- read the exam data from the page's own variables
       var Q_KEYS = ["question", "questionText", "q", "stem", "text", "prompt", "title"];
       var O_KEYS = ["options", "choices", "opts", "answers"];
       var C_KEYS = ["correctIndex", "correct", "correctAnswer", "answerIndex", "answer", "ans", "correctOption", "key"];
@@ -1099,14 +1726,6 @@
       }
       function walk(list) {
         var found = [], seen = new Set();
-        (function go(v, name, depth) {
-          if (!v || typeof v !== "object" || v.nodeType || v === window || seen.has(v)) return;
-          seen.add(v);
-          found.push({ name: name, value: v });
-          if (depth >= 3) return;
-          if (v instanceof Map || v instanceof Set) return;
-          Object.keys(v).slice(0, 400).forEach(function (k) { try { go(v[k], k, depth + 1); } catch (e) {} });
-        });
         var queue = list.map(function (r) { return { v: r.value, n: r.name, d: 0 }; });
         while (queue.length) {
           var it = queue.shift(), v = it.v;
@@ -1118,7 +1737,6 @@
         }
         return found;
       }
-      // converts any answer form (index, letter, option text, option key, boolean) to an option index
       function toIndex(v, q, ro, oneBased) {
         if (v === undefined || v === null || v === "") return -1;
         if (Array.isArray(v)) v = v[0];
@@ -1138,7 +1756,6 @@
         var all = walk(roots());
         var lists = all.filter(function (x) { return isQuestionList(x.value); });
         if (!lists.length) return null;
-        // prefer the list the student actually took (it may be a shuffled/filtered copy)
         lists.sort(function (a, b) {
           var r = function (x) { return /active|current|exam|shuffled|session/i.test(x.name) ? 1 : 0; };
           return b.value.length - a.value.length || r(b) - r(a);
@@ -1292,8 +1909,13 @@
 
     window.setDeviceLayout = (mode) => {
       state.deviceLayout = mode;
+      state.isManualLayoutOverride = true;
       localStorage.setItem("therapystation_layout", mode);
       applyDeviceLayout();
+      if (state.view === "exam" && state.activeExam && state.activeExam.examMode === "html") {
+        return;
+      }
+      render();
     };
 
     function applyDeviceLayout() {
@@ -1305,13 +1927,26 @@
       const btnM = document.getElementById("btnMobileMode");
       if (btnD && btnM) {
         btnD.className = !isMobile
-          ? "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-slate-900 text-white shadow-sm transition flex items-center gap-1.5"
-          : "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
+          ? "px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-slate-900 text-white shadow-sm transition flex items-center gap-1.5"
+          : "px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
         btnM.className = isMobile
-          ? "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition flex items-center gap-1.5"
-          : "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
+          ? "px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition flex items-center gap-1.5"
+          : "px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
       }
     }
+
+    window.addEventListener("resize", () => {
+      if (state.isManualLayoutOverride) return;
+      const autoMode = window.innerWidth < 768 ? "mobile" : "desktop";
+      if (state.deviceLayout !== autoMode) {
+        state.deviceLayout = autoMode;
+        applyDeviceLayout();
+        if (state.view !== "exam" || state.activeExam?.examMode !== "html") {
+          render();
+        }
+      }
+    });
+
     applyDeviceLayout();
     applyThemeButtonsUI();
     updateSiteTitleUI();
@@ -1554,6 +2189,295 @@
       render();
     };
 
+    window.openElectroFlashcards = (startMode = "study") => {
+      state.view = "flashcards";
+      state.activeSubjectId = "electro";
+      state.activeExam = null;
+      state.mountedHtmlExamId = null;
+      state.focusMode = false;
+      applyFocusModeUI();
+      applyMood("mood-electro", true);
+      if (startMode === "trial") {
+        state.flashcardsState.showPrimer = false;
+        window.startFlashcardTrial();
+      } else {
+        state.flashcardsState.showPrimer = true;
+        state.flashcardsState.primerPage = 0;
+        state.flashcardsState.mode = "study";
+        state.flashcardsState.trialCompleted = false;
+        rebuildStudyDeck(false);
+        render();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    function rebuildStudyDeck(keepCurrent = false) {
+      const fc = state.flashcardsState;
+      let filtered = DERMATOME_MYOTOME_DECK.filter(c => {
+        const regOk = fc.regionFilter === "all" || c.region === fc.regionFilter;
+        const typeOk = fc.typeFilter === "all" || c.category === fc.typeFilter;
+        const notMastered = !fc.masteredIds.includes(c.id);
+        return regOk && typeOk && notMastered;
+      });
+      if (filtered.length === 0) {
+        filtered = DERMATOME_MYOTOME_DECK.filter(c => {
+          const regOk = fc.regionFilter === "all" || c.region === fc.regionFilter;
+          const typeOk = fc.typeFilter === "all" || c.category === fc.typeFilter;
+          return regOk && typeOk;
+        });
+      }
+      fc.deck = filtered;
+      if (!keepCurrent || fc.currentIndex >= fc.deck.length) {
+        fc.currentIndex = 0;
+      }
+      fc.isFlipped = false;
+    }
+
+    window.setFlashcardFilter = (filterGroup, val) => {
+      const fc = state.flashcardsState;
+      if (filterGroup === "region") fc.regionFilter = val;
+      if (filterGroup === "type") fc.typeFilter = val;
+      rebuildStudyDeck(false);
+      render();
+    };
+
+    window.setPrimerPage = (pageIdx) => {
+      state.flashcardsState.primerPage = Math.max(0, Math.min(2, pageIdx));
+      render();
+    };
+
+    window.finishPrimerAndStartCards = (mode = "study") => {
+      state.flashcardsState.showPrimer = false;
+      if (mode === "trial") {
+        window.startFlashcardTrial();
+      } else {
+        state.flashcardsState.mode = "study";
+        state.flashcardsState.trialCompleted = false;
+        rebuildStudyDeck(false);
+        render();
+      }
+    };
+
+    window.openPrimerFromCards = () => {
+      state.flashcardsState.showPrimer = true;
+      state.flashcardsState.primerPage = 0;
+      render();
+    };
+
+    window.toggleFlashcardReverse = () => {
+      state.flashcardsState.reverseMode = !state.flashcardsState.reverseMode;
+      state.flashcardsState.isFlipped = false;
+      render();
+    };
+
+    window.shuffleFlashcardDeck = () => {
+      const fc = state.flashcardsState;
+      fc.deck = [...fc.deck].sort(() => Math.random() - 0.5);
+      fc.currentIndex = 0;
+      fc.isFlipped = false;
+      render();
+    };
+
+    window.flipFlashcard = () => {
+      state.flashcardsState.isFlipped = !state.flashcardsState.isFlipped;
+      const inner = document.getElementById("activeFlashcardInner");
+      if (inner) {
+        inner.classList.toggle("is-flipped", state.flashcardsState.isFlipped);
+      } else {
+        render();
+      }
+    };
+
+    window.nextFlashcard = () => {
+      const fc = state.flashcardsState;
+      if (!fc.deck.length) return;
+      fc.isFlipped = false;
+      fc.slideDir = "next";
+      if (fc.currentIndex < fc.deck.length - 1) {
+        fc.currentIndex++;
+      } else if (fc.mode === "trial") {
+        fc.trialCompleted = true;
+      } else {
+        fc.currentIndex = 0;
+      }
+      render();
+    };
+
+    window.prevFlashcard = () => {
+      const fc = state.flashcardsState;
+      if (!fc.deck.length || fc.currentIndex <= 0) return;
+      fc.isFlipped = false;
+      fc.slideDir = "prev";
+      fc.currentIndex--;
+      render();
+    };
+
+    // Gallery-like Horizontal Swipe / Drag Gesture (Preserves smooth vertical page scrolling!)
+    let galleryDragStartX = 0;
+    let galleryDragStartY = 0;
+    let galleryDragging = false;
+    let galleryMovedHorizontally = false;
+
+    window.onGalleryPointerDown = (e) => {
+      const pt = e.touches ? e.touches[0] : e;
+      galleryDragStartX = pt.clientX;
+      galleryDragStartY = pt.clientY;
+      galleryDragging = true;
+      galleryMovedHorizontally = false;
+      const stage = document.getElementById("flashcardSwipeStage");
+      if (stage) stage.style.transition = "none";
+    };
+
+    window.onGalleryPointerMove = (e) => {
+      if (!galleryDragging) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const dx = pt.clientX - galleryDragStartX;
+      const dy = pt.clientY - galleryDragStartY;
+
+      // Only engage horizontal gallery slide if user clearly drags horizontally (> 14px & wider than vertical scroll)
+      if (!galleryMovedHorizontally) {
+        if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          galleryMovedHorizontally = true;
+        } else {
+          return;
+        }
+      }
+
+      const stage = document.getElementById("flashcardSwipeStage");
+      if (stage) {
+        const clamped = Math.max(-150, Math.min(150, dx));
+        const tilt = clamped * 0.035;
+        stage.style.transform = `translateX(${clamped}px) rotate(${tilt}deg)`;
+        stage.style.opacity = String(Math.max(0.65, 1 - Math.abs(clamped) / 420));
+      }
+    };
+
+    window.onGalleryPointerUp = (e) => {
+      if (!galleryDragging) return;
+      galleryDragging = false;
+      const pt = e.changedTouches ? e.changedTouches[0] : e;
+      const dx = pt.clientX - galleryDragStartX;
+      const stage = document.getElementById("flashcardSwipeStage");
+
+      if (galleryMovedHorizontally) {
+        if (dx <= -55) {
+          window.nextFlashcard();
+          return;
+        } else if (dx >= 55 && state.flashcardsState.currentIndex > 0) {
+          window.prevFlashcard();
+          return;
+        }
+      }
+
+      if (stage) {
+        stage.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+        stage.style.transform = "translateX(0px) rotate(0deg)";
+        stage.style.opacity = "1";
+      }
+    };
+
+    window.handleFlashcardClick = () => {
+      if (galleryMovedHorizontally) {
+        galleryMovedHorizontally = false;
+        return;
+      }
+      window.flipFlashcard();
+    };
+
+    window.markFlashcardMastered = () => {
+      const fc = state.flashcardsState;
+      const card = fc.deck[fc.currentIndex];
+      if (!card) return;
+      if (!fc.masteredIds.includes(card.id)) {
+        fc.masteredIds.push(card.id);
+      }
+      fc.reviewAgainIds = fc.reviewAgainIds.filter(id => id !== card.id);
+
+      if (fc.mode === "trial") {
+        fc.trialScore.known++;
+        if (fc.currentIndex < fc.deck.length - 1) {
+          fc.currentIndex++;
+          fc.isFlipped = false;
+        } else {
+          fc.trialCompleted = true;
+        }
+      } else {
+        if (fc.deck.length > 1) {
+          fc.deck.splice(fc.currentIndex, 1);
+          if (fc.currentIndex >= fc.deck.length) fc.currentIndex = 0;
+          fc.isFlipped = false;
+        } else {
+          fc.isFlipped = false;
+        }
+      }
+      render();
+    };
+
+    window.markFlashcardReviewAgain = () => {
+      const fc = state.flashcardsState;
+      const card = fc.deck[fc.currentIndex];
+      if (!card) return;
+      if (!fc.reviewAgainIds.includes(card.id)) {
+        fc.reviewAgainIds.push(card.id);
+      }
+      fc.masteredIds = fc.masteredIds.filter(id => id !== card.id);
+
+      if (fc.mode === "trial") {
+        fc.trialScore.missed++;
+        if (!fc.trialScore.missedCards.some(c => c.id === card.id)) {
+          fc.trialScore.missedCards.push(card);
+        }
+        if (fc.currentIndex < fc.deck.length - 1) {
+          fc.currentIndex++;
+          fc.isFlipped = false;
+        } else {
+          fc.trialCompleted = true;
+        }
+      } else {
+        const currentCard = fc.deck.splice(fc.currentIndex, 1)[0];
+        const reinsertAt = Math.min(fc.deck.length, fc.currentIndex + 3);
+        fc.deck.splice(reinsertAt, 0, currentCard);
+        if (fc.currentIndex >= fc.deck.length) fc.currentIndex = 0;
+        fc.isFlipped = false;
+      }
+      render();
+    };
+
+    window.startFlashcardTrial = () => {
+      const fc = state.flashcardsState;
+      fc.mode = "trial";
+      fc.trialCompleted = false;
+      fc.trialScore = { known: 0, missed: 0, missedCards: [] };
+      const shuffled = [...DERMATOME_MYOTOME_DECK].sort(() => Math.random() - 0.5);
+      fc.deck = shuffled.slice(0, 20);
+      fc.currentIndex = 0;
+      fc.isFlipped = false;
+      render();
+    };
+
+    window.resetStudyMastery = () => {
+      const fc = state.flashcardsState;
+      fc.masteredIds = [];
+      fc.reviewAgainIds = [];
+      fc.mode = "study";
+      fc.trialCompleted = false;
+      rebuildStudyDeck(false);
+      render();
+    };
+
+    window.addEventListener("keydown", (e) => {
+      if (state.view !== "flashcards") return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        window.flipFlashcard();
+      } else if (e.code === "ArrowRight") {
+        window.nextFlashcard();
+      } else if (e.code === "ArrowLeft") {
+        window.prevFlashcard();
+      }
+    });
+
     window.openTerm = (termId) => {
       state.view = "term";
       state.activeTermId = termId;
@@ -1591,6 +2515,8 @@
         state.view = "exam";
         applyFocusModeUI();
         render();
+      } else if (state.view === "flashcards") {
+        openSubject("electro");
       } else if (state.view === "exam") {
         state.mountedHtmlExamId = null;
         state.focusMode = false;
@@ -1701,7 +2627,6 @@
       render();
     };
 
-    // ---------- PDF Report (direct download, built in the browser) ----------
     function pdfEsc(v) {
       return String(v === undefined || v === null ? "" : v)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -1735,7 +2660,6 @@
       #rptRoot.compact .why { margin-top:2px; padding:2px 7px; }
     `;
 
-    // ===== AI analysis endpoint (Cloudflare Worker). If it is empty/unreachable, the exam's own explanations are used =====
     const ANALYSIS_API_URL = "https://physio-analysis.3marking010.workers.dev";
     const PDF_MAX_PAGES = 15;
 
@@ -1788,7 +2712,6 @@
       }
     }
 
-    // maxChars limits each explanation; used only when the report would exceed the page limit
     function buildReportParts(data, ai, maxChars = Infinity) {
       const exam = state.activeExam;
       const sub = SUBJECT_CONFIG[exam.subjectId] || {};
@@ -1822,14 +2745,13 @@
         return { title: exam.title, blocks };
       }
 
-      // ---- 1) wrong answers
       blocks.push({ keepNext: true, html: `<h2>❌ أولاً: إجاباتك الغلط وشرحها (${wrongList.length})</h2>` });
       wrongList.forEach(({ q, n, pickedIdx, aiM }) => {
         const notes = Array.isArray(q.optionNotes) ? q.optionNotes : [];
         const explain = q.arExplanation || q.enExplanation || "";
         const whyWrong = aiM.whyWrong || notes[pickedIdx] || "";
         const whyRight = aiM.whyCorrect || notes[q.correctIndex] || explain;
-        if (!maxChars) { // very large exams: one line per mistake so everything fits
+        if (!maxChars) {
           blocks.push({ html: `<div class="z"><b>Q${n}</b><div class="tx">${pdfEsc(cut(q.question, 70))} — ✅ ${pdfEsc(cut(q.options[q.correctIndex], 60))}</div></div>` });
           return;
         }
@@ -1844,7 +2766,6 @@
           </div>` });
       });
 
-      // ---- 2) what to study in the slides, based on the wrong answers only
       blocks.push({ keepNext: true, html: `<h2>🎯 ثانياً: محتاج تذاكر إيه من السلايدات</h2>` });
       const byLec = {};
       wrongList.forEach(({ q, n }) => {
@@ -1864,7 +2785,6 @@
 
       if (!maxChars) return { title: exam.title, blocks };
 
-      // ---- 3) the gist
       blocks.push({ keepNext: true, html: `<h2>🫒 ثالثاً: الزتونة</h2>` });
       const seen = new Set();
       wrongList.forEach(({ q, n, aiM }) => {
@@ -1879,7 +2799,6 @@
       return { title: exam.title, blocks };
     }
 
-    // splits blocks into A4 pages (sizes in CSS px)
     function paginateBlocks(heights, blocks, pageH) {
       const pages = [[]];
       let y = 0;
@@ -1893,7 +2812,6 @@
       return pages;
     }
 
-    // picks the most detailed layout that stays within PDF_MAX_PAGES
     function layoutReport(root, data, ai) {
       const M = 28, cw = 595.28 - 2 * M, contentH = 841.89 - 2 * M - 14;
       const levels = [
@@ -1935,7 +2853,6 @@
       return _pdfScriptPromises[url];
     }
 
-    // ---- HTML exams: show the download button only after the exam is finished
     window.addEventListener("message", (ev) => {
       const frame = document.getElementById("customExamFrame");
       if (!frame || ev.source !== frame.contentWindow || !ev.data || ev.data.type !== "PM_STATUS") return;
@@ -1962,7 +2879,6 @@
       if (!frame || !frame.contentWindow || window.__pdfBusy) return;
       const data = await requestFrameResults(frame);
       if (!data || !data.questions.length) {
-        alert("تعذر قراءة إجاباتك من الامتحان ده، فمقدرناش نعمل التقرير. بلّغ الدكتور باسم الامتحان.");
         return;
       }
       await generateReportPdf(data);
@@ -2022,17 +2938,16 @@
         const { parts, els, pages, width, M, cw } = layoutReport(root, data, ai);
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
-        const k = cw / width; // pt per CSS px
+        const k = cw / width;
         const total = Math.min(pages.length, PDF_MAX_PAGES);
 
         for (let p = 0; p < total; p++) {
           if (p) pdf.addPage();
           prog("صفحة " + (p + 1) + " / " + total);
           for (const it of pages[p]) {
-            // scale 3.5 ≈ 300 dpi on A4; PNG keeps the text edges sharp
             const canvas = await window.html2canvas(els[it.i], { scale: 3.5, backgroundColor: "#ffffff", useCORS: true, logging: false });
             if (!canvas.width || !canvas.height) continue;
-            const fit = Math.min(1, it.h / it.full); // shrink a block that is taller than a page
+            const fit = Math.min(1, it.h / it.full);
             pdf.addImage(canvas.toDataURL("image/png"), "PNG", M + (cw * (1 - fit)) / 2, M + it.y * k, cw * fit, it.full * k * fit, undefined, "FAST");
             canvas.width = canvas.height = 0;
             await new Promise(r => setTimeout(r, 0));
@@ -2046,7 +2961,6 @@
         pdf.save(safeName + " - مراجعة الأخطاء.pdf");
       } catch (err) {
         console.error("PDF generation failed:", err);
-        alert("تعذر تجهيز ملف الـ PDF. اتأكد إن النت شغال وجرّب تاني. ولو فاتح الموقع من جوه تطبيق (واتساب/فيسبوك) افتحه في Safari أو Chrome.");
       } finally {
         if (root) root.remove();
         overlay.remove();
@@ -2083,7 +2997,6 @@
       render();
     };
 
-    // Admin Modal Controls (SHA-256 Encrypted)
     let adminUnlocked = false;
     let adminExamMode = "json";
 
@@ -2688,7 +3601,6 @@
             </div>
           </div>
 
-          <!-- Second Year Section Card -->
           <section class="rounded-3xl border-2 p-5 sm:p-7 ${isDarkHub ? 'bg-slate-900/90 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900 shadow-sm'} space-y-5">
             <div class="flex items-center justify-between border-b ${isDarkHub ? 'border-slate-800' : 'border-slate-100'} pb-4 ar">
               <div class="flex items-center gap-3">
@@ -2705,9 +3617,7 @@
               </span>
             </div>
 
-            <!-- Terms Grid inside Second Year -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 ar">
-              <!-- First Term -->
               <div onclick="openTerm('second_term1')" class="cursor-pointer group rounded-2xl border-2 p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 ${isDarkHub ? 'bg-slate-950 border-emerald-500/60 hover:border-emerald-400 shadow-lg shadow-emerald-950/30' : 'bg-gradient-to-br from-emerald-50/80 to-white border-emerald-300 hover:border-emerald-500 shadow-sm'} flex flex-col justify-between gap-4">
                 <div>
                   <div class="flex items-center justify-between mb-3">
@@ -2725,7 +3635,6 @@
                 </div>
               </div>
 
-              <!-- Second Term (Placeholder for future) -->
               <div onclick="openTerm('second_term2')" class="cursor-pointer rounded-2xl border-2 p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 ${isDarkHub ? 'bg-slate-950/60 border-slate-800 hover:border-slate-600' : 'bg-slate-50 border-slate-200 hover:border-slate-400'} flex flex-col justify-between gap-4">
                 <div>
                   <div class="flex items-center justify-between mb-3">
@@ -2773,7 +3682,6 @@
 
       return `
         <div class="space-y-8">
-          <!-- Term Header -->
           <div class="rounded-3xl border-2 p-5 sm:p-7 ${isDarkHub ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900 shadow-sm'} flex flex-wrap items-center justify-between gap-4">
             <div class="ar">
               <div class="text-xs font-extrabold text-emerald-500">🎓 سنة تانية (Second Year) ➔ الترم الأول</div>
@@ -2785,7 +3693,6 @@
             </button>
           </div>
 
-          <!-- GROUP 1: BASICS BUNDLE (Evaluation + Therapeutic Exercise + Electrotherapy) -->
           <section class="rounded-3xl border-2 p-5 sm:p-7 ${isDarkHub ? 'bg-slate-900/70 border-teal-500/40' : 'bg-teal-50/40 border-teal-200'} space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b ${isDarkHub ? 'border-slate-800' : 'border-teal-200/70'} ar">
               <div>
@@ -2802,7 +3709,6 @@
             </div>
           </section>
 
-          <!-- GROUP 2: CORE SUBJECTS (Biomechanics + Neuroanatomy + Neurophysiology) -->
           <section class="rounded-3xl border-2 p-5 sm:p-7 ${isDarkHub ? 'bg-slate-900/70 border-indigo-500/40' : 'bg-indigo-50/30 border-indigo-200'} space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b ${isDarkHub ? 'border-slate-800' : 'border-indigo-200/70'} ar">
               <div>
@@ -2846,6 +3752,39 @@
               </button>
             </div>
           </div>
+
+          ${sub.id === "electro" ? `
+            <!-- FEATURED ELECTROTHERAPY INTERACTIVE FLASHCARDS LAUNCHER -->
+            <div class="relative overflow-hidden rounded-3xl border-2 border-cyan-400/75 bg-gradient-to-r from-slate-950 via-cyan-950/60 to-blue-950/70 p-5 sm:p-7 shadow-2xl shadow-cyan-950/50">
+              <div class="electro-scanline"></div>
+              <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="space-y-2 ar">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[11px] font-extrabold">
+                    <span>⚡ INTERACTIVE NEURO-MAP STUDIO</span>
+                    <span>•</span>
+                    <span>مرجع Magee &amp; ASIA</span>
+                  </div>
+                  <h2 class="text-xl sm:text-3xl font-black text-white tracking-tight">
+                    Dermatomes &amp; Myotomes
+                  </h2>
+                  <p class="text-xs sm:text-sm text-cyan-100/80 max-w-2xl leading-relaxed">
+                    فلاش كاردز تفاعلية 3D لحفظ الـ Dermatomes والـ Myotomes والـ Reflexes بسهولة تامة مع تريكات الحفظ بالمصري ووضع <strong>اختبر نفسك (20 كارت تريال)</strong>.
+                  </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                  <button onclick="openElectroFlashcards('study')" class="px-6 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-cyan-500/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                    <span class="text-xl">⚡</span>
+                    <span>Dermatomes &amp; Myotomes</span>
+                  </button>
+                  <button onclick="openElectroFlashcards('trial')" class="px-5 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-amber-300 border-2 border-amber-400/60 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2 ar">
+                    <span>🎯</span>
+                    <span>اختبر نفسك (20 كارت)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          ` : ""}
 
           <div class="space-y-6 sm:space-y-8">
             ${sub.categories.map(cat => {
@@ -2900,6 +3839,513 @@
       `;
     }
 
+    function renderFlashcardsView() {
+      const fc = state.flashcardsState;
+
+      // =====================================================================
+      // STEP 0: CONCEPT PRIMER SCREEN (3 ORGANIZED HIGHLIGHTED PAGES)
+      // Explains Dermatome vs Myotome clearly before memorizing nerve roots
+      // =====================================================================
+      if (fc.showPrimer) {
+        const page = fc.primerPage || 0;
+        const primerPages = [
+          {
+            stepBadge: "صفحة 1 من 3 • الأساس التشريحي",
+            title: "يعني إيه Dermatome (ديرماتوم) أصلاً؟",
+            subtitle: "فهم خريطة الإحساس في الجلد قبل ما تحفظ حرف واحد",
+            contentHtml: `
+              <div class="space-y-4 ar">
+                <div class="p-5 sm:p-6 rounded-2xl bg-[#0c1526] border border-cyan-500/30 shadow-inner space-y-3">
+                  <div class="flex items-center gap-2 text-sm sm:text-base font-extrabold text-cyan-300">
+                    <span>🖐️</span>
+                    <span>التعريف المبسط:</span>
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-200 leading-loose">
+                    كلمة
+                    <span class="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-lg bg-cyan-500/15 text-cyan-200 font-bold border border-cyan-400/25">Derma = جلد</span>
+                    و
+                    <span class="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-lg bg-cyan-500/15 text-cyan-200 font-bold border border-cyan-400/25">Tome = شريحة / منطقة</span>.
+                    يعني الـ <strong class="text-white font-extrabold">Dermatome</strong> هو
+                    <span class="px-2 py-0.5 rounded-md bg-teal-500/15 text-teal-200 font-bold border-b-2 border-teal-400/60">مساحة محددة من الجلد بياخد إحساسها (لمس، ألم، حرارة) جذر عصبي واحد (Single Spinal Nerve Root)</span>
+                    طالع من الحبل الشوكي.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div class="p-4 sm:p-5 rounded-2xl bg-[#0c1526] border border-emerald-500/25 space-y-2">
+                    <div class="text-xs sm:text-sm font-extrabold text-emerald-300">✅ ليه بنحتاجه في الـ Electrotherapy؟</div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      لو مريض عنده انزلاق غضروفي ضاغط على جذر
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-200 font-bold">L5</span>،
+                      هتحط أقطاب الـ
+                      <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-200 font-bold">TENS</span>
+                      على مسار الـ Dermatome بتاعه، وكمان تتأكد إن مفيش فقدان إحساس يسبب حرق كهربائي.
+                    </p>
+                  </div>
+                  <div class="p-4 sm:p-5 rounded-2xl bg-[#0c1526] border border-rose-500/25 space-y-2">
+                    <div class="text-xs sm:text-sm font-extrabold text-rose-300">⚠️ تريكة امتحان (Dermatome vs Peripheral Nerve):</div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      الـ <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-200 font-bold">Dermatome</span> خاص بـ
+                      <span class="text-white font-bold underline decoration-cyan-400/60 underline-offset-4">جذر العصب عند العمود الفقري (مثل C6)</span>،
+                      أما الـ <span class="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-200 font-bold">Cutaneous Nerve</span> خاص بـ
+                      <span class="text-white font-bold underline decoration-purple-400/60 underline-offset-4">عصب طرفي كامل (مثل Radial Nerve)</span>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            stepBadge: "صفحة 2 من 3 • الحركة والقوة العضلية",
+            title: "يعني إيه Myotome (مياتوم)؟",
+            subtitle: "إزاي تختبر سلامة الجذر العصبي من حركة المريض",
+            contentHtml: `
+              <div class="space-y-4 ar">
+                <div class="p-5 sm:p-6 rounded-2xl bg-[#0c1526] border border-amber-500/30 shadow-inner space-y-3">
+                  <div class="flex items-center gap-2 text-sm sm:text-base font-extrabold text-amber-300">
+                    <span>⚡</span>
+                    <span>التعريف المبسط:</span>
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-200 leading-loose">
+                    كلمة
+                    <span class="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-lg bg-amber-500/15 text-amber-200 font-bold border border-amber-400/25">Myo = عضلة</span>.
+                    يعني الـ <strong class="text-white font-extrabold">Myotome</strong> هو
+                    <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 font-bold border-b-2 border-amber-400/60">مجموعة العضلات أو الحركة الأساسية اللي بيغذيها جذر عصبي واحد (Single Spinal Nerve Root)</span>.
+                  </p>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-[#0c1526] border border-sky-500/25 space-y-2.5">
+                  <div class="text-xs sm:text-sm font-extrabold text-sky-300">🧬 قاعدة ذهبية في التشخيص والإلكترو:</div>
+                  <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <li class="flex items-start gap-2">
+                      <span class="text-cyan-400 mt-0.5">•</span>
+                      <span>كل عضلة في الجسم غالباً بتاخد من <strong class="text-white">جذرين أو تلاتة</strong>، لكن ليها <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200 font-bold">جذر رئيسي (Key Root)</span> بنختبره في العيادة (مثلاً: رفع المشط = <span class="text-cyan-300 font-bold">L4</span>).</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <span class="text-cyan-400 mt-0.5">•</span>
+                      <span>ضعف الـ Myotome + اختفاء الـ Reflex = علامة أكيدة على <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 font-bold">Lower Motor Neuron Lesion (LMNL)</span> عند الجذر ده.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <span class="text-cyan-400 mt-0.5">•</span>
+                      <span>في الإلكترو بنحدد الـ <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-200 font-bold">Motor Point</span> للعضلة الضعيفة عشان نشغلها بجهاز <strong class="text-white">NMES / FES</strong>.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            `
+          },
+          {
+            stepBadge: "صفحة 3 من 3 • دليل الاستخدام السريع",
+            title: "إزاي تحفظهم بسرعة من غير ما تنساهم؟",
+            subtitle: "خطة المذاكرة جوا الفلاش كاردز والتريال",
+            contentHtml: `
+              <div class="space-y-3.5 ar">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-slate-900/95 border border-cyan-500/35 space-y-1">
+                    <div class="text-sm font-black text-cyan-300">1. قلّب زي الصور 👈👉</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                      اسحب الكارت يمين وشمال بإصبعك (أو بالأسهم) للتنقل بين الجذور، واضغط في نص الكارت عشان يتقلب 3D.
+                    </p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-slate-900/95 border border-amber-500/35 space-y-1">
+                    <div class="text-sm font-black text-amber-300">2. اربط الإحساس بالحركة ⚡</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                      في كل كارت هتلاقي <strong>الإحساس + الحركة الأساسية + العضلة + تريكة بالمصري</strong> مكتوبين بوضوح.
+                    </p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-slate-900/95 border border-emerald-500/35 space-y-1">
+                    <div class="text-sm font-black text-emerald-300">3. اختبر نفسك (20 كارت) 🎯</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                      بعد ما تخلص، اضغط على زرار التريال وهيختبرك في 20 كارت عشوائي ويطلعلك الكروت اللي وقعت منك.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-900/95 border border-cyan-500/30 space-y-2">
+                  <div class="text-xs font-black text-cyan-300">⚡ خريطة الحركة السريعة لكل جذر عصبي (Root Motor Map):</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-200">
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800"><strong class="text-amber-300">C4:</strong> رفع الكتف (Shoulder Shrug)</div>
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800"><strong class="text-amber-300">C5:</strong> إبعاد الكتف وثني الكوع (Deltoid/Biceps)</div>
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800"><strong class="text-amber-300">C6:</strong> فرد الرسغ لأعلى (Wrist Extension)</div>
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800"><strong class="text-amber-300">C7:</strong> فرد الكوع للخلف (Triceps Extension)</div>
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800"><strong class="text-amber-300">C8 / T1:</strong> قبضة اليد (C8) وتبعيد الأصابع (T1)</div>
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800"><strong class="text-cyan-300">L2 / L3:</strong> ثني الفخذ (L2) وفرد الركبة (L3)</div>
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800"><strong class="text-cyan-300">L4 / L5:</strong> رفع مشط القدم (L4) والصباع الكبير (L5)</div>
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800"><strong class="text-cyan-300">S1 / S2:</strong> الوقوف على أطراف الأصابع (S1) وثني الركبة (S2)</div>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/40 text-xs text-emerald-200 font-bold text-center">
+                  ✨ كل المعلومات معتمدة من مرجع <strong>Magee's Orthopedic Physical Assessment</strong> و <strong>ASIA Standards</strong>
+                </div>
+              </div>
+            `
+          }
+        ];
+
+        const activeP = primerPages[page];
+
+        return `
+          <div class="max-w-3xl mx-auto space-y-5">
+            <div class="rounded-3xl p-5 sm:p-8 electro-card-glow border-2 border-cyan-400/65 space-y-6">
+              <!-- Top Progress Steps -->
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                <button onclick="openSubject('electro')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-extrabold">
+                  ← رجوع للإلكترو
+                </button>
+                <div class="flex items-center gap-1.5">
+                  ${[0, 1, 2].map(idx => `
+                    <button onclick="setPrimerPage(${idx})" class="h-2.5 rounded-full transition-all ${page === idx ? 'w-8 bg-cyan-400' : 'w-2.5 bg-slate-700 hover:bg-slate-600'}"></button>
+                  `).join("")}
+                </div>
+                <button onclick="finishPrimerAndStartCards('study')" class="text-xs font-extrabold text-slate-400 hover:text-cyan-300 ar">
+                  تخطي الشرح ←
+                </button>
+              </div>
+
+              <!-- Page Header -->
+              <div class="space-y-1.5 ar">
+                <span class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/35">
+                  ${activeP.stepBadge}
+                </span>
+                <h2 class="text-xl sm:text-3xl font-black text-white">${activeP.title}</h2>
+                <p class="text-xs sm:text-sm text-slate-400">${activeP.subtitle}</p>
+              </div>
+
+              <!-- Page Body -->
+              ${activeP.contentHtml}
+
+              <!-- Bottom Navigation -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800 ar">
+                <button onclick="setPrimerPage(${page - 1})" ${page === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-extrabold disabled:opacity-35">
+                  → السابق
+                </button>
+
+                ${page < 2 ? `
+                  <button onclick="setPrimerPage(${page + 1})" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg">
+                    التالي ←
+                  </button>
+                ` : `
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="finishPrimerAndStartCards('study')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm shadow-lg">
+                      ⚡ ابدأ حفظ الجذور الآن
+                    </button>
+                    <button onclick="finishPrimerAndStartCards('trial')" class="px-4 py-3 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/50 font-extrabold text-xs">
+                      🎯 ادخل تريال 20 كارت مباشرة
+                    </button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const isTrial = fc.mode === "trial";
+      const totalInDeck = fc.deck.length;
+      const currentCard = fc.deck[fc.currentIndex];
+      const masteredCount = fc.masteredIds.length;
+      const totalDbCount = DERMATOME_MYOTOME_DECK.length;
+      const progressPct = isTrial
+        ? Math.round(((fc.currentIndex + (fc.trialCompleted ? 1 : 0)) / Math.max(1, totalInDeck)) * 100)
+        : Math.round((masteredCount / totalDbCount) * 100);
+
+      if (isTrial && fc.trialCompleted) {
+        const score = fc.trialScore.known;
+        const pct = Math.round((score / Math.max(1, totalInDeck)) * 100);
+        let verdict = "🏆 أسطورة الإلكترو — حفظك للـ Dermatomes & Myotomes ممتاز!";
+        if (pct < 60) verdict = "⚠️ محتاج تراجع الكروت اللي وقعت منك تاني قبل العملي!";
+        else if (pct < 85) verdict = "👍 مستوى كويس جداً — راجع الكروت المتبقية وهتقفلها!";
+
+        return `
+          <div class="space-y-6">
+            <div class="rounded-3xl p-6 sm:p-8 electro-card-glow border border-cyan-500/50 text-center space-y-5">
+              <div class="inline-block px-4 py-1.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-extrabold ar">
+                🎯 نتيجة تريال الـ 20 فلاش كارد (Dermatomes &amp; Myotomes)
+              </div>
+              <h2 class="text-3xl sm:text-5xl font-black text-white">${score} / ${totalInDeck} (${pct}%)</h2>
+              <p class="text-sm sm:text-base font-bold text-amber-300 ar">${verdict}</p>
+
+              <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-extrabold ar">
+                <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✅ محفوظ صح: ${fc.trialScore.known}</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40">🔁 محتاج مراجعة: ${fc.trialScore.missed}</span>
+              </div>
+
+              <div class="flex flex-wrap justify-center gap-3 pt-3 ar">
+                <button onclick="startFlashcardTrial()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs sm:text-sm shadow-lg">
+                  🔄 تريال 20 كارت جديد
+                </button>
+                <button onclick="openElectroFlashcards('study')" class="px-6 py-3 rounded-2xl bg-cyan-500 text-slate-950 font-black text-xs sm:text-sm shadow-lg">
+                  ⚡ العودة لوضع المذاكرة الحرة
+                </button>
+                <button onclick="openSubject('electro')" class="px-5 py-3 rounded-2xl bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs sm:text-sm">
+                  ← رجوع للإلكترو
+                </button>
+              </div>
+            </div>
+
+            ${fc.trialScore.missedCards.length > 0 ? `
+              <div class="rounded-3xl p-5 sm:p-7 electro-card-glow border border-rose-500/40 space-y-4 ar">
+                <h3 class="text-lg font-black text-rose-300">📌 الكروت اللي اتلخبطت فيها في التريال (${fc.trialScore.missedCards.length}):</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${fc.trialScore.missedCards.map(mc => `
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-rose-500/30 space-y-1.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-base font-black text-cyan-400">${mc.root}</span>
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${mc.category === 'dermatome' ? 'bg-cyan-500/20 text-cyan-300' : 'bg-amber-500/20 text-amber-300'}">
+                          ${mc.category === 'dermatome' ? 'Dermatome (إحساس)' : 'Myotome (حركة)'}
+                        </span>
+                      </div>
+                      <div class="text-xs font-bold text-white ltr" dir="ltr">${mc.targetEn}</div>
+                      <div class="text-xs text-slate-300">${mc.targetAr}</div>
+                      <div class="text-[11px] text-amber-300 pt-1">💡 ${mc.mnemonicAr}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      const isDermatome = currentCard?.category === "dermatome";
+      const badgeColor = isDermatome
+        ? "bg-cyan-500/20 text-cyan-300 border-cyan-400/40"
+        : "bg-amber-500/20 text-amber-300 border-amber-400/40";
+      const enterAnimClass = fc.slideDir === "next" ? "card-enter-next" : (fc.slideDir === "prev" ? "card-enter-prev" : "");
+      fc.slideDir = "";
+
+      return `
+        <div class="space-y-5 sm:space-y-6">
+          <div class="rounded-3xl p-4 sm:p-6 electro-card-glow border border-cyan-500/50 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button onclick="openSubject('electro')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 text-xs font-extrabold transition flex items-center gap-1.5">
+                <span>←</span> <span>رجوع للإلكترو</span>
+              </button>
+              <div class="ar">
+                <div class="text-[11px] font-extrabold text-cyan-400">⚡ ELECTROTHERAPY NEURO-LAB • مرجع Magee &amp; ASIA</div>
+                <h1 class="text-lg sm:text-2xl font-black text-white">
+                  ${isTrial ? "🎯 Trial Quiz — 20 Flashcards" : "Dermatomes & Myotomes"}
+                </h1>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 ar">
+              <button onclick="openPrimerFromCards()" class="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/40 font-extrabold text-xs transition">
+                📖 شرح المفهوم الأول
+              </button>
+              ${!isTrial ? `
+                <button onclick="startFlashcardTrial()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-amber-950/40 transition flex items-center gap-1.5">
+                  <span>🎯</span> <span>اختبر نفسك (20 كارت)</span>
+                </button>
+              ` : `
+                <button onclick="openElectroFlashcards('study')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-extrabold text-xs transition">
+                  📚 وضع المذاكرة الحرة
+                </button>
+              `}
+            </div>
+          </div>
+
+          ${!isTrial ? `
+            <div class="rounded-2xl p-3.5 sm:p-4 bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="setFlashcardFilter('region', 'all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${fc.regionFilter === 'all' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                  All Regions
+                </button>
+                <button onclick="setFlashcardFilter('region', 'upper')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${fc.regionFilter === 'upper' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                  💪 Upper Limb (C4–T1)
+                </button>
+                <button onclick="setFlashcardFilter('region', 'lower')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${fc.regionFilter === 'lower' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                  🦵 Lower Limb (L1–S2)
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="setFlashcardFilter('type', 'all')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition ${fc.typeFilter === 'all' ? 'bg-blue-500 text-white' : 'bg-slate-800 text-slate-300'}">
+                  الكل
+                </button>
+                <button onclick="setFlashcardFilter('type', 'dermatome')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition ${fc.typeFilter === 'dermatome' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-cyan-300'}">
+                  🖐️ Dermatomes
+                </button>
+                <button onclick="setFlashcardFilter('type', 'myotome')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition ${fc.typeFilter === 'myotome' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-amber-300'}">
+                  ⚡ Myotomes
+                </button>
+                <button onclick="toggleFlashcardReverse()" title="اعكس السؤال: يعرضلك المنطقة أو الحركة وتخمن العصب" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${fc.reverseMode ? 'bg-purple-600 text-white border-purple-400' : 'bg-slate-800 text-purple-300 border-purple-500/30'}">
+                  🔄 Reverse
+                </button>
+                <button onclick="shuffleFlashcardDeck()" title="لخبطة الكروت" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                  🔀
+                </button>
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="text-cyan-300">
+                ${isTrial
+                  ? `Trial Progress: Card ${fc.currentIndex + 1} of ${totalInDeck}`
+                  : `Active Deck: ${fc.currentIndex + 1} / ${totalInDeck} • Mastered: ${masteredCount} / ${totalDbCount}`}
+              </span>
+              ${!isTrial && masteredCount > 0 ? `
+                <button onclick="resetStudyMastery()" class="text-[11px] text-amber-400 hover:underline ar">↺ إعادة ضبط الحفظ</button>
+              ` : `<span class="text-slate-400">${progressPct}%</span>`}
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+              <div class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-emerald-400 transition-all duration-300" style="width: ${progressPct}%;"></div>
+            </div>
+          </div>
+
+          ${currentCard ? `
+            <div class="flashcard-perspective max-w-3xl mx-auto">
+              <!-- Gallery Horizontal Swipe Stage (Drag Left/Right like Photo Album) -->
+              <div id="flashcardSwipeStage"
+                   ontouchstart="onGalleryPointerDown(event)"
+                   ontouchmove="onGalleryPointerMove(event)"
+                   ontouchend="onGalleryPointerUp(event)"
+                   onmousedown="onGalleryPointerDown(event)"
+                   onmousemove="onGalleryPointerMove(event)"
+                   onmouseup="onGalleryPointerUp(event)"
+                   class="flashcard-swipe-stage ${enterAnimClass}">
+                <div id="activeFlashcardInner" onclick="handleFlashcardClick()" class="flashcard-inner ${fc.isFlipped ? 'is-flipped' : ''}">
+                  
+                  <!-- FRONT FACE -->
+                  <div class="flashcard-face flashcard-front electro-card-glow border-2 border-cyan-400/70 p-6 sm:p-8 relative overflow-hidden">
+                    <div class="electro-scanline"></div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold px-3 py-1 rounded-full border ${badgeColor}">
+                        ${isDermatome ? "🖐️ DERMATOME (Sensory)" : "⚡ MYOTOME (Motor Action)"}
+                      </span>
+                      <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-900/90 text-slate-300 border border-slate-700">
+                        ${currentCard.region === "upper" ? "Upper Limb & Cervical" : "Trunk & Lower Limb"}
+                      </span>
+                    </div>
+
+                    <div class="my-auto text-center py-6 space-y-3">
+                      ${!fc.reverseMode ? `
+                        <div class="text-xs font-extrabold uppercase tracking-widest text-cyan-400">Nerve Root Level</div>
+                        <div class="text-5xl sm:text-7xl font-black text-white tracking-tight drop-shadow-[0_8px_24px_rgba(34,211,238,0.55)]">
+                          ${currentCard.root}
+                        </div>
+                        <div class="text-sm sm:text-base font-bold text-slate-300 ar">
+                          ${isDermatome ? "ما هي المنطقة الجلدية (Dermatome) والحركة المرتبطة بهذا الجذر؟" : "ما هي الحركة الأساسية والعضلات (Myotome) لهذا الجذر؟"}
+                        </div>
+                      ` : `
+                        <div class="text-xs font-extrabold uppercase tracking-widest text-purple-400">Reverse Recall • Identify Nerve Root</div>
+                        <div class="text-xl sm:text-2xl font-black text-white leading-snug px-2">
+                          ${currentCard.targetEn}
+                        </div>
+                        <div class="text-sm sm:text-base font-bold text-cyan-300 ar">
+                          ${currentCard.targetAr}
+                        </div>
+                      `}
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-cyan-300/85 border-t border-cyan-500/20 pt-3">
+                      <span>👈👉 اسحب يمين وشمال للتقليب أو اضغط للقلب</span>
+                      <span>${currentCard.reference}</span>
+                    </div>
+                  </div>
+
+                  <!-- BACK FACE -->
+                  <div class="flashcard-face flashcard-back bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950/95 border-2 border-emerald-400/75 p-5 sm:p-7">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                      <div class="flex items-center gap-2">
+                        <span class="px-3.5 py-1 rounded-xl bg-cyan-400 text-slate-950 font-black text-base shadow">${currentCard.root}</span>
+                        <span class="text-xs font-extrabold ${isDermatome ? 'text-cyan-300' : 'text-amber-300'}">
+                          ${isDermatome ? "DERMATOME" : "MYOTOME"}
+                        </span>
+                      </div>
+                      ${currentCard.reflex && currentCard.reflex !== "None" ? `
+                        <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-200 border border-purple-400/30">
+                          🔨 ${currentCard.reflex}
+                        </span>
+                      ` : ""}
+                    </div>
+
+                    <div class="space-y-3 my-auto py-3">
+                      <!-- HERO EYE-CATCHING MOTOR ACTION BANNER -->
+                      <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-amber-400/10 to-orange-500/15 border-2 border-amber-400/75 shadow-[0_0_25px_rgba(251,191,36,0.2)] text-center space-y-1">
+                        <div class="text-[10px] font-black uppercase tracking-widest text-amber-300">
+                          ⚡ KEY MOTOR ACTION (الحركة الأساسية)
+                        </div>
+                        <div class="text-xl sm:text-3xl font-black text-amber-200 tracking-tight leading-snug ltr" dir="ltr">
+                          ${currentCard.motorActionEn || currentCard.targetEn}
+                        </div>
+                        <div class="text-sm sm:text-base font-extrabold text-white ar">
+                          ${currentCard.motorActionAr || currentCard.targetAr}
+                        </div>
+                      </div>
+
+                      <!-- CONCISE SENSORY DERMATOME & KEY MUSCLES -->
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="p-3 rounded-2xl bg-slate-900/95 border border-cyan-500/35 space-y-1">
+                          <div class="text-[10px] font-black uppercase tracking-wider text-cyan-400">
+                            🖐️ Sensory Area (الجلد)
+                          </div>
+                          <div class="text-xs sm:text-sm font-extrabold text-white leading-snug ltr" dir="ltr">
+                            ${isDermatome ? currentCard.targetEn : (DERMATOME_MYOTOME_DECK.find(c => c.category === "dermatome" && c.region === currentCard.region && currentCard.root.includes(c.root.split(" ")[0]))?.targetEn || currentCard.targetEn)}
+                          </div>
+                          <div class="text-xs font-bold text-cyan-300 ar">
+                            ${isDermatome ? currentCard.targetAr : (DERMATOME_MYOTOME_DECK.find(c => c.category === "dermatome" && c.region === currentCard.region && currentCard.root.includes(c.root.split(" ")[0]))?.targetAr || "")}
+                          </div>
+                        </div>
+
+                        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/40 space-y-1 ar">
+                          <div class="text-[10px] font-black uppercase tracking-wider text-emerald-300">
+                            💡 الزتونة (بالمصري)
+                          </div>
+                          <p class="text-xs sm:text-sm font-bold text-emerald-100 leading-snug">
+                            ${currentCard.mnemonicAr}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="text-center text-[11px] font-bold text-slate-400 pt-2 border-t border-slate-800">
+                      👈👉 اسحب للتقليب • اضغط للعودة
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-3">
+              <div class="grid grid-cols-2 gap-3 ar">
+                <button onclick="markFlashcardReviewAgain()" class="py-3.5 px-4 rounded-2xl bg-rose-950/90 hover:bg-rose-900 text-rose-200 border-2 border-rose-500/50 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                  <span>🔁</span> <span>لسه بيتلخبط (رجّعه تاني)</span>
+                </button>
+                <button onclick="markFlashcardMastered()" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-emerald-950/40 transition flex items-center justify-center gap-2">
+                  <span>✅</span> <span>حفظته تمام</span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <button onclick="prevFlashcard()" ${fc.currentIndex === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-extrabold disabled:opacity-40">
+                  ← السابق
+                </button>
+                <button onclick="flipFlashcard()" class="px-5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 text-xs font-extrabold ar">
+                  🔄 اقلب الكارت
+                </button>
+                <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-extrabold">
+                  التالي →
+                </button>
+              </div>
+            </div>
+          ` : `
+            <div class="rounded-3xl p-8 text-center electro-card-glow border border-cyan-500/40 ar space-y-3">
+              <div class="text-3xl">🎉</div>
+              <div class="text-lg font-black text-white">أنهيت كل الكروت في هذا الفلتر!</div>
+              <button onclick="resetStudyMastery()" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs">
+                ↺ إعادة عرض جميع الكروت
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
     function renderExamView() {
       const exam = state.activeExam;
       const sub = SUBJECT_CONFIG[exam.subjectId] || SUBJECT_CONFIG.electro;
@@ -2939,7 +4385,7 @@
               ✨ ${exam.title}
             </span>
           </div>
-          <div class="w-full rounded-3xl overflow-hidden shadow-2xl border ${isDark ? "border-slate-700" : "border-slate-200"}" style="height: ${state.focusMode ? "88vh" : "82vh"};">
+          <div id="customExamFrameWrapper" class="w-full rounded-3xl overflow-hidden shadow-2xl border ${isDark ? "border-slate-700" : "border-slate-200"}" style="height: ${state.focusMode ? "88vh" : "82vh"};">
             <iframe id="customExamFrame" class="w-full h-full border-0 bg-white" sandbox="allow-scripts allow-forms allow-modals allow-same-origin"></iframe>
           </div>
         `;
@@ -3219,6 +4665,13 @@
           backBtn.classList.add("flex");
         }
         root.innerHTML = renderSubjectView();
+      } else if (state.view === "flashcards") {
+        homeBtn.classList.remove("hidden");
+        if (backBtn) {
+          backBtn.classList.remove("hidden");
+          backBtn.classList.add("flex");
+        }
+        root.innerHTML = renderFlashcardsView();
       } else if (state.view === "exam") {
         homeBtn.classList.remove("hidden");
         if (backBtn) {
