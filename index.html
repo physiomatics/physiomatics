@@ -832,6 +832,16 @@
   </div>
 
   <!-- Firebase & Application Logic -->
+  <script>
+    window.addEventListener("error", function (event) {
+      if (event && event.message) {
+        console.warn("Recovered runtime error:", event.message);
+      }
+      if (typeof window.__pmEnsureVisible === "function") {
+        window.__pmEnsureVisible();
+      }
+    });
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
